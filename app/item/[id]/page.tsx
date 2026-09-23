@@ -1,0 +1,215 @@
+'use client'
+
+import CustomAlert from "@/app/components/ui/CustomAlert"
+import { variantEnum } from "@/app/components/ui/UserLoginAlert"
+import { formatCurrency } from "@/app/lib/currency"
+import { addFavorite, checkFavoriteItem, findItem, ItemInterface } from "@/app/lib/items"
+import { addOrder, addOrders } from "@/app/lib/order"
+import Orderpage from "@/app/order/Orderpage"
+import OrderSend from "@/app/order/OrderSend"
+import { AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { CheckCircleIcon, ChevronLeftCircleIcon, HeartIcon } from "lucide-react"
+import Link from "next/link"
+import { useParams } from "next/navigation"
+import React, { useEffect, useState } from "react"
+
+const Page = () => {
+
+    const params = useParams()
+    const { id } = params
+
+    const [item, setItem] = useState<ItemInterface>()
+
+    const [load, setLoad] = useState<boolean>(false)
+    const [show, setShow] = useState<boolean>(true)
+    const [showField, setShowField] = useState<boolean>(false)
+    const [showSend, setShowSend] = useState<boolean>(false)
+    const [favorited, setfavorited] = useState<boolean>(true)
+    const [qtyValue, setQtyValue] = useState<number>(0)
+
+    const [nameValue, setNameValue] = useState<string>()
+    const [classNameValue, setClassNameValue] = useState<string>()
+    const [contactValue, setContactValue] = useState<string>()
+    const [noteValue, setNoteValue] = useState<string>()
+    const [errorText, setErrorText] = useState<string | null>("")
+
+    useEffect(() => {
+        const getItemData = async () => {
+            if (id) {
+                const response = await findItem(id.toString())
+                if (response) {
+                    const data = response.data
+                    setItem(data)
+                    setfavorited(checkFavoriteItem(data._id))
+                } else {
+                    return
+                }
+            } else {
+                return
+            }
+        }
+        getItemData()
+    }, [id])
+
+    const handleAvatar = (a: string) => {
+        const splitted = a.split('-')
+        const avatarText = splitted[1][0] + splitted[1][1]
+
+        return avatarText
+    }
+
+    const handleNextButton = () => {
+        setShow(prev => !prev)
+        setShowField(prev => !prev)
+    }
+
+    const handleItemQty = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (Number(e.target.value) <= 0) {
+            setQtyValue(0)
+            return
+        } else {
+            setQtyValue(Number(e.target.value))
+        }
+    }
+
+    const handleName = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setNameValue(e.target.value)
+    }
+    const handleClassName = (e: string) => {
+        setClassNameValue(e)
+    }
+    const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setContactValue(e.target.value)
+    }
+    const handleNote = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+        setNoteValue(e.target.value)
+    }
+
+    const handleFavorite = () => {
+        if (item) {
+            addFavorite(item._id)
+            setfavorited(checkFavoriteItem(item._id))
+        }
+    }
+
+    const handleSubmitOrder = async () => {
+        setLoad(true)
+        if (nameValue && classNameValue && contactValue && noteValue && qtyValue && item) {
+            if (contactValue.length < 9) {
+                setErrorText("Please insert correct telephone number")
+                setTimeout(() => {
+                    setErrorText(null)
+                }, 2560);
+                setLoad(false)
+                return
+            }
+            const response = await addOrder(
+                item._id,
+                nameValue,
+                contactValue,
+                classNameValue,
+                noteValue,
+                qtyValue
+            )
+            const data = response?.data
+            if (data) {
+                setShowField(false)
+                setShowSend(true)
+                addOrders(data._id)
+                setLoad(false)
+            }
+        } else {
+            console.log("Something Wrong")
+            setErrorText("Please fill all fields")
+            setTimeout(() => {
+                setErrorText(null)
+            }, 2560);
+            setLoad(false)
+            return
+        }
+    }
+    return (
+        <main className=" p-4 min-h-full">
+            {item && show && (
+                <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">
+                    <div className=" flex justify-between items-center">
+                        <Link className={' p-0! m-0! w-fit flex gap-2'} href={'/'}>
+                            <ChevronLeftCircleIcon className=" m-0" size={'20px'} />
+                            <span>Pre Order Item</span>
+                        </Link>
+                        <Button variant={'outline'} size={'lg'}
+                            onClick={() => handleFavorite()}
+                            disabled={favorited}>
+                            <p>Favorite</p>
+                            <HeartIcon color={favorited ? "red" : "black"} fill={favorited ? "red" : "transparent"} />
+                        </Button>
+                    </div>
+                    <img src={item.photo} alt="" className=" aspect-video object-cover rounded-2xl col-span-2 mt-4" />
+                    <div className=" flex flex-col p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+                        <p className=" text-xl font-medium">{item.name}</p>
+                        <p>{formatCurrency(item.price)}</p>
+                        <div className=" mt-4">
+                            <p>Deskripsi</p>
+                            <p className=" capitalize text-neutral-400 text-xs">
+                                {item.description}
+                            </p>
+                        </div>
+                        <Link className={' flex bg-secondary p-2 rounded-lg items-center gap-2 mt-4'} href={'/'}>
+                            <Avatar>
+                                <AvatarFallback>{handleAvatar(item.vendorId.name)}</AvatarFallback>
+                            </Avatar>
+                            <div className=" flex flex-col justify-start">
+                                <p className=" text-sm text-secondary-foreground">{item.vendorId.name}</p>
+                                <p className=" text-xs font-light text-secondary-foreground">{item.vendorId.contact}</p>
+                            </div>
+                        </Link>
+                        <Field className=" flex flex-row justify-between w-full mt-4">
+                            <FieldLabel>
+                                Jumlah
+                            </FieldLabel>
+                            <Input type="number" min={1} max={16} placeholder="0" onChange={(e) => handleItemQty(e)} />
+                        </Field>
+                        <Field className=" mt-4">
+                            <FieldLabel>
+                                Catatan (opsional)
+                            </FieldLabel>
+                            <Textarea placeholder="" onChange={(e) => handleNote(e)} />
+                        </Field>
+                        <Button className={' mt-4'} variant={'default'} size={'xl'} onClick={() => handleNextButton()}
+                            disabled={load}>
+                            {!load && (
+                                <p>Pre Order</p>
+                            )}
+                            {load && (
+                                <p>Loading ...</p>
+                            )}
+                        </Button>
+                    </div>
+                </section>
+            )}
+            {item && showField && (
+                <Orderpage item={item} className="" qty={qtyValue} funcClose={handleNextButton} noteValue={noteValue ? noteValue : 'Tidak Ada Catatan'}
+                    funcName={handleName} funcClassName={handleClassName} funcContact={handleContact} funcSubmit={handleSubmitOrder} />
+            )}
+            {showSend && (
+                <OrderSend />
+            )}
+            <CustomAlert className={`fixed bottom-4 ${errorText ? " right-4" : " -right-96"}`} variant={variantEnum.invalid} >
+                <CheckCircleIcon />
+                <AlertTitle className=''>
+                    Failed to add item
+                </AlertTitle>
+                <AlertDescription>
+                    {errorText}
+                </AlertDescription>
+            </CustomAlert>
+        </main>
+    )
+}
+
+export default Page

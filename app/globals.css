@@ -1,0 +1,230 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@import "tailwindcss";
+
+@theme inline {
+  /* -------------------------------------------------------------------------- */
+  /* COLOR PALETTE CONFIGURATION GUIDE                                          */
+  /* -------------------------------------------------------------------------- */
+
+  /* 1. Primary (#FF9951) - Main brand color, primary CTA buttons */
+  --color-primary: #ff9951;
+
+  /* 2. Secondary (#FFD46C) - Swapped: Warm yellow for badges, highlights */
+  --color-secondary: #ffd46c;
+
+  /* 3. Accent / Tertiary (#A5E2E1) - Swapped: Light blue for secondary highlights */
+  --color-accent: #a5e2e1;
+
+  /* 4. Success (#4CAF50) - Green for success alerts, checkmarks */
+  --color-success: #4caf50;
+
+  /* 5. Warning (#FFB300) - Amber/Yellow for caution states */
+  --color-warning: #ffb300;
+
+  /* 6. Danger / Error (#F44336) - Red for destructive actions and errors */
+  --color-danger: #f44336;
+
+  /* 7. Info (#A5E2E1) - Light Blue for informational banners */
+  --color-info: #a5e2e1;
+
+  /* 8. Background / Base (#FDF4EE) - Warm cream page background */
+  --color-base-bg: #fdf4ee;
+
+  /* 9. Surface / Card (#FFFFFF) - Pure white for card surfaces and modals */
+  --color-surface: #ffffff;
+
+  /* 10. Text Primary (#222222) - High contrast dark gray for main text */
+  --color-text-main: #222222;
+
+  /* 11. Text Muted / Secondary (#777777) - Medium gray for subtext, captions */
+  --color-text-muted: #777777;
+
+  /* 12. Border / Outline (#E5E5E5) - Light gray for card borders and inputs */
+  --color-border-line: #e5e5e5;
+
+  /* 13. Subtle (#FFF7F0) - Very light cream for nested containers/hover states */
+  --color-subtle: #fff7f0;
+
+  /* 14. Deep / Dark (#E87932) - Deep orange for active press states or dark accents */
+  --color-deep: #e87932;
+
+  /* 15. Hover / Active (#F28540) - Darker orange specifically for primary hover */
+  --color-hover-state: #f28540;
+
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Custom Palette Additions */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-subtle: var(--subtle);
+  --color-deep: var(--deep);
+  --color-hover: var(--hover);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(0.973 0.012 55.2); /* #FDF4EE Cream */
+  --foreground: oklch(0.235 0 0); /* #222222 Text Primary */
+  --card: oklch(1 0 0); /* #FFFFFF White Surface */
+  --card-foreground: oklch(0.235 0 0); /* #222222 Dark */
+  --popover: oklch(1 0 0); /* #FFFFFF White */
+  --popover-foreground: oklch(0.235 0 0); /* #222222 Dark */
+  --primary: oklch(0.728 0.158 52.88); /* #FF9951 Primary Orange */
+  --primary-foreground: oklch(1 0 0); /* #FFFFFF White */
+  --secondary: oklch(0.881 0.065 197.6); /* #A5E2E1 Light Blue */
+  --secondary-foreground: oklch(0.235 0 0); /* #222222 Dark */
+  --muted: oklch(0.982 0.01 55.2); /* #FFF7F0 Subtle Cream */
+  --muted-foreground: oklch(0.552 0 0); /* #777777 Gray */
+  --accent: oklch(0.876 0.134 85.3); /* #FFD46C Yellow / Tertiary */
+  --accent-foreground: oklch(0.235 0 0); /* #222222 Dark */
+  --destructive: oklch(0.627 0.217 25.7); /* #F44336 Danger Red */
+  --border: oklch(0.922 0 0); /* #E5E5E5 Border */
+  --input: oklch(0.922 0 0); /* #E5E5E5 Input */
+  --ring: oklch(0.728 0.158 52.88 / 0.3); /* Primary ring with opacity */
+
+  /* Optional Palette Variables */
+  --success: oklch(0.686 0.169 142.5); /* #4CAF50 Green */
+  --warning: oklch(0.781 0.17 76.5); /* #FFB300 Yellow/Orange */
+  --subtle: oklch(0.982 0.01 55.2); /* #FFF7F0 Very Light Cream */
+  --deep: oklch(0.648 0.187 46.8); /* #E87932 Deep Orange */
+  --hover: oklch(0.682 0.175 49.5); /* #F28540 Dark Orange */
+
+  /* Charts */
+  --chart-1: oklch(0.728 0.158 52.88); /* Primary Orange */
+  --chart-2: oklch(0.881 0.065 197.6); /* Light Blue */
+  --chart-3: oklch(0.876 0.134 85.3); /* Yellow */
+  --chart-4: oklch(0.686 0.169 142.5); /* Green */
+  --chart-5: oklch(0.648 0.187 46.8); /* Deep Orange */
+
+  --radius: .72rem;
+  --sidebar: oklch(0.982 0.01 55.2);
+  --sidebar-foreground: oklch(0.235 0 0);
+  --sidebar-primary: oklch(0.728 0.158 52.88);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.881 0.065 197.6);
+  --sidebar-accent-foreground: oklch(0.235 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.728 0.158 52.88 / 0.3);
+}
+
+.dark {
+  --background: oklch(0.18 0.015 55);
+  --foreground: oklch(0.973 0.012 55.2);
+  --card: oklch(0.23 0.015 55);
+  --card-foreground: oklch(0.973 0.012 55.2);
+  --popover: oklch(0.23 0.015 55);
+  --popover-foreground: oklch(0.973 0.012 55.2);
+  --primary: oklch(0.728 0.158 52.88);
+  --primary-foreground: oklch(0.18 0.015 55);
+  --secondary: oklch(0.35 0.04 197.6);
+  --secondary-foreground: oklch(0.973 0.012 55.2);
+  --muted: oklch(0.26 0.015 55);
+  --muted-foreground: oklch(0.7 0 0);
+  --accent: oklch(0.3 0.05 85);
+  --accent-foreground: oklch(0.973 0.012 55.2);
+  --destructive: oklch(0.627 0.217 25.7);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.728 0.158 52.88 / 0.4);
+
+  --success: oklch(0.686 0.169 142.5);
+  --warning: oklch(0.781 0.17 76.5);
+  --subtle: oklch(0.24 0.015 55);
+  --deep: oklch(0.648 0.187 46.8);
+  --hover: oklch(0.682 0.175 49.5);
+
+  --chart-1: oklch(0.728 0.158 52.88);
+  --chart-2: oklch(0.881 0.065 197.6);
+  --chart-3: oklch(0.876 0.134 85.3);
+  --chart-4: oklch(0.686 0.169 142.5);
+  --chart-5: oklch(0.648 0.187 46.8);
+
+  --sidebar: oklch(0.23 0.015 55);
+  --sidebar-foreground: oklch(0.973 0.012 55.2);
+  --sidebar-primary: oklch(0.728 0.158 52.88);
+  --sidebar-primary-foreground: oklch(0.18 0.015 55);
+  --sidebar-accent: oklch(0.3 0.05 85);
+  --sidebar-accent-foreground: oklch(0.973 0.012 55.2);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.728 0.158 52.88 / 0.4);
+}
+
+html {
+  max-width: 100dvw;
+  overflow-x: hidden;
+}
+
+.middle {
+  left: 50%;
+  transform: translate(-50%, 0);
+}
+.middle-top {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes fading-up {
+  from {
+    transform: translateY(-2rem);
+  }
+  to {
+    transform: translateY(inherit);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

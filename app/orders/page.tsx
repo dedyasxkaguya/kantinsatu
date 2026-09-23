@@ -1,0 +1,176 @@
+'use client'
+
+import React, { useEffect, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { CheckCircleIcon, CircleArrowDownIcon, CircleArrowUpIcon, InfoIcon, PhoneIcon, TableIcon, Trash2Icon, XCircleIcon } from 'lucide-react'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { formatDayAndmonthShort } from '../lib/time'
+import { SortKey } from '../vendor/orders/page'
+import { fetchOrders, OrderInterface } from '../lib/order'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+
+const Page = () => {
+
+    const [data, setData] = useState<OrderInterface[]>()
+    const [sorteddata, setSortedData] = useState<OrderInterface[]>()
+    const [activeSort, setActiveSort] = useState<SortKey | null>(null);
+
+    const [isAsc, setIsAsc] = useState<boolean>(true);
+
+    useEffect(() => {
+        const getData = async () => {
+            const res = await fetchOrders()
+            setData(await res)
+            setSortedData(res)
+        }
+        getData()
+    }, [])
+
+    const handleSort = (key: SortKey) => {
+        let nextIsAsc = true;
+
+        if (activeSort === key) {
+            nextIsAsc = !isAsc;
+        }
+
+        setActiveSort(key);
+        setIsAsc(nextIsAsc);
+
+        if (!data) return;
+
+        const sorted = [...data].sort((a, b) => {
+            if (key === 'name') {
+                const valA = a.name;
+                const valB = b.name;
+                return nextIsAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+            }
+
+            if (key === 'item') {
+                const valA = a.itemId.name;
+                const valB = b.itemId.name;
+                return nextIsAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+            }
+
+            // Jika key adalah 'date' / updatedAt
+            const timeA = new Date(a.updatedAt).getTime();
+            const timeB = new Date(b.updatedAt).getTime();
+            return nextIsAsc ? timeA - timeB : timeB - timeA;
+        });
+
+        setSortedData(sorted);
+
+        setSortedData(sorted);
+    };
+
+    const tableHeadObjectArr = [
+        {
+            label: 'Name',
+            key: 'name' as SortKey,
+            sortable: true,
+        },
+        {
+            label: 'Item',
+            key: 'item' as SortKey,
+            sortable: true,
+        },
+        {
+            label: 'Date',
+            key: 'date' as SortKey,
+            sortable: true,
+        },
+        {
+            label: 'Del',
+            key: null,
+            sortable: false,
+        },
+    ];
+
+    return (
+        <main className=' p-4'>
+            <section className=' flex flex-col justify-center items-center gap-4'>
+                <div className=" flex justify-between items-center w-full">
+                    <Button className=" flex gap-2 items-center" variant={'outline'} disabled>
+                        <TableIcon size={'16px'} />
+                        <p>Manage Orders</p>
+                    </Button>
+                </div>
+                <div className="">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                {tableHeadObjectArr.map((a, index) => {
+                                    return (
+                                        <TableHead key={index} className={`capitalize text-sm 
+                                        ${a.label == "name" ? " col-span-2" : ""}`}>
+                                            <Button
+                                                onClick={() => a.key && handleSort(a.key)}
+                                                variant={'ghost'}
+                                                className={'group'} >
+                                                {a.label}
+                                                {activeSort === a.key && a.label !== "Del" && (
+                                                    isAsc ? (
+                                                        <CircleArrowUpIcon className="opacity-100 transition-all duration-300" />
+                                                    ) : (
+                                                        <CircleArrowDownIcon className="opacity-100 transition-all duration-300" />
+                                                    )
+                                                )}
+                                                {activeSort !== a.key && a.sortable && a.label !== "Del" && (
+                                                    <CircleArrowDownIcon className="opacity-0 group-hover:opacity-50 transition-all duration-300" />
+                                                )}
+                                            </Button>
+                                        </TableHead>
+                                    )
+                                })}
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {sorteddata && sorteddata.map((a, index) => {
+                                return (
+                                    <TableRow key={index}>
+                                        <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs flex justify-start items-center gap-2 h-full'>
+                                            <div className={`p-1 rounded-xl text-center w-fit
+                                            ${a.status == "pending"
+                                                    ? " text-warning bg-orange-100" : a.status == "approved"
+                                                        ? " text-success bg-green-100" : " text-destructive bg-red-100"}`}>
+                                                {a.status == "pending"
+                                                    ? <InfoIcon className=' text-warning' size={'8px'} />
+                                                    : a.status == "approved"
+                                                        ? <CheckCircleIcon className=' text-success' size={'8px'} />
+                                                        : <XCircleIcon className=' text-destructive' size={'8px'} />}
+                                            </div>
+                                            <p className=' text-ellipsis truncate'>{a.name}</p>
+                                        </TableCell>
+                                        <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'>
+                                            {a.itemId.name}
+                                        </TableCell>
+                                        <TableCell className=' text-ellipsis truncate text-xs text-center w-fit'>
+                                            {formatDayAndmonthShort(a.updatedAt)}
+                                        </TableCell>
+                                        {/* <TableCell className=' text-xs'>{a.qty}</TableCell> */}
+                                        <TableCell className=' flex justify-center gap-2'>
+                                            <Button className={''} variant={'destructive'} size={'xs'}>
+                                                <Trash2Icon />
+                                            </Button>
+                                            <Popover>
+                                                <PopoverTrigger>
+                                                    {/* <Button className={''} variant={'success'} size={'xs'}> */}
+                                                        <PhoneIcon />
+                                                    {/* </Button> */}
+                                                </PopoverTrigger>
+                                                <PopoverContent side='left'>
+                                                    <p>Contact Vendor</p>
+                                                </PopoverContent>
+                                            </Popover>
+                                        </TableCell>
+                                    </TableRow>
+                                )
+                            })}
+                        </TableBody>
+                    </Table>
+                </div>
+            </section>
+        </main>
+    )
+}
+
+export default Page
