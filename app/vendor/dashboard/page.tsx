@@ -122,11 +122,11 @@ const Page = () => {
         {chartData && (
           <ItemsData chartData={chartData} />
         )}
-        {data && data.items && (
-          <ItemCatalog items={data.items} />
+        {data && (
+          <ItemCatalog/>
         )}
-        {data && data.vendorOrders && (
-          <OrderCatalog items={data.vendorOrders} />
+        {data && (
+          <OrderCatalog/>
         )}
         <Button className={'col-span-2 p-6'}>
           <SquarePlusIcon />

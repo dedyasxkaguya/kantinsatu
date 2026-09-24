@@ -197,8 +197,8 @@ const UserSidebar = () => {
             </SidebarMenu>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton isActive={path == '/vendor/orders'}>
-                  <Link href={'/vendor/orders'} className=' flex gap-4 items-center w-full'>
+                <SidebarMenuButton isActive={path == '/admin/orders'}>
+                  <Link href={'/admin/orders'} className=' flex gap-4 items-center w-full'>
                     <ReceiptTextIcon />
                     <span>Orders</span>
                   </Link>

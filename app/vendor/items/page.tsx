@@ -2,6 +2,7 @@
 
 import ItemModal from '@/app/components/layout/ItemModal'
 import CustomAlert from '@/app/components/ui/CustomAlert'
+import ItemTableRow from '@/app/components/ui/ItemTableRow'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
 import { itemsSelectInterface } from '@/app/lib/external'
 import { deleteItem, ItemInterface, updateItem } from '@/app/lib/items'
@@ -23,7 +24,7 @@ const Page = () => {
     const [data, setdata] = useState<VendorDashboardInterfaceData>()
     const [sorteddata, setSortedData] = useState<ItemInterface[]>()
     const [selectedItem, setSelectedItem] = useState<ItemInterface | null>()
-    const [deletedItem, setDeletedItem] = useState<ItemInterface | null>()
+    const [deletedItem, setDeletedItem] = useState<ItemInterface | null>(null)
 
     const [apiHit, setAPICount] = useState<number>(0)
     const [nameAsc, setNameAsc] = useState<boolean>(false)
@@ -182,7 +183,7 @@ const Page = () => {
     }
 
     return (
-        <main className=' p-4'>
+        <main className=' p-2'>
             <section className=' flex flex-col justify-center items-center gap-2'>
                 <div className=" flex w-full gap-2 justify-between">
                     <Button className=" flex gap-2 items-center" variant={'outline'} disabled>
@@ -214,40 +215,8 @@ const Page = () => {
                         {sorteddata &&
                             sorteddata.filter((a) => { return a.name.toLowerCase().includes(query.toLowerCase()) }).map((a, index) => {
                                 return (
-                                    <TableRow key={index} className={`${deletedItem?._id == a._id ? " opacity-50" : ""}`}>
-                                        <TableCell className=''>
-                                            <Button size={'xs'} variant={'secondary'}
-                                                onClick={() => show(a)}>
-                                                <SquarePenIcon />
-                                            </Button>
-                                        </TableCell>
-                                        <TableCell
-                                            onClick={() => handlePage(a._id)}>
-                                            <Tooltip>
-                                                <TooltipTrigger className={''}>
-                                                    <div className=' max-w-full text-ellipsis truncate text-xs flex justify-start items-center gap-4'>
-                                                        <img src={a.photo} alt="" className=' h-6 aspect-video object-cover rounded' />
-                                                        <div className=" w-full flex flex-col justify-center items-start">
-                                                            <p className=' m-0'>{a.name}</p>
-                                                            <p className=' text-neutral-400 font-light'>
-                                                                <CalendarClockIcon size={'8px'} className=' inline me-1' />
-                                                                <span className=' text-[8px]'>{diffForHuman(a.updatedAt)}</span>
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </TooltipTrigger>
-                                                <TooltipContent side='right' className={'mx-4'}>
-                                                    <p>Go to Item{"'"}s page</p>
-                                                </TooltipContent>
-                                            </Tooltip>
-                                        </TableCell>
-                                        {/* <TableCell className=' text-xs'>{a.qty}</TableCell> */}
-                                        <TableCell className=' flex justify-center gap-2'>
-                                            <Button className={''} variant={'destructive'} size={'xs'} onClick={() => handleShowDelete(a)}>
-                                                <Trash2Icon />
-                                            </Button>
-                                        </TableCell>
-                                    </TableRow>
+                                    <ItemTableRow key={index} a={a} deletedItem={deletedItem} handlePage={handlePage}
+                                        handleShowDelete={handleShowDelete} show={show} />
                                 )
                             })}
                     </TableBody>

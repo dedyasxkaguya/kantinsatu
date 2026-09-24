@@ -270,10 +270,10 @@ const AdminDashboard = ({ user }: AdminDashboardInterface) => {
                     {vendorItemData && itemChartConfig && (
                         <VendorChart itemChartConfig={itemChartConfig} vendorItemData={vendorItemData} />
                     )}
-                    {data && data.items && (
+                    {data && (
                         <ItemCatalog isAdmin/>
                     )}
-                    {data && data.orders && (
+                    {data && (
                         <OrderCatalog isAdmin/>
                     )}
                     {data && data.vendors && (

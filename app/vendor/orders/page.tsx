@@ -183,6 +183,7 @@ const Page = () => {
         },
     ];
 
+    
     return (
         <main className=' p-4'>
             <section className=' flex flex-col justify-center items-center gap-4'>
@@ -263,7 +264,7 @@ const Page = () => {
                     </Table>
                 </div>
                 {selectedItem && (
-                    <OrderModal data={selectedItem} load={load} isShow={isShow} funcClose={close}
+                    <OrderModal data={selectedItem} load={load} isShow={isShow} funcClose={close} funcDelete={handleDelete}
                         funcApproveItem={handleApprove} funcrejectItem={handleReject} />
                 )}
                 <CustomAlert className={`fixed bottom-4 transition-all duration-500 ${success ? " right-4" : " -right-96"}`} variant={variantEnum.success} >

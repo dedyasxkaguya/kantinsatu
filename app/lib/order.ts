@@ -35,6 +35,17 @@ export interface ItemID {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export const findOrder = async (id: string) => {
+  try {
+    const response = await axios.get<OrderUpdateTopLevel>(`/api/order/find/${id}`);
+    const data = await response.data;
+    return data;
+  } catch {
+    return;
+  }
+};
+
 export const getAllOrders = async () => {
   try {
     const response = await axios.get<OrderInterfaceTopLevel>("/api/order/all");

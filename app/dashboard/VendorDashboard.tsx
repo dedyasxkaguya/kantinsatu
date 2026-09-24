@@ -128,11 +128,11 @@ const VendorDashboard = ({ user }: VendorDashboardInterface) => {
         {chartData && (
           <ItemsData chartData={chartData} />
         )}
-        {data && data.items && (
-          <ItemCatalog/>
+        {data && (
+          <ItemCatalog />
         )}
-        {data && data.vendorOrders && (
-          <OrderCatalog items={data.vendorOrders} />
+        {data && (
+          <OrderCatalog />
         )}
         <Button className={'col-span-4 p-6 '} onClick={() => handleShowAddItem()}>
           <SquarePlusIcon />
