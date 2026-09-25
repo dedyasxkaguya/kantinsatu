@@ -21,6 +21,9 @@ import Modal from '../components/ui/Modal'
 import AddForm from '../items/add/AddForm'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import OrderCatalog from '../components/layout/dashboard/OrderCatalog'
+import PriceTrafficSkeleton from '../components/skeleton/PriceTrafficSkeleton'
+import ItemCardSkeleton from '../components/skeleton/ItemCardSkeleton'
+import ItemDataSkeleton from '../components/skeleton/ItemDataSkeleton'
 
 export interface ChartBarInterface {
     name: string
@@ -261,20 +264,26 @@ const AdminDashboard = ({ user }: AdminDashboardInterface) => {
                             <p>Welcome to Dashboard</p>
                         </div>
                     </Card>
+                    {!lowestPrice && !highestPrice && !averagePrice && (
+                        <PriceTrafficSkeleton />
+                    )}
                     {lowestPrice && highestPrice && averagePrice && (
                         <PriceTraffic lowestPrice={lowestPrice} highestPrice={highestPrice} averagePrice={averagePrice} />
                     )}
-                    {chartData && (
+                    {chartData[0].items < 1 && (
+                        <ItemDataSkeleton />
+                    )}
+                    {chartData[0].items > 1 && (
                         <ItemsData chartData={chartData} />
                     )}
                     {vendorItemData && itemChartConfig && (
                         <VendorChart itemChartConfig={itemChartConfig} vendorItemData={vendorItemData} />
                     )}
                     {data && (
-                        <ItemCatalog isAdmin/>
+                        <ItemCatalog isAdmin />
                     )}
                     {data && (
-                        <OrderCatalog isAdmin/>
+                        <OrderCatalog isAdmin />
                     )}
                     {data && data.vendors && (
                         <VendorCatalog vendors={data.vendors} />

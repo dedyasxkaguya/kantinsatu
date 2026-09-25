@@ -8,6 +8,7 @@ import { formatDayAndmonthShort } from '../lib/time'
 import { SortKey } from '../vendor/orders/page'
 import { fetchOrders, OrderInterface } from '../lib/order'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { handleButtonHref } from '../lib/external'
 
 const Page = () => {
 
@@ -124,10 +125,18 @@ const Page = () => {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
+                            {!sorteddata && (
+                                <TableRow>
+                                    <TableCell colSpan={4}>
+                                        Belum Ada Pesanan
+                                    </TableCell>
+                                </TableRow>
+                            )}
                             {sorteddata && sorteddata.map((a, index) => {
                                 return (
                                     <TableRow key={index}>
-                                        <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs flex justify-start items-center gap-2 h-full'>
+                                        <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs flex justify-start items-center gap-2 h-full'
+                                            onClick={() => handleButtonHref(`/ordered/${a._id}`)}>
                                             <div className={`p-1 rounded-xl text-center w-fit
                                             ${a.status == "pending"
                                                     ? " text-warning bg-orange-100" : a.status == "approved"
@@ -140,27 +149,22 @@ const Page = () => {
                                             </div>
                                             <p className=' text-ellipsis truncate'>{a.name}</p>
                                         </TableCell>
-                                        <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'>
+                                        <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'
+                                            onClick={() => handleButtonHref(`/ordered/${a._id}`)}>
                                             {a.itemId.name}
                                         </TableCell>
-                                        <TableCell className=' text-ellipsis truncate text-xs text-center w-fit'>
+                                        <TableCell className=' text-ellipsis truncate text-xs text-center w-fit'
+                                            onClick={() => handleButtonHref(`/ordered/${a._id}`)}>
                                             {formatDayAndmonthShort(a.updatedAt)}
                                         </TableCell>
-                                        {/* <TableCell className=' text-xs'>{a.qty}</TableCell> */}
                                         <TableCell className=' flex justify-center gap-2'>
                                             <Button className={''} variant={'destructive'} size={'xs'}>
                                                 <Trash2Icon />
                                             </Button>
-                                            <Popover>
-                                                <PopoverTrigger>
-                                                    {/* <Button className={''} variant={'success'} size={'xs'}> */}
-                                                        <PhoneIcon />
-                                                    {/* </Button> */}
-                                                </PopoverTrigger>
-                                                <PopoverContent side='left'>
-                                                    <p>Contact Vendor</p>
-                                                </PopoverContent>
-                                            </Popover>
+                                            <Button className={''} variant={'success'} size={'xs'} 
+                                            onClick={()=>handleButtonHref(`https://wa.me/+62${a.contact}`)}>
+                                                <PhoneIcon />
+                                            </Button>
                                         </TableCell>
                                     </TableRow>
                                 )

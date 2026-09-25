@@ -11,6 +11,7 @@ import { itemsSelectInterface } from '@/app/lib/external'
 import UpModal from '../layout/UpModal'
 import { CheckIcon, XCircleIcon } from 'lucide-react'
 import ItemCard from './ItemCard'
+import ItemCardSkeleton from '../skeleton/ItemCardSkeleton'
 
 const HomeCatalog = () => {
 
@@ -122,39 +123,19 @@ const HomeCatalog = () => {
                     </div>
                 </section>
                 <div className="grid grid-cols-2 gap-4 p-4 max-w-dvw">
-                    {/* {Array.from({length:5}).map((a,index)=>{
-                        return(
-                            <Card key={index} className=' overflow-hidden pt-0 rounded-2xl gap-0!'>
-                                <section className=" rounded-t-2xl overflow-hidden relative">
-                                    <img src={"https://images.unsplash.com/photo-1786125800918-a4ebc6c39ce4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw3fHx8ZW58MHx8fHx8"} alt=""
-                                        className=' aspect-video w-full object-cover bg-neutral-400 min-h-[16dvh]' />
-                                    <div className=" absolute bg-neutral-800/48 text-neutral-100 p-1 px-3 rounded-full top-2 left-2 z-10 w-fit text-xs backdrop-blur-sm shadow backdrop-brightness-105">
-                                    X-RPL
-                                    </div>
-                                </section>
-                                <CardContent className=' p-2! m-0!'>
-                                    <p className='text-lg m-0 whitespace-nowrap w-[80%] overflow-hidden text-ellipsis'>
-                                        Matcha
-                                    </p>
-                                    <p className=' text-xs text-neutral-600'>
-                                        <span>{formatCurrency(15000)}</span>
-                                        <span className=' mx-1 text-[8px]'>- Minuman</span>
-                                    </p>
-                                </CardContent>
-                                <CardFooter className=' mt-4 px-2 text-xs'>
-                                    <span className=' text-neutral-400'>
-                                        {diffForHuman(new Date())}
-                                    </span>
-                                </CardFooter>
-                            </Card>
+
+                    {!dataFiltered && Array.from({ length: 12 }).map((a, index) => {
+                        return (
+                            <ItemCardSkeleton key={index} />
                         )
-                    })} */}
+                    })}
 
                     {dataFiltered && dataFiltered.map((a, index) => {
                         return (
                             <ItemCard key={index} func={handleShowItem} data={a} />
                         )
                     })}
+                    
                 </div>
             </main>
             <HomeFilter func={handleShow} show={show} filterFunc={handleClassFIlter} priceFunc={handlePrice}

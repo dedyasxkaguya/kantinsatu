@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react'
 import { fetchFavoriteItems, ItemInterface } from '../lib/items'
 import ItemCard from '../components/ui/ItemCard'
+import ItemCardSkeleton from '../components/skeleton/ItemCardSkeleton'
 
 const Page = () => {
 
@@ -27,6 +28,11 @@ const Page = () => {
     return (
         <main className=' p-4'>
             <section className=' grid grid-cols-2 gap-2'>
+                {!data && Array.from({ length: 12 }).map((a, index) => {
+                        return (
+                            <ItemCardSkeleton key={index} />
+                        )
+                    })}
                 {data && data.map((a, index) => {
                     return (
                         <ItemCard key={index} data={a} func={handleShowItem} />

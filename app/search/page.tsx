@@ -12,6 +12,7 @@ import { getAllItems, ItemInterface } from '../lib/items'
 import HomeFilter from '../components/ui/HomeFilter'
 import ItemCard from '../components/ui/ItemCard'
 import UpModal from '../components/layout/UpModal'
+import ItemCardSkeleton from '../components/skeleton/ItemCardSkeleton'
 
 const Page = () => {
 
@@ -124,8 +125,8 @@ const Page = () => {
   }
 
   const handleClose = () => {
-        setShowItem(false)
-    }
+    setShowItem(false)
+  }
 
   return (
     <main>
@@ -175,6 +176,11 @@ const Page = () => {
           </section>
         )}
         <section className=' grid grid-cols-2 gap-2'>
+          {!filteredData && Array.from({ length: 12 }).map((a, index) => {
+            return (
+              <ItemCardSkeleton key={index} />
+            )
+          })}
           {filteredData && filteredData.map((a, index) => {
             return (
               <ItemCard key={index} data={a} func={handleShowItem} />
@@ -194,7 +200,7 @@ const Page = () => {
               <CheckIcon />
               <p>Order</p>
             </Button>
-            <Button variant={'outline'} size={'xl'} onClick={()=>handleClose()}>
+            <Button variant={'outline'} size={'xl'} onClick={() => handleClose()}>
               <XCircleIcon />
               <p>Close</p>
             </Button>

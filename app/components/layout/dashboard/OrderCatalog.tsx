@@ -212,7 +212,7 @@ const OrderCatalog = ({ isAdmin }: itemCataloginterface) => {
     <Card className=' col-span-4'>
       <CardHeader>
         <CardTitle>
-          Order{"'"}s Catalog
+          Order{"'"}s Catalog - <span className=' text-neutral-400 font-light'>{items?.length} Order</span>
         </CardTitle>
         <CardDescription className=' flex flex-col-reverse gap-2'>
           <section className=' flex justify-between items-center'>

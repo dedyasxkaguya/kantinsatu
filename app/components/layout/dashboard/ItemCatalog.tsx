@@ -13,6 +13,7 @@ import { itemsSelectInterface } from '@/app/lib/external'
 import ItemModal from '../ItemModal'
 import { getVendorDashboardData } from '@/app/lib/vendor'
 import { getDashboardData } from '@/app/lib/admin'
+import ItemCardSkeleton from '../../skeleton/ItemCardSkeleton'
 
 interface itemCataloginterface {
   isAdmin?: boolean
@@ -230,7 +231,7 @@ const ItemCatalog = ({ isAdmin }: itemCataloginterface) => {
     <Card className=' col-span-4'>
       <CardHeader>
         <CardTitle>
-          Item{"'"}s Catalog
+          Item{"'"}s Catalog - <span className=' text-neutral-400 font-light'>{items?.length} Item</span>
         </CardTitle>
         <CardDescription className=' flex flex-col-reverse gap-2'>
           <section className=' flex justify-between items-center'>

@@ -17,6 +17,7 @@ interface OrderPageInterface {
     className?: string
     qty: number
     noteValue: string
+    load:boolean
     funcClose: () => void
     funcName: (e: React.ChangeEvent<HTMLInputElement>) => void
     funcClassName: (e: string) => void
@@ -24,9 +25,7 @@ interface OrderPageInterface {
     funcSubmit: () => void
 }
 
-const Orderpage = ({ item, className, qty, noteValue, funcClose, funcName, funcClassName, funcContact, funcSubmit }: OrderPageInterface) => {
-
-    const [load, setLoad] = useState<boolean>(false)
+const Orderpage = ({ item, className, qty, noteValue, funcClose, funcName, funcClassName, funcContact, funcSubmit, load }: OrderPageInterface) => {
 
     return (
         <main className={cn(' p-2', className)}>

@@ -88,6 +88,7 @@ const Page = () => {
                 setTimeout(() => {
                     setLoad(false)
                     setHitCount(apiHit => apiHit += 1)
+                    setSuccess(false)
                 }, 500);
             } else {
                 setTimeout(() => {
@@ -111,6 +112,7 @@ const Page = () => {
                 setTimeout(() => {
                     setLoad(false)
                     setHitCount(apiHit => apiHit += 1)
+                    setSuccess(false)
                 }, 500);
             } else {
                 setTimeout(() => {
@@ -183,7 +185,7 @@ const Page = () => {
         },
     ];
 
-    
+
     return (
         <main className=' p-4'>
             <section className=' flex flex-col justify-center items-center gap-4'>
@@ -194,7 +196,8 @@ const Page = () => {
                     </Button>
                 </div>
                 <div className="">
-                    <Table>                        <TableHeader>
+                    <Table>
+                        <TableHeader>
                             <TableRow>
                                 {tableHeadObjectArr.map((a, index) => {
                                     return (
@@ -264,7 +267,7 @@ const Page = () => {
                     </Table>
                 </div>
                 {selectedItem && (
-                    <OrderModal data={selectedItem} load={load} isShow={isShow} funcClose={close} funcDelete={handleDelete}
+                    <OrderModal data={selectedItem} load={load} isShow={isShow} funcClose={close} funcDelete={handleShowDelete}
                         funcApproveItem={handleApprove} funcrejectItem={handleReject} />
                 )}
                 <CustomAlert className={`fixed bottom-4 transition-all duration-500 ${success ? " right-4" : " -right-96"}`} variant={variantEnum.success} >
@@ -283,7 +286,7 @@ const Page = () => {
                     </AlertTitle>
                     <AlertDescription className=' flex flex-col'>
                         <div className="">
-                            Deleting Item {deletedItem?.name}
+                            Deleting Order from {deletedItem?.name}
                         </div>
                         {deletedItem && (
                             <div className=" flex gap-2 w-full">

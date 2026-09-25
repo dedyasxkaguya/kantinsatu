@@ -193,8 +193,7 @@ const Page = () => {
                 </section>
             )}
             {item && showField && (
-                <Orderpage item={item} className="" qty={qtyValue} funcClose={handleNextButton} noteValue={noteValue ? noteValue : 'Tidak Ada Catatan'}
-                    funcName={handleName} funcClassName={handleClassName} funcContact={handleContact} funcSubmit={handleSubmitOrder} />
+                <Orderpage item={item} className="" qty={qtyValue} load={load} funcClose={handleNextButton} noteValue={noteValue ? noteValue : 'Tidak Ada Catatan'} funcName={handleName} funcClassName={handleClassName} funcContact={handleContact} funcSubmit={handleSubmitOrder} />
             )}
             {showSend && (
                 <OrderSend />

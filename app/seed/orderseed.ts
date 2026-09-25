@@ -59,7 +59,7 @@ export const seedOrders = async () => {
 
     const orderSeed = [];
 
-    for (let i = 0; i < 64; i++) {
+    for (let i = 0; i < 128; i++) {
       const randomItem = getRandomElement(itemsArray);
       const student = studentData[i % studentData.length];
 

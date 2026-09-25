@@ -25,37 +25,31 @@ const UserSidebar = () => {
       const response = await checkUser()
       const data = response
       setData(data)
+      console.log(data?.role)
     }
     check()
   }, [])
 
   const handleLogout = async () => {
     setLoadLogout(true)
-    console.log(data)
     if (data?.role == "admin") {
-      console.log('admin')
       const res = await logout()
-      console.log(res)
-      setTimeout(() => {
+      if (res) {
         setLoadLogout(false)
         location.href = '/login'
-      }, 256);
+      }
     } else if (data?.role == "user") {
-      console.log('user')
       const res = await logout()
-      console.log(res)
-      setTimeout(() => {
+      if (res) {
         setLoadLogout(false)
         location.href = '/login'
-      }, 256);
+      }
     } else if (data?.role == "vendor") {
-      console.log('vendor')
       const res = await logout()
-      console.log(res)
       location.href = '/login'
-      setTimeout(() => {
+      if (res) {
         setLoadLogout(false)
-      }, 256);
+      }
     }
   }
 
@@ -122,48 +116,77 @@ const UserSidebar = () => {
               </SidebarMenu>
             </>
           )}
-          {data?.role?.toLowerCase() == "admin" && (
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton isActive={path == '/dashboard'}>
-                  <Link href={'/dashboard'} className=' flex gap-4 items-center w-full'>
-                    <LayoutDashboardIcon />
-                    <span>Dashboard</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
+          {data?.role?.toLowerCase() !== "user" && (
+            <>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive={path == '/dashboard'}>
+                    <Link href={'/dashboard'} className=' flex gap-4 items-center w-full'>
+                      <LayoutDashboardIcon />
+                      <span>Dashboard</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton isActive={path == '/search'}>
+                    <Link href={'/search'} className=' flex gap-4 items-center w-full'>
+                      <BookSearchIcon />
+                      <span>Search</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </>
           )}
-          {data?.role?.toLowerCase() == "vendor" && (
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton isActive={path == '/dashboard'}>
-                  <Link href={'/dashboard'} className=' flex gap-4 items-center w-full'>
-                    <LayoutDashboardIcon />
-                    <span>Dashboard</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          )}
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton isActive={path == '/search'}>
-                <Link href={'/search'} className=' flex gap-4 items-center w-full'>
-                  <BookSearchIcon />
-                  <span>Search</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
         </SidebarGroup>
         {data?.role?.toLowerCase() == "user" && (
           <VendorGroup />
         )}
-        {data?.role?.toLowerCase() == "admin" || data?.role?.toLowerCase() == "vendor"}{
+        {data?.role?.toLowerCase() === "admin" && (
+
           <SidebarGroup className=' gap-2'>
             <SidebarGroupLabel>
-              Manage
+              Manage as Admin
+            </SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive={path == '/admin/items'}>
+                  <Link href={'/admin/items'} className=' flex gap-4 items-center w-full'>
+                    <BoxIcon />
+                    <span>Items</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive={path == '/items/add'}>
+                  <Link href={'/items/add'} className=' flex gap-4 items-center w-full'>
+                    <PlusSquareIcon />
+                    <span>Add Item</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive={path == '/admin/orders'}>
+                  <Link href={'/admin/orders'} className=' flex gap-4 items-center w-full'>
+                    <ReceiptTextIcon />
+                    <span>Orders</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        )}
+        {data?.role?.toLowerCase() === "vendor" && (
+
+          <SidebarGroup className=' gap-2'>
+            <SidebarGroupLabel>
+              Manage as Vendor
             </SidebarGroupLabel>
             <SidebarMenu>
               <SidebarMenuItem>
@@ -187,18 +210,8 @@ const UserSidebar = () => {
             </SidebarMenu>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <Link href={'/search'} className=' flex gap-4 items-center w-full'>
-                    <BookSearchIcon />
-                    <span>Search</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton isActive={path == '/admin/orders'}>
-                  <Link href={'/admin/orders'} className=' flex gap-4 items-center w-full'>
+                <SidebarMenuButton isActive={path == '/vendor/orders'}>
+                  <Link href={'/vendor/orders'} className=' flex gap-4 items-center w-full'>
                     <ReceiptTextIcon />
                     <span>Orders</span>
                   </Link>
@@ -206,7 +219,7 @@ const UserSidebar = () => {
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
-        }
+        )}
       </SidebarContent>
       <SidebarFooter className='flex items-start justify-start rounded-2xl!'>
         <SidebarContent className=' w-full rounded-4xl'>
@@ -227,7 +240,7 @@ const UserSidebar = () => {
                         {data?.name}
                       </span>
                       <span className="text-xs font-light text-muted-foreground truncate w-full text-left">
-                        {data?.role}
+                        @{data?.username}
                       </span>
                     </div>
                   </SidebarMenuButton>
@@ -244,7 +257,7 @@ const UserSidebar = () => {
                       variant="ghost"
                       size="lg"
                       className="w-full justify-start gap-2.5 rounded-xl font-normal text-neutral-700 hover:bg-neutral-200/60"
-                    >
+                      disabled>
                       <SettingsIcon className="h-4 w-4 text-neutral-500" />
                       <span>Setting</span>
                     </Button>

@@ -6,12 +6,10 @@ import { formatCurrency } from '@/app/lib/currency'
 import { findOrder, OrderInterface, updateOrderApprove, updateOrderReject } from '@/app/lib/order'
 import { formatDayAndmonth } from '@/app/lib/time'
 import { AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel } from '@/components/ui/field'
-import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { BadgeInfoIcon, BoxesIcon, Calendar1Icon, CheckCircleIcon, ChevronLeftCircleIcon, CircleCheckIcon, CircleXIcon, CookieIcon, EllipsisIcon, GlassWaterIcon, GraduationCapIcon, LoaderIcon, PhoneIcon, SaladIcon, UserIcon, XCircleIcon } from 'lucide-react'
+import { BadgeInfoIcon, BoxesIcon, Calendar1Icon, CheckCircleIcon, ChevronLeftCircleIcon, CookieIcon, EllipsisIcon, GlassWaterIcon, GraduationCapIcon, LoaderIcon, PhoneIcon, SaladIcon, UserIcon, XCircleIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
@@ -144,9 +142,9 @@ const Page = () => {
                             </Button>
                             <p>Kelas</p>
                         </div>
-                        <p>{item.className}</p>
-                        <hr className='col-span-2' />
-                        <Field className="col-span-2 mt-2">
+                        <p className=' uppercase'>{item.className}</p>
+                        <hr className='col-span-2 my-2' />
+                        <Field className="col-span-2">
                             <FieldLabel>
                                 Catatan
                             </FieldLabel>

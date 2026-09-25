@@ -1,8 +1,11 @@
 import { Button } from '@/components/ui/button'
 import { CheckIcon } from 'lucide-react'
-import React from 'react'
+import React, { useEffect } from 'react'
 
 const OrderSend = () => {
+  useEffect(()=>{
+    window.scrollTo(0,0)
+  },[])
   return (
     <main className="p-2 w-full h-fit flex flex-col justify-between items-center">
       <section className=' w-full h-full flex justify-center'>
