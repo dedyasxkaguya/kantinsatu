@@ -22,8 +22,10 @@ import AddForm from '../items/add/AddForm'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import OrderCatalog from '../components/layout/dashboard/OrderCatalog'
 import PriceTrafficSkeleton from '../components/skeleton/PriceTrafficSkeleton'
-import ItemCardSkeleton from '../components/skeleton/ItemCardSkeleton'
 import ItemDataSkeleton from '../components/skeleton/ItemDataSkeleton'
+import VendorCatalogSkeleton from '../components/skeleton/VendorCatalogSkeleton'
+import ItemCatalogSkeleton from '../components/skeleton/ItemCatalogSkeleton'
+import OrderCatalogSkeleton from '../components/skeleton/OrderCatalogSkeleton'
 
 export interface ChartBarInterface {
     name: string
@@ -66,7 +68,6 @@ const AdminDashboard = ({ user }: AdminDashboardInterface) => {
 
     const [showManageUser, setShowManageUser] = useState<boolean>(false)
     const [showAddItem, setShowAddItem] = useState<boolean>(false)
-    const [showUser, setShowUser] = useState<boolean>(false)
 
     const vendorSelectArray: itemsSelectInterface[] = [
         {
@@ -173,29 +174,6 @@ const AdminDashboard = ({ user }: AdminDashboardInterface) => {
         }
     } satisfies ChartConfig
 
-    // const typeData: itemsSelectInterface[] = [
-    //     {
-    //         label: 'choose type',
-    //         value: null
-    //     },
-    //     {
-    //         label: 'Makanan',
-    //         value: 'makanan'
-    //     },
-    //     {
-    //         label: 'Minuman',
-    //         value: 'minuman'
-    //     },
-    //     {
-    //         label: 'Snack',
-    //         value: 'snack'
-    //     },
-    //     {
-    //         label: 'Lain Lain',
-    //         value: 'lain-lain'
-    //     },
-    // ]
-
     const vendorArray = [
         dgmDataArray, dpibDataArray, rplDataArray, sijaDataArray, titlDataArray, tkjDataArray, tkpDataArray, tkrDataArray, tpDataArray
     ]
@@ -279,11 +257,20 @@ const AdminDashboard = ({ user }: AdminDashboardInterface) => {
                     {vendorItemData && itemChartConfig && (
                         <VendorChart itemChartConfig={itemChartConfig} vendorItemData={vendorItemData} />
                     )}
+                    {!data && (
+                        <ItemCatalogSkeleton />
+                    )}
                     {data && (
                         <ItemCatalog isAdmin />
                     )}
+                    {!data && (
+                        <OrderCatalogSkeleton />
+                    )}
                     {data && (
                         <OrderCatalog isAdmin />
+                    )}
+                    {!data && (
+                        <VendorCatalogSkeleton />
                     )}
                     {data && data.vendors && (
                         <VendorCatalog vendors={data.vendors} />

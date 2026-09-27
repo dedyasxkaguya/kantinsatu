@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { CheckCircleIcon, ChevronLeftCircleIcon, HeartIcon } from "lucide-react"
+import { CheckCircleIcon, ChevronLeftCircleIcon, HeartIcon, XCircleIcon } from "lucide-react"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import React, { useEffect, useState } from "react"
@@ -99,7 +99,7 @@ const Page = () => {
 
     const handleSubmitOrder = async () => {
         setLoad(true)
-        if (nameValue && classNameValue && contactValue && noteValue && qtyValue && item) {
+        if (nameValue && classNameValue && contactValue && qtyValue && item) {
             if (contactValue.length < 9) {
                 setErrorText("Please insert correct telephone number")
                 setTimeout(() => {
@@ -113,7 +113,7 @@ const Page = () => {
                 nameValue,
                 contactValue,
                 classNameValue,
-                noteValue,
+                noteValue ? noteValue : "",
                 qtyValue
             )
             const data = response?.data
@@ -199,7 +199,7 @@ const Page = () => {
                 <OrderSend />
             )}
             <CustomAlert className={`fixed bottom-4 ${errorText ? " right-4" : " -right-96"}`} variant={variantEnum.invalid} >
-                <CheckCircleIcon />
+                <XCircleIcon />
                 <AlertTitle className=''>
                     Failed to add item
                 </AlertTitle>

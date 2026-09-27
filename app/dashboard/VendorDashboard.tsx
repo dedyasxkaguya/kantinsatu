@@ -14,6 +14,10 @@ import OrderCatalog from '@/app/components/layout/dashboard/OrderCatalog'
 import { UserInterface } from '../lib/user'
 import Modal from '../components/ui/Modal'
 import AddForm from '../items/add/AddForm'
+import OrderCatalogSkeleton from '../components/skeleton/OrderCatalogSkeleton'
+import ItemCatalogSkeleton from '../components/skeleton/ItemCatalogSkeleton'
+import PriceTrafficSkeleton from '../components/skeleton/PriceTrafficSkeleton'
+import ItemDataSkeleton from '../components/skeleton/ItemDataSkeleton'
 
 export interface ChartBarInterface {
   name: string
@@ -122,14 +126,26 @@ const VendorDashboard = ({ user }: VendorDashboardInterface) => {
             <p>Welcome to Vendor Dashboard</p>
           </div>
         </Card>
+        {!lowestPrice && !highestPrice && !averagePrice && (
+          <PriceTrafficSkeleton />
+        )}
         {lowestPrice && highestPrice && averagePrice && (
           <PriceTraffic lowestPrice={lowestPrice} highestPrice={highestPrice} averagePrice={averagePrice} vendorName={user?.name} />
         )}
-        {chartData && (
+        {chartData[0].items < 1 && (
+          <ItemDataSkeleton />
+        )}
+        {chartData[0].items > 1 && (
           <ItemsData chartData={chartData} />
+        )}
+        {!data && (
+          <ItemCatalogSkeleton />
         )}
         {data && (
           <ItemCatalog />
+        )}
+        {!data && (
+          <OrderCatalogSkeleton />
         )}
         {data && (
           <OrderCatalog />

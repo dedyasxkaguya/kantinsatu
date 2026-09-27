@@ -44,7 +44,6 @@ const ItemTableRow = ({ a, deletedItem, show, handlePage, handleShowDelete }: It
                     </TooltipContent>
                 </Tooltip>
             </TableCell>
-            {/* <TableCell className=' text-xs'>{a.qty}</TableCell> */}
             <TableCell className=' flex justify-center gap-2'>
                 <Button className={''} variant={'destructive'} size={'xs'} onClick={() => handleShowDelete(a)}>
                     <Trash2Icon />

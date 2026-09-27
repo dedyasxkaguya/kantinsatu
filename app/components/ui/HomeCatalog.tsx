@@ -1,15 +1,10 @@
 'use client'
 
-import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import HomeFilter from './HomeFilter'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { getSomeItems, itemFilter, ItemInterface } from '@/app/lib/items'
-import { formatCurrency } from '@/app/lib/currency'
-import { diffForHuman } from '@/app/lib/time'
 import { itemsSelectInterface } from '@/app/lib/external'
-import UpModal from '../layout/UpModal'
-import { CheckIcon, XCircleIcon } from 'lucide-react'
 import ItemCard from './ItemCard'
 import ItemCardSkeleton from '../skeleton/ItemCardSkeleton'
 
@@ -135,12 +130,12 @@ const HomeCatalog = () => {
                             <ItemCard key={index} func={handleShowItem} data={a} />
                         )
                     })}
-                    
+
                 </div>
             </main>
             <HomeFilter func={handleShow} show={show} filterFunc={handleClassFIlter} priceFunc={handlePrice}
                 lowestPriceItem={[...data].sort((a, b) => a.price - b.price)[0]} />
-            <UpModal width={96} classAttribute={` fade-up rounded-2xl! 
+            {/* <UpModal width={96} classAttribute={` fade-up rounded-2xl! 
         ${showItem
                     ? " bottom-2! opacity-100"
                     : " -bottom-80! opacity-0"}`}>
@@ -179,7 +174,7 @@ const HomeCatalog = () => {
                         </Button>
                     </section>
                 </main>
-            </UpModal>
+            </UpModal> */}
         </>
     )
 }

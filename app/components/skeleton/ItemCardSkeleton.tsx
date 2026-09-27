@@ -28,11 +28,11 @@ const ItemCardSkeleton = () => {
                     <p className='m-0 overflow-hidden text-ellipsis bg-neutral-400 text-neutral-400 w-fit rounded'>
                         Lorem, ipsum dolor.
                     </p>
-                    <p className=' text-xs text-neutral-400 bg-neutral-400 w-fit rounded'>
+                    <p className=' text-xs text-neutral-200 bg-neutral-200 w-fit rounded'>
                         <span>{formatCurrency(15000)}</span>
                         <span className=' mx-1 text-[8px]'>- Lorem, ipsum.</span>
                     </p>
-                    <span className=' text-neutral-400 bg-neutral-400 text-[8px] w-fit rounded'>
+                    <span className=' text-neutral-200 bg-neutral-200 text-[8px] w-fit rounded'>
                         {diffForHuman(new Date())}
                     </span>
                 </CardContent>

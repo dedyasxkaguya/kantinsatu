@@ -13,6 +13,7 @@ import { getVendorDashboardData } from '@/app/lib/vendor'
 import { deleteOrder, OrderInterface, updateOrderApprove, updateOrderReject } from '@/app/lib/order'
 import OrderModal from '../OrderModal'
 import { getDashboardData } from '@/app/lib/admin'
+import OrVeNiSkeleton from '../../skeleton/OrVeNiSkeleton'
 
 interface itemCataloginterface {
   isAdmin?: boolean
@@ -247,6 +248,11 @@ const OrderCatalog = ({ isAdmin }: itemCataloginterface) => {
       </CardHeader>
       <CardContent className=' max-h-[24dvh] overflow-y-scroll'>
         <section className=' flex flex-col gap-4'>
+          {!filteredData && Array.from({ length: 6 }).map((a, index) => {
+            return (
+              <OrVeNiSkeleton key={index} />
+            )
+          })}
           {filteredData && filteredData.map((a, index) => {
             return (
               <div className={`flex justify-between ${deletedItem?._id === a._id ? " opacity-50" : ""}`} key={index}>

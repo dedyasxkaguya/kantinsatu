@@ -11,13 +11,13 @@ const ItemDataSkeleton = () => {
                     return (
                         <Card key={index} className=' col-span-2 animate-pulse'>
                             <CardHeader>
-                                <CardTitle className=' flex justify-between items-center gap-2 text-neutral-400 bg-neutral-400 rounded'>
+                                <CardTitle className=' flex justify-between items-center gap-2 text-neutral-200 bg-neutral-200 rounded'>
                                     <p>Kimpul</p>
                                     <div className=" rounded-full p-1">
                                         : <EllipsisIcon size={'12px'} />
                                     </div>
                                 </CardTitle>
-                                <CardDescription className=' text-neutral-400 bg-neutral-400 rounded w-fit'>15 Item</CardDescription>
+                                <CardDescription className=' text-neutral-200 bg-neutral-200 rounded w-fit'>15 Item</CardDescription>
                             </CardHeader>
                         </Card>
                     )

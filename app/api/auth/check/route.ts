@@ -1,3 +1,5 @@
+
+import connectMongo from "@/app/lib/connectMongo";
 import { UserInterface } from "@/app/lib/user";
 import { VendorInterface } from "@/app/lib/vendor";
 import User from "@/app/models/user";
@@ -7,6 +9,9 @@ import { NextResponse } from "next/server";
 
 export const GET = async () => {
   try {
+
+    await connectMongo()
+
     const cookieStore = await cookies();
     const token = cookieStore.get("token")?.value;
     if (token) {

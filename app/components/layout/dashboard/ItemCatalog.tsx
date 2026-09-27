@@ -14,6 +14,7 @@ import ItemModal from '../ItemModal'
 import { getVendorDashboardData } from '@/app/lib/vendor'
 import { getDashboardData } from '@/app/lib/admin'
 import ItemCardSkeleton from '../../skeleton/ItemCardSkeleton'
+import OrVeNiSkeleton from '../../skeleton/OrVeNiSkeleton'
 
 interface itemCataloginterface {
   isAdmin?: boolean
@@ -266,6 +267,11 @@ const ItemCatalog = ({ isAdmin }: itemCataloginterface) => {
       </CardHeader>
       <CardContent className=' max-h-[24dvh] overflow-y-scroll'>
         <section className=' flex flex-col gap-4'>
+          {!filteredData && Array.from({ length: 6 }).map((a, index) => {
+            return (
+              <OrVeNiSkeleton key={index}/>
+            )
+          })}
           {filteredData && filteredData.map((a, index) => {
             return (
               <div className=" flex justify-between" key={index}>

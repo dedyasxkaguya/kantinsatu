@@ -11,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea'
 import CustomAlert from '../../ui/CustomAlert'
 import { AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { variantEnum } from '../../ui/UserLoginAlert'
+import OrVeNiSkeleton from '../../skeleton/OrVeNiSkeleton'
 
 const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
 
@@ -64,7 +65,6 @@ const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
                 }, 256);
             }
         } else {
-            console.error("Something Wrong")
             setTimeout(() => {
                 setLoad(false)
             }, 256);
@@ -80,6 +80,11 @@ const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
             </CardHeader>
             <CardContent className=' max-h-[24dvh] overflow-y-scroll'>
                 <section className=' flex flex-col gap-4'>
+                    {!data && Array.from({ length: 6 }).map((a, index) => {
+                        return (
+                            <OrVeNiSkeleton key={index} />
+                        )
+                    })}
                     {data.vendors.map((a, index) => {
                         return (
                             <div className=" flex justify-between" key={index}>
@@ -114,14 +119,6 @@ const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
                                 Vendor{"'"}s Name
                             </FieldDescription>
                         </Field>
-                        {/* <Field className=' gap-1'>
-                            <FieldContent>
-                                <Input defaultValue={selectedItem?.price} onChange={(e) => handleContactValue(e)} className='bg-neutral-100' />
-                            </FieldContent>
-                            <FieldDescription>
-                                Item{"'"}s price
-                            </FieldDescription>
-                        </Field> */}
                         <Field className=' gap-1'>
                             <FieldContent>
                                 <Input defaultValue={selectedItem?.contact} onChange={(e) => handleContactValue(e)} className='bg-neutral-100' />
