@@ -10,17 +10,17 @@ import ItemCardSkeleton from '../skeleton/ItemCardSkeleton'
 
 const HomeCatalog = () => {
 
-    const [show, setShow] = useState<boolean>(false)
-    const [showItem, setShowItem] = useState<boolean>(false)
-    const [data, setData] = useState<ItemInterface[]>([])
-    const [dataFiltered, setDataFiltered] = useState<ItemInterface[]>([])
-    const [type, setType] = useState<string>()
-    const [className, setClassName] = useState<string>()
+    const [data, setData] = useState<ItemInterface[]>()
+    const [dataFiltered, setDataFiltered] = useState<ItemInterface[]>()
     const [selectedItem, setSelectedItem] = useState<ItemInterface | null>()
+    const [showItem, setShowItem] = useState<boolean>(false)
+    const [show, setShow] = useState<boolean>(false)
+    const [type, setType] = useState<string>("")
+    const [className, setClassName] = useState<string>()
 
     const types: itemsSelectInterface[] = [
         {
-            label: "All",
+            label: "Semua",
             value: ""
         },
         {
@@ -34,16 +34,12 @@ const HomeCatalog = () => {
         {
             label: "Snack",
             value: "snack"
-        },
-        {
-            label: "Lain Lain",
-            value: "lainnya"
         }
     ]
 
     useEffect(() => {
         const getData = async () => {
-            const data = await getSomeItems(40)
+            const data = await getSomeItems(64)
             setData(data)
             setDataFiltered(data)
         }
@@ -55,16 +51,20 @@ const HomeCatalog = () => {
     }
 
     const handleFilter = (currentType: string, currentClass: string) => {
-        setDataFiltered(
-            itemFilter(
-                data,
-                currentType ? currentType : "",
-                currentClass ? `XI-${currentClass}` : ""
-            )
-        );
+        if(data){
+            setDataFiltered(
+                itemFilter(
+                    data,
+                    currentType ? currentType : "",
+                    currentClass ? `XI-${currentClass}` : ""
+                )
+            );
+        }
     }
 
     const handleTypeFilter = (newType: string) => {
+        console.log(newType, data)
+
         setType(newType);
 
         handleFilter(newType, className ? className : "");
@@ -76,12 +76,14 @@ const HomeCatalog = () => {
     }
 
     const handlePrice = (min: number, max: number | boolean) => {
-        if (typeof (max) == 'number') {
-            const items = data.filter(a => a.price >= min && a.price <= max)
-            setDataFiltered(items)
-        } else {
-            const items = data.filter(a => a.price >= min)
-            setDataFiltered(items)
+        if(data){
+            if (typeof (max) == 'number') {
+                const items = data.filter(a => a.price >= min && a.price <= max)
+                setDataFiltered(items)
+            } else {
+                const items = data.filter(a => a.price >= min)
+                setDataFiltered(items)
+            }
         }
     }
 
@@ -98,8 +100,7 @@ const HomeCatalog = () => {
     return (
         <>
             <main className='p-4'>
-                {/* <p className=' mb-4'>Cari Jajanan !</p> */}
-                <section className=' flex justify-start items-center gap-2 p-4'>
+                <section className=' flex justify-start items-center gap-2 px-4'>
                     <Button className=" border border-neutral-400 p-2 shadow rounded" type='button' variant={'ghost'}
                         onClick={() => handleShow()}>
                         <i className="bi bi-sliders"></i>
@@ -118,8 +119,7 @@ const HomeCatalog = () => {
                     </div>
                 </section>
                 <div className="grid grid-cols-2 gap-4 p-4 max-w-dvw">
-
-                    {!dataFiltered && Array.from({ length: 12 }).map((a, index) => {
+                    {!data && Array.from({ length: 12 }).map((a, index) => {
                         return (
                             <ItemCardSkeleton key={index} />
                         )
@@ -133,8 +133,10 @@ const HomeCatalog = () => {
 
                 </div>
             </main>
-            <HomeFilter func={handleShow} show={show} filterFunc={handleClassFIlter} priceFunc={handlePrice}
+            {data && (
+                <HomeFilter func={handleShow} show={show} filterFunc={handleClassFIlter} priceFunc={handlePrice}
                 lowestPriceItem={[...data].sort((a, b) => a.price - b.price)[0]} />
+            )}
             {/* <UpModal width={96} classAttribute={` fade-up rounded-2xl! 
         ${showItem
                     ? " bottom-2! opacity-100"

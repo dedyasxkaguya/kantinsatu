@@ -1,6 +1,7 @@
 'use client'
 
 import ItemModal from '@/app/components/layout/ItemModal'
+import ItemTableRowSkeleton from '@/app/components/skeleton/ItemRowTableSkeleton'
 import CustomAlert from '@/app/components/ui/CustomAlert'
 import ItemTableRow from '@/app/components/ui/ItemTableRow'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
@@ -213,6 +214,11 @@ const Page = () => {
                     <TableHeader>
                     </TableHeader>
                     <TableBody>
+                        {!sorteddata && Array.from({ length: 12 }).map((a, index) => {
+                            return(
+                                <ItemTableRowSkeleton key={index}/>
+                            )
+                        })}
                         {sorteddata &&
                             sorteddata.filter((a) => { return a.name.toLowerCase().includes(query.toLowerCase()) }).map((a, index) => {
                                 return (

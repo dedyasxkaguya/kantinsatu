@@ -3,13 +3,13 @@
 import CustomAlert from '@/app/components/ui/CustomAlert'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
 import { formatCurrency } from '@/app/lib/currency'
-import { findOrder, OrderInterface, updateOrderApprove, updateOrderReject } from '@/app/lib/order'
+import { deleteOrder, findOrder, OrderInterface, updateOrderApprove, updateOrderReject } from '@/app/lib/order'
 import { formatDayAndmonth } from '@/app/lib/time'
 import { AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
-import { BadgeInfoIcon, BoxesIcon, Calendar1Icon, CheckCircleIcon, ChevronLeftCircleIcon, CookieIcon, EllipsisIcon, GlassWaterIcon, GraduationCapIcon, LoaderIcon, PhoneIcon, SaladIcon, UserIcon, XCircleIcon } from 'lucide-react'
+import { BadgeInfoIcon, BoxesIcon, Calendar1Icon, CheckCircleIcon, ChevronLeftCircleIcon, CookieIcon, EllipsisIcon, GlassWaterIcon, GraduationCapIcon, InfoIcon, LoaderIcon, PhoneIcon, SaladIcon, TrashIcon, UserIcon, XCircleIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
@@ -17,6 +17,7 @@ import React, { useEffect, useState } from 'react'
 const Page = () => {
 
     const [item, setItem] = useState<OrderInterface>()
+    const [deletedItem, setDeletedItem] = useState<OrderInterface | null>()
 
     const [apiHit, setHitCount] = useState<number>(0)
     const [load, setLoad] = useState<boolean>(false)
@@ -85,6 +86,28 @@ const Page = () => {
         }
     }
 
+    const handleShowDelete = async (item: OrderInterface) => {
+        setDeletedItem(item)
+    }
+
+    const handleCloseDelete = () => {
+        setDeletedItem(null)
+    }
+
+    const handleDelete = async (item: OrderInterface) => {
+        const data = await deleteOrder(item._id)
+        setDeletedItem(item)
+        if (data) {
+            setTimeout(() => {
+                setHitCount((prev) => prev + 1)
+                window.location.href = '/dashboard'
+            }, 500);
+            setTimeout(() => {
+                setDeletedItem(null)
+            }, 700);
+        }
+    }
+
     return (
         <main className=" px-4 min-h-full">
             <div className=" flex justify-between items-center p-2">
@@ -92,10 +115,84 @@ const Page = () => {
                     <ChevronLeftCircleIcon className=" m-0" size={'20px'} />
                     <span>Detail Pemesanan</span>
                 </Link>
-                <Button variant={'outline'} size={'lg'}>
-                    Something Ill Add later
-                </Button>
+                {item && (
+                    <Button variant={'destructive'} size={'lg'} onClick={() => handleShowDelete(item)}>
+                        <p>Delete</p>
+                        <TrashIcon />
+                    </Button>
+                )}
             </div>
+            {!item && (
+                <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">
+                    <div className=" flex gap-2 p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+                        <img src={'https://placehold.co/400?text=...'} alt="" className=" aspect-square object-cover rounded-lg max-h-20" />
+                        <div className=" flex flex-col gap-1 justify-center">
+                            <p className=' text-neutral-200 bg-neutral-200 rounded w-fit'>Kimpul</p>
+                            <p className=' text-sm text-neutral-200 bg-neutral-200 rounded w-fit'>{formatCurrency(15000)}</p>
+                            <div className=" text-sm flex gap-2 items-center text-neutral-200 bg-neutral-200 rounded w-fit">
+                                <p>Lainnya</p>
+                                <div className=" rounded-full p-1 h-fit">
+                                    <EllipsisIcon size={'12px'} />
+                                </div>
+                            </div>
+                            <p></p>
+                        </div>
+                    </div>
+                    <section className=" grid grid-cols-2 gap-2 p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+                        <div className=" col-span-2">
+                            <p>Info Pemesan</p>
+                        </div>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded w-fit'>
+                            <UserIcon />
+                            <p>Nama</p>
+                        </div>
+                        <p className=' text-neutral-200 bg-neutral-200 rounded w-fit'>Haexchan</p>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded w-fit'>
+                            <PhoneIcon />
+                            <p>No Telepon</p>
+                        </div>
+                        <p className=' text-neutral-200 bg-neutral-200 rounded w-fit'>081211005944</p>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded w-fit'>
+                            <GraduationCapIcon />
+                            <p>Kelas</p>
+                        </div>
+                        <p className=' uppercase text-neutral-200 bg-neutral-200 rounded w-fit'>XI - RPL</p>
+                        <hr className='col-span-2 my-2' />
+                        <Field className="col-span-2 ">
+                            <FieldLabel className=' text-neutral-200 bg-neutral-200 rounded w-fit'>
+                                Catatan
+                            </FieldLabel>
+                            <Textarea placeholder="" value={"Lorem ipsum dolor sit amet consectetur adipisicing elit."} disabled
+                                className='text-neutral-200 bg-neutral-200 rounded w-fit disabled:text-neutral-200 disabled:bg-neutral-200 disabled:opacity-100' />
+                        </Field>
+                        <hr className='col-span-2 my-2' />
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded w-fit'>
+                                <Calendar1Icon />
+                            <p>Tanggal</p>
+                        </div>
+                        <p className=' text-neutral-200 bg-neutral-200 rounded w-fit'>{formatDayAndmonth(new Date())}</p>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded w-fit'>
+                                <BadgeInfoIcon />
+                            <p>Status</p>
+                        </div>
+                        <p className=' capitalize text-neutral-200 bg-neutral-200 rounded w-fit'>Di-Ulti Saber</p>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded w-fit'>
+                                <BoxesIcon />
+                            <p>Jumlah</p>
+                        </div>
+                        <p className=' text-neutral-200 bg-neutral-200 rounded w-fit'>15 Pcs</p>
+                        <Button className={' grow text-neutral-200 bg-neutral-200 rounded w-fit'} variant={'success'} size={'lg'}>
+                            <CheckCircleIcon />
+                            <p>Approve</p>
+                        </Button>
+                        <Button className={' grow text-neutral-200 bg-neutral-200 rounded w-fit'} variant={'destructive'} size={'lg'}>
+                            <XCircleIcon />
+                            <p>Reject</p>
+                        </Button>
+                    </section>
+                </section>
+
+            )}
             {item && (
                 <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">
                     <div className=" flex gap-2 p-2 rounded-xl bg-neutral-50 border border-neutral-200">
@@ -228,6 +325,29 @@ const Page = () => {
                 </AlertTitle>
                 <AlertDescription>
                     Saving changes on {item?.itemId.name}
+                </AlertDescription>
+            </CustomAlert>
+            <CustomAlert className={`fixed bottom-4 transition-all duration-500 ${deletedItem ? " right-4" : " -right-96"}`} variant={variantEnum.invalid} >
+                <InfoIcon />
+                <AlertTitle className=' text-red-600'>
+                    Are You Sure
+                </AlertTitle>
+                <AlertDescription className=' flex flex-col'>
+                    <div className="">
+                        Deleting Order from {deletedItem?.name}
+                    </div>
+                    {deletedItem && (
+                        <div className=" flex gap-2 w-full">
+                            <Button className={'grow'} size={'lg'} variant={'destructive'}
+                                onClick={() => handleDelete(deletedItem)}>
+                                Yes
+                            </Button>
+                            <Button className={'grow'} size={'lg'} variant={'outline'}
+                                onClick={() => handleCloseDelete()}>
+                                Cancel
+                            </Button>
+                        </div>
+                    )}
                 </AlertDescription>
             </CustomAlert>
         </main>

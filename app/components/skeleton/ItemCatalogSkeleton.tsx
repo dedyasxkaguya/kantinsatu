@@ -19,15 +19,15 @@ const ItemCatalogSkeleton = () => {
                         return (
                             <div className=" flex justify-between animate-pulse" key={index}>
                                 <div className=" flex gap-2 items-center">
-                                    <Button variant={'secondary'} size={'xs'} className={' text-transparent bg-neutral-400 w-fit rounded-xl h-full'}>
+                                    <Button variant={'secondary'} size={'xs'} className={' text-transparent bg-neutral-200 w-fit rounded h-full'}>
                                         <SquarePenIcon />
                                     </Button>
-                                    <div className=" text-transparent bg-neutral-400 w-full rounded-xl">
+                                    <div className=" text-transparent bg-neutral-200 w-full rounded">
                                         <p>X-Kimpul</p>
                                         <p className=' text-[8px]'>{diffForHuman(new Date())}</p>
                                     </div>
                                 </div>
-                                <div className=" p-1 px-4 flex gap-2 items-center text-transparent bg-neutral-400 w-fit rounded-xl">
+                                <div className=" p-1 px-4 flex gap-2 items-center text-transparent bg-neutral-200 w-fit rounded">
                                     <PhoneOutgoingIcon size={'12px'} />
                                     <p className=' text-sm'>081211005944</p>
                                 </div>

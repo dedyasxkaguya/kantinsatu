@@ -3,6 +3,7 @@ import { addFavorite, checkFavoriteItem, ItemInterface } from '@/app/lib/items'
 import { diffForHuman } from '@/app/lib/time'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
 import { HeartIcon } from 'lucide-react'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
@@ -10,9 +11,10 @@ import React, { useEffect, useState } from 'react'
 interface ItemCardInterface {
     data: ItemInterface
     func: (a: ItemInterface) => void
+    className?:string
 }
 
-const ItemCard = ({ data, func }: ItemCardInterface) => {
+const ItemCard = ({ data, func,className }: ItemCardInterface) => {
 
     const [favorited, setFavorited] = useState<boolean>(true)
 
@@ -35,7 +37,7 @@ const ItemCard = ({ data, func }: ItemCardInterface) => {
     }
 
     return (
-        <Card className=' overflow-hidden py-0 rounded-2xl gap-0!'>
+        <Card className={cn(' overflow-hidden py-0 rounded-2xl gap-0!',className)}>
             <section className=" rounded-t-2xl overflow-hidden relative">
                 <Button className={' p-0 m-0 gap-0 overflow-hidden w-full h-full object-cover rounded-none border-none'} onClick={() => handleImageClick(data._id)} variant={'custom'}>
                     <img src={data.photo ? data.photo : "https://images.unsplash.com/photo-1786125800918-a4ebc6c39ce4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw3fHx8ZW58MHx8fHx8"} alt=""

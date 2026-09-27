@@ -1,6 +1,7 @@
 'use client'
 
 import OrderModal from '@/app/components/layout/OrderModal'
+import OrderImageTableRowSkeleton from '@/app/components/skeleton/OrderImageTableRowSkeleton'
 import CustomAlert from '@/app/components/ui/CustomAlert'
 import OrderTableRow from '@/app/components/ui/OrderTableRow'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
@@ -200,10 +201,10 @@ const Page = () => {
                 <div className=" flex justify-between items-center w-full px-2">
                     <Button className=" flex gap-2 items-center" variant={'outline'}
                         onClick={() => handleButtonHref('/admin/orders')}>
-                        <p>Ringkasan Hari Ini</p>
+                        <p>Pesanan Hari Ini</p>
                     </Button>
-                    <Button className=" flex gap-2 items-center" variant={'outline'} disabled>
-                        <p>Detail Pesanan</p>
+                    <Button className=" flex gap-2 items-center" variant={'default'} disabled>
+                        <p>Semua Pesanan</p>
                     </Button>
                 </div>
                 <div className="">
@@ -227,33 +228,13 @@ const Page = () => {
                     </section>
                     <Table>
                         <TableHeader>
-                            {/* <TableRow>
-                                {tableHeadObjectArr.map((a, index) => {
-                                    return (
-                                        <TableHead key={index} className={`capitalize text-sm 
-                                        ${a.label == "name" ? " col-span-2" : ""}`}>
-                                            <Button
-                                                onClick={() => a.key && handleSort(a.key)}
-                                                variant={'ghost'}
-                                                className={'group'} >
-                                                {a.label}
-                                                {activeSort === a.key && a.label !== "Del" && (
-                                                    isAsc ? (
-                                                        <CircleArrowUpIcon className="opacity-100 transition-all duration-300" />
-                                                    ) : (
-                                                        <CircleArrowDownIcon className="opacity-100 transition-all duration-300" />
-                                                    )
-                                                )}
-                                                {activeSort !== a.key && a.sortable && a.label !== "Del" && (
-                                                    <CircleArrowDownIcon className="opacity-0 group-hover:opacity-50 transition-all duration-300" />
-                                                )}
-                                            </Button>
-                                        </TableHead>
-                                    )
-                                })}
-                            </TableRow> */}
                         </TableHeader>
                         <TableBody>
+                            {!sorteddata && Array.from({ length: 6 }).map((a, index) => {
+                                return (
+                                    <OrderImageTableRowSkeleton key={index} />
+                                )
+                            })}
                             {sorteddata && sorteddata.map((a, index) => {
                                 if (a.status.includes(selectedType)) {
                                     return (

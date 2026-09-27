@@ -1,6 +1,7 @@
 'use client'
 
 import OrderModal from '@/app/components/layout/OrderModal'
+import OrderTableRowSkeleton from '@/app/components/skeleton/OrderTableRowSkeleton'
 import CustomAlert from '@/app/components/ui/CustomAlert'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
 import { AdminDashboardData, getDashboardData } from '@/app/lib/admin'
@@ -198,12 +199,12 @@ const Page = () => {
         <main className=' max-w-full'>
             <section className=' flex flex-col justify-center items-center gap-4'>
                 <div className=" flex justify-between items-center w-full px-2">
-                    <Button className=" flex gap-2 items-center" variant={'outline'} disabled>
-                        <p>Ringkasan Hari Ini</p>
+                    <Button className=" flex gap-2 items-center" variant={'default'} disabled>
+                        <p>Pesanan Hari Ini</p>
                     </Button>
                     <Button className=" flex gap-2 items-center" variant={'outline'}
-                    onClick={()=>handleButtonHref('/admin/orders/detail')}>
-                        <p>Detail Pesanan</p>
+                        onClick={() => handleButtonHref('/admin/orders/detail')}>
+                        <p>Semua Pesanan</p>
                     </Button>
                 </div>
                 <div className="">
@@ -252,6 +253,11 @@ const Page = () => {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
+                            {!sorteddata && Array.from({ length: 6 }).map((a, index) => {
+                                return (
+                                    <OrderTableRowSkeleton key={index} />
+                                )
+                            })}
                             {sorteddata && sorteddata.map((a, index) => {
                                 if (new Date(a.updatedAt).getDate() === new Date().getDate()) {
                                     return (
@@ -269,8 +275,7 @@ const Page = () => {
                                                             ? <CheckCircleIcon className=' text-success' size={'8px'} />
                                                             : <XCircleIcon className=' text-destructive' size={'8px'} />}
                                                 </div>
-                                                <p className=' text-ellipsi
-s truncate'>{a.name}</p>
+                                                <p className=' text-ellipsis truncate'>{a.name}</p>
                                             </TableCell>
                                             <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'
                                                 onClick={() => show(a)}>

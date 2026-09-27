@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { CheckCircleIcon, ChevronLeftCircleIcon, HeartIcon, XCircleIcon } from "lucide-react"
+import { ChevronLeftCircleIcon, HeartIcon, XCircleIcon } from "lucide-react"
 import Link from "next/link"
 import { useParams } from "next/navigation"
 import React, { useEffect, useState } from "react"
@@ -39,6 +39,7 @@ const Page = () => {
     const [errorText, setErrorText] = useState<string | null>("")
 
     useEffect(() => {
+        window.scrollTo(0, 0)
         const getItemData = async () => {
             if (id) {
                 const response = await findItem(id.toString())
@@ -135,6 +136,43 @@ const Page = () => {
     }
     return (
         <main className=" p-4 min-h-full">
+            {!item && (
+                <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">
+                    <div className=" flex justify-between items-center">
+                        <Link className={' p-0! m-0! w-fit flex gap-2 text-neutral-200 bg-neutral-200 rounded'} href={'/'}>
+                            <ChevronLeftCircleIcon className=" m-0" size={'20px'} />
+                            <span>Pre Order Item</span>
+                        </Link>
+                        <Button variant={'outline'} size={'lg'}
+                            onClick={() => handleFavorite()}
+                            disabled={favorited}
+                            className={' text-neutral-200 bg-neutral-200 rounded w-fit'}>
+                            <p>Favorite</p>
+                            <HeartIcon />
+                        </Button>
+                    </div>
+                    <img src='https://placehold.co/400?text=...' alt="" className=" aspect-video object-cover rounded-2xl col-span-2 mt-4" />
+                    <div className=" flex flex-col p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+                        <p className=" text-xl font-medium text-neutral-200 bg-neutral-200 rounded w-fit">Kimpul</p>
+                        <p className=" text-neutral-200 bg-neutral-200 rounded w-fit mt-2">{formatCurrency(15000)}</p>
+                        <div className=" mt-4 text-neutral-200 bg-neutral-200 rounded w-fit">
+                            <p>Deskripsi</p>
+                            <p className=" capitalize text-neutral-200 text-xs">
+                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Vitae similique minima quae.
+                            </p>
+                        </div>
+                        <Link className={' flex p-2 items-center gap-2 mt-4 text-neutral-200 bg-neutral-200 rounded w-full'} href={'/'}>
+                            <Avatar className={' text-neutral-200! bg-neutral-200!'}>
+                                <AvatarFallback>CF</AvatarFallback>
+                            </Avatar>
+                            <div className=" flex flex-col justify-start">
+                                <p className=" text-sm ">XI - RPL</p>
+                                <p className=" text-xs font-light">081211005944</p>
+                            </div>
+                        </Link>
+                    </div>
+                </section>
+            )}
             {item && show && (
                 <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">
                     <div className=" flex justify-between items-center">
@@ -155,7 +193,7 @@ const Page = () => {
                         <p>{formatCurrency(item.price)}</p>
                         <div className=" mt-4">
                             <p>Deskripsi</p>
-                            <p className=" capitalize text-neutral-400 text-xs">
+                            <p className=" capitalize text-neutral-200 text-xs">
                                 {item.description}
                             </p>
                         </div>

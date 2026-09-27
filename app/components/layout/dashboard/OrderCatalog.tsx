@@ -248,7 +248,7 @@ const OrderCatalog = ({ isAdmin }: itemCataloginterface) => {
       </CardHeader>
       <CardContent className=' max-h-[24dvh] overflow-y-scroll'>
         <section className=' flex flex-col gap-4'>
-          {!filteredData && Array.from({ length: 6 }).map((a, index) => {
+          {filteredData.length < 1 && Array.from({ length: 6 }).map((a, index) => {
             return (
               <OrVeNiSkeleton key={index} />
             )

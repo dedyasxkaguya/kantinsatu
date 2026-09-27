@@ -176,7 +176,7 @@ const Page = () => {
           </section>
         )}
         <section className=' grid grid-cols-2 gap-2'>
-          {!filteredData && Array.from({ length: 12 }).map((a, index) => {
+          {filteredData.length < 1 && Array.from({ length: 12 }).map((a, index) => {
             return (
               <ItemCardSkeleton key={index} />
             )

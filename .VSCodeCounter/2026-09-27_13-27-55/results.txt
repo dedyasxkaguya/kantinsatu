@@ -1,14 +1,14 @@
-Date : 2026-09-11 12:44:35
+Date : 2026-09-27 13:27:55
 Directory : /media/dedyas/New Volume/PPLG/kantinsatu
-Total : 119 files,  23370 codes, 585 comments, 831 blanks, all 24786 lines
+Total : 152 files,  28163 codes, 570 comments, 1208 blanks, all 29941 lines
 
 Languages
 +--------------------+------------+------------+------------+------------+------------+
 | language           | files      | code       | comment    | blank      | total      |
 +--------------------+------------+------------+------------+------------+------------+
-| JSON               |          4 |     13,807 |          0 |          3 |     13,810 |
-| TypeScript JSX     |         50 |      5,378 |        116 |        492 |      5,986 |
-| TypeScript         |         45 |      2,933 |        402 |        254 |      3,589 |
+| JSON               |          4 |     13,839 |          0 |          3 |     13,842 |
+| TypeScript JSX     |         80 |      9,557 |        100 |        818 |     10,475 |
+| TypeScript         |         48 |      3,515 |        403 |        305 |      4,223 |
 | JavaScript         |          9 |        790 |         19 |         12 |        821 |
 | MS SQL             |          1 |        221 |         25 |         18 |        264 |
 | PostCSS            |          1 |        176 |         21 |         34 |        231 |
@@ -21,59 +21,76 @@ Directories
 +----------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
 | path                                                                                         | files      | code       | comment    | blank      | total      |
 +----------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
-| .                                                                                            |        119 |     23,370 |        585 |        831 |     24,786 |
-| . (Files)                                                                                    |         10 |     11,514 |          4 |         29 |     11,547 |
-| app                                                                                          |         82 |      9,478 |        570 |        555 |     10,603 |
+| .                                                                                            |        152 |     28,163 |        570 |      1,208 |     29,941 |
+| . (Files)                                                                                    |         10 |     11,546 |          4 |         29 |     11,579 |
+| app                                                                                          |        111 |     13,627 |        555 |        881 |     15,063 |
 | app (Files)                                                                                  |          3 |        255 |         22 |         39 |        316 |
-| app/api                                                                                      |         17 |        647 |          0 |         86 |        733 |
+| app/admin                                                                                    |          3 |        804 |         27 |         73 |        904 |
+| app/admin/items                                                                              |          1 |        236 |          0 |         20 |        256 |
+| app/admin/orders                                                                             |          2 |        568 |         27 |         53 |        648 |
+| app/admin/orders (Files)                                                                     |          1 |        312 |          2 |         26 |        340 |
+| app/admin/orders/detail                                                                      |          1 |        256 |         25 |         27 |        308 |
+| app/api                                                                                      |         17 |        714 |          1 |        101 |        816 |
 | app/api/admin                                                                                |          1 |         37 |          0 |          6 |         43 |
 | app/api/admin/dashboard                                                                      |          1 |         37 |          0 |          6 |         43 |
-| app/api/auth                                                                                 |          4 |        175 |          0 |         11 |        186 |
-| app/api/auth (Files)                                                                         |          1 |         77 |          0 |          3 |         80 |
-| app/api/auth/check                                                                           |          1 |         32 |          0 |          3 |         35 |
+| app/api/auth                                                                                 |          4 |        190 |          0 |         16 |        206 |
+| app/api/auth (Files)                                                                         |          1 |         90 |          0 |          5 |         95 |
+| app/api/auth/check                                                                           |          1 |         34 |          0 |          6 |         40 |
 | app/api/auth/logout                                                                          |          1 |         15 |          0 |          2 |         17 |
 | app/api/auth/register                                                                        |          1 |         51 |          0 |          3 |         54 |
-| app/api/item                                                                                 |          3 |         93 |          0 |         13 |        106 |
-| app/api/item (Files)                                                                         |          1 |         45 |          0 |          5 |         50 |
-| app/api/item/find                                                                            |          1 |         25 |          0 |          5 |         30 |
-| app/api/item/find/[id]                                                                       |          1 |         25 |          0 |          5 |         30 |
+| app/api/item                                                                                 |          3 |        128 |          1 |         15 |        144 |
+| app/api/item (Files)                                                                         |          1 |         46 |          1 |          6 |         53 |
+| app/api/item/find                                                                            |          1 |         59 |          0 |          6 |         65 |
+| app/api/item/find/[id]                                                                       |          1 |         59 |          0 |          6 |         65 |
 | app/api/item/vendor                                                                          |          1 |         23 |          0 |          3 |         26 |
 | app/api/item/vendor/[id]                                                                     |          1 |         23 |          0 |          3 |         26 |
-| app/api/order                                                                                |          5 |        209 |          0 |         30 |        239 |
-| app/api/order (Files)                                                                        |          1 |         73 |          0 |         13 |         86 |
-| app/api/order/search                                                                         |          1 |         25 |          0 |          4 |         29 |
-| app/api/order/search/[id]                                                                    |          1 |         25 |          0 |          4 |         29 |
-| app/api/order/update                                                                         |          1 |         46 |          0 |          4 |         50 |
-| app/api/order/update/[id]                                                                    |          1 |         46 |          0 |          4 |         50 |
+| app/api/order                                                                                |          5 |        221 |          0 |         35 |        256 |
+| app/api/order (Files)                                                                        |          1 |         71 |          0 |         13 |         84 |
+| app/api/order/all                                                                            |          1 |         21 |          0 |          3 |         24 |
+| app/api/order/find                                                                           |          1 |         64 |          0 |         10 |         74 |
+| app/api/order/find/[id]                                                                      |          1 |         64 |          0 |         10 |         74 |
 | app/api/order/vendor                                                                         |          2 |         65 |          0 |          9 |         74 |
 | app/api/order/vendor (Files)                                                                 |          1 |         13 |          0 |          3 |         16 |
 | app/api/order/vendor/[id]                                                                    |          1 |         52 |          0 |          6 |         58 |
-| app/api/vendor                                                                               |          4 |        133 |          0 |         26 |        159 |
+| app/api/vendor                                                                               |          4 |        138 |          0 |         29 |        167 |
 | app/api/vendor (Files)                                                                       |          1 |         18 |          0 |          5 |         23 |
 | app/api/vendor/all                                                                           |          1 |         28 |          0 |          4 |         32 |
-| app/api/vendor/dashboard                                                                     |          1 |         35 |          0 |          9 |         44 |
+| app/api/vendor/dashboard                                                                     |          1 |         40 |          0 |         12 |         52 |
 | app/api/vendor/find                                                                          |          1 |         52 |          0 |          8 |         60 |
 | app/api/vendor/find/[id]                                                                     |          1 |         52 |          0 |          8 |         60 |
-| app/components                                                                               |         19 |      1,750 |         37 |        123 |      1,910 |
-| app/components/layout                                                                        |         11 |      1,289 |          9 |         74 |      1,372 |
-| app/components/layout (Files)                                                                |          4 |        379 |          0 |         18 |        397 |
-| app/components/layout/dashboard                                                              |          7 |        910 |          9 |         56 |        975 |
-| app/components/ui                                                                            |          8 |        461 |         28 |         49 |        538 |
-| app/dashboard                                                                                |          3 |        382 |         25 |         56 |        463 |
+| app/components                                                                               |         32 |      2,638 |         43 |        180 |      2,861 |
+| app/components/layout                                                                        |         13 |      1,702 |          1 |         92 |      1,795 |
+| app/components/layout (Files)                                                                |          6 |        678 |          0 |         26 |        704 |
+| app/components/layout/dashboard                                                              |          7 |      1,024 |          1 |         66 |      1,091 |
+| app/components/skeleton                                                                      |          8 |        331 |          0 |         21 |        352 |
+| app/components/ui                                                                            |         11 |        605 |         42 |         67 |        714 |
+| app/dashboard                                                                                |          3 |        477 |          0 |         64 |        541 |
 | app/database                                                                                 |          1 |        221 |         25 |         18 |        264 |
-| app/items                                                                                    |          2 |        283 |          4 |         19 |        306 |
-| app/items/add                                                                                |          2 |        283 |          4 |         19 |        306 |
-| app/lib                                                                                      |         13 |        636 |         16 |         65 |        717 |
-| app/login                                                                                    |          1 |        109 |          0 |          7 |        116 |
-| app/models                                                                                   |         11 |        358 |         11 |         33 |        402 |
-| app/register                                                                                 |          1 |        124 |          0 |          7 |        131 |
-| app/search                                                                                   |          1 |        183 |         27 |         16 |        226 |
-| app/seed                                                                                     |          7 |      1,930 |        391 |         53 |      2,374 |
+| app/favorites                                                                                |          1 |         39 |          0 |          7 |         46 |
+| app/item                                                                                     |          1 |        199 |          0 |         16 |        215 |
+| app/item/[id]                                                                                |          1 |        199 |          0 |         16 |        215 |
+| app/items                                                                                    |          3 |        374 |          4 |         33 |        411 |
+| app/items (Files)                                                                            |          1 |          7 |          0 |          2 |          9 |
+| app/items/add                                                                                |          2 |        367 |          4 |         31 |        402 |
+| app/lib                                                                                      |         16 |      1,143 |         16 |        100 |      1,259 |
+| app/login                                                                                    |          1 |        159 |          0 |         10 |        169 |
+| app/models                                                                                   |         11 |        364 |         11 |         33 |        408 |
+| app/order                                                                                    |          3 |        380 |          0 |         16 |        396 |
+| app/order (Files)                                                                            |          2 |        153 |          0 |          6 |        159 |
+| app/order/[id]                                                                               |          1 |        227 |          0 |         10 |        237 |
+| app/ordered                                                                                  |          1 |        271 |          0 |         13 |        284 |
+| app/ordered/[id]                                                                             |          1 |        271 |          0 |         13 |        284 |
+| app/orders                                                                                   |          1 |        162 |          1 |         17 |        180 |
+| app/register                                                                                 |          1 |        180 |          0 |          8 |        188 |
+| app/search                                                                                   |          1 |        195 |          0 |         19 |        214 |
+| app/seed                                                                                     |          7 |      1,932 |        391 |         54 |      2,377 |
 | app/test                                                                                     |          2 |      2,485 |          1 |         14 |      2,500 |
-| app/vendor                                                                                   |          1 |        115 |         11 |         19 |        145 |
+| app/vendor                                                                                   |          3 |        635 |         13 |         66 |        714 |
 | app/vendor/dashboard                                                                         |          1 |        115 |         11 |         19 |        145 |
-| components                                                                                   |         19 |      2,323 |         11 |        237 |      2,571 |
-| components/ui                                                                                |         19 |      2,323 |         11 |        237 |      2,571 |
+| app/vendor/items                                                                             |          1 |        239 |          0 |         20 |        259 |
+| app/vendor/orders                                                                            |          1 |        281 |          2 |         27 |        310 |
+| components                                                                                   |         23 |      2,935 |         11 |        288 |      3,234 |
+| components/ui                                                                                |         23 |      2,935 |         11 |        288 |      3,234 |
 | hooks                                                                                        |          1 |         15 |          0 |          5 |         20 |
 | lib                                                                                          |          1 |          5 |          0 |          2 |          7 |
 | public                                                                                       |          6 |         35 |          0 |          3 |         38 |
@@ -86,98 +103,130 @@ Files
 | /media/dedyas/New Volume/PPLG/kantinsatu/AGENTS.md                                           | Markdown           |          2 |          2 |          2 |          6 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/CLAUDE.md                                           | Markdown           |          1 |          0 |          1 |          2 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/README.md                                           | Markdown           |         23 |          0 |         14 |         37 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/admin/items/page.tsx                            | TypeScript JSX     |        236 |          0 |         20 |        256 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/admin/orders/detail/page.tsx                    | TypeScript JSX     |        256 |         25 |         27 |        308 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/admin/orders/page.tsx                           | TypeScript JSX     |        312 |          2 |         26 |        340 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/admin/dashboard/route.ts                    | TypeScript         |         37 |          0 |          6 |         43 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/auth/check/route.ts                         | TypeScript         |         32 |          0 |          3 |         35 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/auth/check/route.ts                         | TypeScript         |         34 |          0 |          6 |         40 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/auth/logout/route.ts                        | TypeScript         |         15 |          0 |          2 |         17 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/auth/register/route.ts                      | TypeScript         |         51 |          0 |          3 |         54 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/auth/route.ts                               | TypeScript         |         77 |          0 |          3 |         80 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/item/find/[id]/route.ts                     | TypeScript         |         25 |          0 |          5 |         30 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/item/route.ts                               | TypeScript         |         45 |          0 |          5 |         50 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/auth/route.ts                               | TypeScript         |         90 |          0 |          5 |         95 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/item/find/[id]/route.ts                     | TypeScript         |         59 |          0 |          6 |         65 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/item/route.ts                               | TypeScript         |         46 |          1 |          6 |         53 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/item/vendor/[id]/route.ts                   | TypeScript         |         23 |          0 |          3 |         26 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/order/route.ts                              | TypeScript         |         73 |          0 |         13 |         86 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/order/search/[id]/route.ts                  | TypeScript         |         25 |          0 |          4 |         29 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/order/update/[id]/route.ts                  | TypeScript         |         46 |          0 |          4 |         50 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/order/all/route.ts                          | TypeScript         |         21 |          0 |          3 |         24 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/order/find/[id]/route.ts                    | TypeScript         |         64 |          0 |         10 |         74 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/order/route.ts                              | TypeScript         |         71 |          0 |         13 |         84 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/order/vendor/[id]/route.ts                  | TypeScript         |         52 |          0 |          6 |         58 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/order/vendor/route.ts                       | TypeScript         |         13 |          0 |          3 |         16 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/vendor/all/route.ts                         | TypeScript         |         28 |          0 |          4 |         32 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/vendor/dashboard/route.ts                   | TypeScript         |         35 |          0 |          9 |         44 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/vendor/dashboard/route.ts                   | TypeScript         |         40 |          0 |         12 |         52 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/vendor/find/[id]/route.ts                   | TypeScript         |         52 |          0 |          8 |         60 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/api/vendor/route.ts                             | TypeScript         |         18 |          0 |          5 |         23 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/ItemModal.tsx                 | TypeScript JSX     |        118 |          0 |          3 |        121 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/Navbar.tsx                    | TypeScript JSX     |         22 |          0 |          2 |         24 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/OrderModal.tsx                | TypeScript JSX     |        135 |          0 |          3 |        138 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/UpModal.tsx                   | TypeScript JSX     |         18 |          0 |          3 |         21 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/UserSidebar.tsx               | TypeScript JSX     |        239 |          0 |          9 |        248 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/UserSidebar.tsx               | TypeScript JSX     |        285 |          0 |         11 |        296 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/VendorGroup.tsx               | TypeScript JSX     |        100 |          0 |          4 |        104 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/ItemCatalog.tsx     | TypeScript JSX     |        328 |          0 |         20 |        348 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/OrderCatalog.tsx    | TypeScript JSX     |        140 |          0 |         12 |        152 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/ItemCatalog.tsx     | TypeScript JSX     |        296 |          0 |         23 |        319 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/OrderCatalog.tsx    | TypeScript JSX     |        281 |          0 |         19 |        300 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/PriceTraffic.tsx    | TypeScript JSX     |        108 |          0 |          4 |        112 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/VendorCatalog.tsx   | TypeScript JSX     |        163 |          9 |         10 |        182 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/VendorCatalog.tsx   | TypeScript JSX     |        168 |          1 |         10 |        179 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/VendorChart.tsx     | TypeScript JSX     |         52 |          0 |          3 |         55 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/VendorStatistic.tsx | TypeScript JSX     |         80 |          0 |          4 |         84 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/dashboard/itemsData.tsx       | TypeScript JSX     |         39 |          0 |          3 |         42 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/ItemCardSkeleton.tsx        | TypeScript JSX     |         42 |          0 |          2 |         44 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/ItemCatalogSkeleton.tsx     | TypeScript JSX     |         40 |          0 |          3 |         43 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/ItemDataSkeleton.tsx        | TypeScript JSX     |         27 |          0 |          3 |         30 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/ItemRowTableSkeleton.tsx    | TypeScript JSX     |         35 |          0 |          3 |         38 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/OrVeNiSkeleton.tsx          | TypeScript JSX     |         24 |          0 |          2 |         26 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/OrderCatalogSkeleton.tsx    | TypeScript JSX     |         40 |          0 |          3 |         43 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/PriceTrafficSkeleton.tsx    | TypeScript JSX     |         83 |          0 |          2 |         85 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/VendorCatalogSkeleton.tsx   | TypeScript JSX     |         40 |          0 |          3 |         43 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/CheckUser.tsx                     | TypeScript JSX     |         33 |          0 |          5 |         38 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/CustomAlert.tsx                   | TypeScript JSX     |         32 |          0 |          5 |         37 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/HomeCarousel.tsx                  | TypeScript JSX     |         41 |          0 |          5 |         46 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/HomeCatalog.tsx                   | TypeScript JSX     |        145 |         28 |         15 |        188 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/HomeCatalog.tsx                   | TypeScript JSX     |        123 |         41 |         18 |        182 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/HomeFilter.tsx                    | TypeScript JSX     |        134 |          0 |          9 |        143 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/ItemCard.tsx                      | TypeScript JSX     |         65 |          0 |          8 |         73 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/ItemTableRow.tsx                  | TypeScript JSX     |         53 |          0 |          3 |         56 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/Modal.tsx                         | TypeScript JSX     |         17 |          0 |          3 |         20 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/OrderTableRow.tsx                 | TypeScript JSX     |         48 |          1 |          4 |         53 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/Unauthorized.tsx                  | TypeScript JSX     |         13 |          0 |          2 |         15 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/UserLoginAlert.tsx                | TypeScript JSX     |         46 |          0 |          5 |         51 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/dashboard/AdminDashboard.tsx                    | TypeScript JSX     |        241 |         22 |         34 |        297 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/dashboard/VendorDashboard.tsx                   | TypeScript JSX     |        111 |          3 |         17 |        131 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/dashboard/AdminDashboard.tsx                    | TypeScript JSX     |        304 |          0 |         34 |        338 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/dashboard/VendorDashboard.tsx                   | TypeScript JSX     |        143 |          0 |         25 |        168 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/dashboard/page.tsx                              | TypeScript JSX     |         30 |          0 |          5 |         35 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/database/db.sql                                 | MS SQL             |        221 |         25 |         18 |        264 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/favorites/page.tsx                              | TypeScript JSX     |         39 |          0 |          7 |         46 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/globals.css                                     | PostCSS            |        176 |         21 |         34 |        231 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/items/add/AddForm.tsx                           | TypeScript JSX     |        254 |          4 |         15 |        273 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/item/[id]/page.tsx                              | TypeScript JSX     |        199 |          0 |         16 |        215 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/items/add/AddForm.tsx                           | TypeScript JSX     |        338 |          4 |         27 |        369 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/items/add/page.tsx                              | TypeScript JSX     |         29 |          0 |          4 |         33 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/items/page.tsx                                  | TypeScript JSX     |          7 |          0 |          2 |          9 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/layout.tsx                                      | TypeScript JSX     |         42 |          0 |          3 |         45 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/admin.ts                                    | TypeScript         |         72 |          0 |          8 |         80 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/auth.ts                                     | TypeScript         |         10 |          0 |          1 |         11 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/className.ts                                | TypeScript         |        210 |          0 |          4 |        214 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/cloudinary.ts                               | TypeScript         |          7 |          0 |          2 |          9 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/connectMongo.js                             | JavaScript         |         60 |          0 |          1 |         61 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/connectMongo.ts                             | TypeScript         |         11 |          0 |          2 |         13 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/currency.ts                                 | TypeScript         |         18 |          0 |          5 |         23 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/encryption.ts                               | TypeScript         |         24 |         13 |          9 |         46 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/external.ts                                 | TypeScript         |          4 |          0 |          0 |          4 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/items.ts                                    | TypeScript         |        119 |          0 |         10 |        129 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/order.ts                                    | TypeScript         |         28 |          0 |          3 |         31 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/time.ts                                     | TypeScript         |          8 |          0 |          3 |         11 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/external.ts                                 | TypeScript         |          7 |          0 |          2 |          9 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/items.ts                                    | TypeScript         |        182 |          0 |         20 |        202 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/order.ts                                    | TypeScript         |        155 |          1 |         13 |        169 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/time.ts                                     | TypeScript         |         22 |          0 |          5 |         27 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/uploadImage.ts                              | TypeScript         |         41 |          0 |          4 |         45 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/user.js                                     | JavaScript         |         89 |          1 |          1 |         91 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/user.ts                                     | TypeScript         |         61 |          1 |          7 |         69 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/vendor.ts                                   | TypeScript         |        132 |          1 |         15 |        148 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/login/page.tsx                                  | TypeScript JSX     |        109 |          0 |          7 |        116 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/user.ts                                     | TypeScript         |         78 |          0 |          8 |         86 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/vendor.ts                                   | TypeScript         |        157 |          1 |         15 |        173 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/login/page.tsx                                  | TypeScript JSX     |        159 |          0 |         10 |        169 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/details.ts                               | TypeScript         |         13 |          0 |          4 |         17 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/items.js                                 | JavaScript         |         38 |          0 |          1 |         39 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/models/items.ts                                 | TypeScript         |         47 |          0 |          5 |         52 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/models/items.ts                                 | TypeScript         |         49 |          0 |          5 |         54 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/orders.js                                | JavaScript         |         28 |          0 |          1 |         29 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/models/orders.ts                                | TypeScript         |         36 |          0 |          4 |         40 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/models/orders.ts                                | TypeScript         |         40 |          0 |          4 |         44 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/places.ts                                | TypeScript         |         20 |          0 |          3 |         23 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/requests.ts                              | TypeScript         |         34 |          0 |          3 |         37 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/students.ts                              | TypeScript         |         37 |          0 |          3 |         40 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/user.js                                  | JavaScript         |         33 |          0 |          1 |         34 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/user.ts                                  | TypeScript         |         37 |          0 |          5 |         42 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/models/vendors.ts                               | TypeScript         |         35 |         11 |          3 |         49 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/order/OrderSend.tsx                             | TypeScript JSX     |         32 |          0 |          2 |         34 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/order/Orderpage.tsx                             | TypeScript JSX     |        121 |          0 |          4 |        125 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/order/[id]/page.tsx                             | TypeScript JSX     |        227 |          0 |         10 |        237 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/ordered/[id]/page.tsx                           | TypeScript JSX     |        271 |          0 |         13 |        284 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/orders/page.tsx                                 | TypeScript JSX     |        162 |          1 |         17 |        180 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/page.tsx                                        | TypeScript JSX     |         37 |          1 |          2 |         40 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/register/page.tsx                               | TypeScript JSX     |        124 |          0 |          7 |        131 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/search/page.tsx                                 | TypeScript JSX     |        183 |         27 |         16 |        226 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/register/page.tsx                               | TypeScript JSX     |        180 |          0 |          8 |        188 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/search/page.tsx                                 | TypeScript JSX     |        195 |          0 |         19 |        214 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/detailseed.ts                              | TypeScript         |         24 |          0 |          3 |         27 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/itemseed.js                                | JavaScript         |        386 |         13 |          1 |        400 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/itemseed.ts                                | TypeScript         |      1,176 |        375 |         24 |      1,575 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/orderseed.js                               | JavaScript         |        136 |          3 |          1 |        140 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/orderseed.ts                               | TypeScript         |         80 |          0 |         14 |         94 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/orderseed.ts                               | TypeScript         |         82 |          0 |         15 |         97 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/userseed.ts                                | TypeScript         |         46 |          0 |          4 |         50 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/vendorseed.ts                              | TypeScript         |         82 |          0 |          6 |         88 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/test/main.json                                  | JSON               |      2,378 |          0 |          0 |      2,378 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/test/main.ts                                    | TypeScript         |        107 |          1 |         14 |        122 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/app/vendor/dashboard/page.tsx                       | TypeScript JSX     |        115 |         11 |         19 |        145 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/vendor/items/page.tsx                           | TypeScript JSX     |        239 |          0 |         20 |        259 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/vendor/orders/page.tsx                          | TypeScript JSX     |        281 |          2 |         27 |        310 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components.json                                     | JSON               |         25 |          0 |          1 |         26 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/alert.tsx                             | TypeScript JSX     |         69 |          0 |          8 |         77 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/aspect-ratio.tsx                      | TypeScript JSX     |         20 |          0 |          3 |         23 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/avatar.tsx                            | TypeScript JSX     |        100 |          0 |         10 |        110 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/button.tsx                            | TypeScript JSX     |         55 |          0 |          4 |         59 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/button-group.tsx                      | TypeScript JSX     |         81 |          0 |          7 |         88 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/button.tsx                            | TypeScript JSX     |         57 |          0 |          4 |         61 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/card.tsx                              | TypeScript JSX     |         94 |          0 |         10 |        104 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/carousel.tsx                          | TypeScript JSX     |        215 |          0 |         28 |        243 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/chart.tsx                             | TypeScript JSX     |        339 |          1 |         34 |        374 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/collapsible.tsx                       | TypeScript JSX     |         16 |          0 |          6 |         22 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/combobox.tsx                          | TypeScript JSX     |        277 |          0 |         21 |        298 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/field.tsx                             | TypeScript JSX     |        218 |          0 |         21 |        239 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/input-group.tsx                       | TypeScript JSX     |        147 |          0 |         12 |        159 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/input.tsx                             | TypeScript JSX     |         17 |          0 |          3 |         20 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/label.tsx                             | TypeScript JSX     |         16 |          0 |          5 |         21 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/popover.tsx                           | TypeScript JSX     |         81 |          0 |          9 |         90 |
@@ -186,14 +235,15 @@ Files
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/sheet.tsx                             | TypeScript JSX     |        125 |          0 |         14 |        139 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/sidebar.tsx                           | TypeScript JSX     |        664 |         10 |         50 |        724 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/skeleton.tsx                          | TypeScript JSX     |         11 |          0 |          3 |         14 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/table.tsx                             | TypeScript JSX     |        105 |          0 |         11 |        116 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/textarea.tsx                          | TypeScript JSX     |         15 |          0 |          4 |         19 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/components/ui/tooltip.tsx                           | TypeScript JSX     |         59 |          0 |          7 |         66 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/eslint.config.mjs                                   | JavaScript         |         14 |          2 |          3 |         19 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/hooks/use-mobile.ts                                 | TypeScript         |         15 |          0 |          5 |         20 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/lib/utils.ts                                        | TypeScript         |          5 |          0 |          2 |          7 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/next.config.ts                                      | TypeScript         |          5 |          0 |          3 |          8 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/package-lock.json                                   | JSON               |     11,353 |          0 |          1 |     11,354 |
-| /media/dedyas/New Volume/PPLG/kantinsatu/package.json                                        | JSON               |         51 |          0 |          1 |         52 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/package-lock.json                                   | JSON               |     11,383 |          0 |          1 |     11,384 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/package.json                                        | JSON               |         53 |          0 |          1 |         54 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/postcss.config.mjs                                  | JavaScript         |          6 |          0 |          2 |          8 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/public/Logo.tsx                                     | TypeScript JSX     |         30 |          0 |          3 |         33 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/public/file.svg                                     | XML                |          1 |          0 |          0 |          1 |
@@ -202,5 +252,5 @@ Files
 | /media/dedyas/New Volume/PPLG/kantinsatu/public/vercel.svg                                   | XML                |          1 |          0 |          0 |          1 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/public/window.svg                                   | XML                |          1 |          0 |          0 |          1 |
 | /media/dedyas/New Volume/PPLG/kantinsatu/tsconfig.json                                       | JSON with Comments |         34 |          0 |          1 |         35 |
-| Total                                                                                        |                    |     23,370 |        585 |        831 |     24,786 |
+| Total                                                                                        |                    |     28,163 |        570 |      1,208 |     29,941 |
 +----------------------------------------------------------------------------------------------+--------------------+------------+------------+------------+------------+

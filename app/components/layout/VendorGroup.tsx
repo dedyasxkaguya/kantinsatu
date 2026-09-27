@@ -1,18 +1,26 @@
-import { encrypt } from '@/app/lib/encryption'
-import { bangunan, informatika, JurusanInterface, listrik, mesin } from '@/app/lib/vendor'
+'use client'
+
+import { categorizeCanteens, getVendorsLite, JurusanGroupInterface } from '@/app/lib/vendor'
 import { SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar'
 import { Building2Icon, CodeXmlIcon, SettingsIcon, ZapIcon } from 'lucide-react'
-import Link from 'next/link'
-import React from 'react'
+import { useEffect, useState } from 'react'
 
 const VendorGroup = () => {
 
-    const vendors: JurusanInterface[] = [
-        ...informatika,
-        ...bangunan,
-        ...mesin,
-        ...listrik
-    ]
+    const [data, setData] = useState<JurusanGroupInterface>()
+
+    useEffect(() => {
+        const getData = async () => {
+            const res = await getVendorsLite()
+            if (res) {
+                const data = categorizeCanteens(res)
+                if (data) {
+                    setData(data)
+                }
+            }
+        }
+        getData()
+    }, [])
 
     return (
         <SidebarGroup>
@@ -26,12 +34,12 @@ const VendorGroup = () => {
                         <span>Informatika</span>
                     </SidebarMenuButton>
                     <SidebarMenuSub>
-                        {informatika.map((a, index) => {
+                        {data?.informatika?.map((a, index) => {
                             return (
                                 <SidebarMenuSubItem key={index}>
-                                    {a.value && (
-                                        <SidebarMenuSubButton href={`/${encrypt(a.value?.toLowerCase())}`}>
-                                            <span>{a.label}</span>
+                                    {a._id && (
+                                        <SidebarMenuSubButton href={`/${a._id}`}>
+                                            <span>{a.name}</span>
                                         </SidebarMenuSubButton>
                                     )}
                                 </SidebarMenuSubItem>
@@ -45,12 +53,12 @@ const VendorGroup = () => {
                         <span>Listrik</span>
                     </SidebarMenuButton>
                     <SidebarMenuSub>
-                        {listrik.map((a, index) => {
+                        {data?.listrik?.map((a, index) => {
                             return (
                                 <SidebarMenuSubItem key={index}>
-                                    {a.value && (
-                                        <SidebarMenuSubButton href={`/${encrypt(a.value?.toLowerCase())}`}>
-                                            <span>{a.label}</span>
+                                    {a._id && (
+                                        <SidebarMenuSubButton href={`/${a._id}`}>
+                                            <span>{a.name}</span>
                                         </SidebarMenuSubButton>
                                     )}
                                 </SidebarMenuSubItem>
@@ -64,12 +72,12 @@ const VendorGroup = () => {
                         <span>Bangunan</span>
                     </SidebarMenuButton>
                     <SidebarMenuSub>
-                        {bangunan.map((a, index) => {
+                        {data?.bangunan?.map((a, index) => {
                             return (
                                 <SidebarMenuSubItem key={index}>
-                                    {a.value && (
-                                        <SidebarMenuSubButton href={`/${encrypt(a.value?.toLowerCase())}`}>
-                                            <span>{a.label}</span>
+                                    {a._id && (
+                                        <SidebarMenuSubButton href={`/${a._id}`}>
+                                            <span>{a.name}</span>
                                         </SidebarMenuSubButton>
                                     )}
                                 </SidebarMenuSubItem>
@@ -83,12 +91,12 @@ const VendorGroup = () => {
                         <span>Mesin</span>
                     </SidebarMenuButton>
                     <SidebarMenuSub>
-                        {mesin.map((a, index) => {
+                        {data?.mesin?.map((a, index) => {
                             return (
                                 <SidebarMenuSubItem key={index}>
-                                    {a.value && (
-                                        <SidebarMenuSubButton href={`/${encrypt(a.value?.toLowerCase())}`}>
-                                            <span>{a.label}</span>
+                                    {a._id && (
+                                        <SidebarMenuSubButton href={`/${a._id}`}>
+                                            <span>{a.name}</span>
                                         </SidebarMenuSubButton>
                                     )}
                                 </SidebarMenuSubItem>

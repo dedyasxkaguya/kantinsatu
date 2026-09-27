@@ -67,6 +67,22 @@ export interface TopLevelUpdate {
   status: boolean;
   data: VendorInterface;
 }
+
+export interface JurusanObjectInterface {
+  _id: string;
+  name: string;
+  description: string;
+  contact: string;
+  updatedAt: string;
+}
+
+export interface JurusanGroupInterface {
+  informatika: JurusanObjectInterface[];
+  bangunan: JurusanObjectInterface[];
+  mesin: JurusanObjectInterface[];
+  listrik: JurusanObjectInterface[]; 
+}
+
 export const informatika: JurusanInterface[] = [
   {
     label: "XI-RPL",
@@ -115,9 +131,48 @@ export const listrik: JurusanInterface[] = [
   },
 ];
 
+
+export const categorizeCanteens = (canteens: JurusanObjectInterface[]): JurusanGroupInterface  => {
+  const result: JurusanGroupInterface = {
+    informatika: [],
+    bangunan: [],
+    mesin: [],
+    listrik: [],
+  };
+
+  const informatikaCodes = ["SIJA", "RPL", "TKJ"];
+  const bangunanCodes = ["TKP", "DPIB"];
+  const mesinCodes = ["TKR", "DGM", "TP"];
+
+  canteens.forEach((item) => {
+    const name = item.name.toUpperCase();
+
+    if (informatikaCodes.some((code) => name.includes(code))) {
+      result.informatika.push(item);
+    } else if (bangunanCodes.some((code) => name.includes(code))) {
+      result.bangunan.push(item);
+    } else if (mesinCodes.some((code) => name.includes(code))) {
+      result.mesin.push(item);
+    } else {
+      result.listrik.push(item);
+    }
+  });
+
+  return result;
+}
+
 export const getVendors = async () => {
   try {
     const response = await axios.get<TopLevelVendor>("/api/vendor");
+    const data = response.data;
+    return data.data;
+  } catch {
+    return;
+  }
+};
+export const getVendorsLite = async () => {
+  try {
+    const response = await axios.get<{ status: boolean; data: JurusanObjectInterface[] }>("/api/vendor/lite");
     const data = response.data;
     return data.data;
   } catch {
@@ -129,6 +184,17 @@ export const searchVendor = async (id: string) => {
   try {
     const response = await axios.get<{ status: boolean; data: VendorID }>(
       `/api/vendor/find/${id}`,
+    );
+    const data = await response.data;
+    return data.data;
+  } catch {
+    return;
+  }
+};
+export const searchVendorFull = async (id: string) => {
+  try {
+    const response = await axios.get<{ status: boolean; data: VendorInterface }>(
+      `/api/vendor/all/${id}`,
     );
     const data = await response.data;
     return data.data;
@@ -170,3 +236,4 @@ export const updateVendor = async (
     return;
   }
 };
+
