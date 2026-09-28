@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { CheckCircleIcon, LoaderIcon, Trash2Icon, TrashIcon, XCircleIcon, XIcon } from 'lucide-react'
 import { OrderInterface } from '@/app/lib/order'
 import { formatDayAndmonth } from '@/app/lib/time'
+import { Textarea } from '@/components/ui/textarea'
 
 interface OrderModalInterface {
     data: OrderInterface
@@ -74,7 +75,7 @@ const OrderModal = ({ data, isShow, load, funcDelete, funcClose, funcApproveItem
                             <FieldDescription>
                                 Order{"'"}s note
                             </FieldDescription>
-                            <p>{data.note}</p>
+                            <Textarea value={data.note} disabled/>
                         </FieldContent>
                     </Field>
                 </div>

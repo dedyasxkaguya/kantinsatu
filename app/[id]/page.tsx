@@ -91,7 +91,7 @@ const Page = () => {
                     <p className="">
                         List Makanan {data?.name}
                     </p>
-                    <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 w-full">
+                    <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
                         {dataMakanan.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
@@ -107,7 +107,7 @@ const Page = () => {
                     <p className="">
                         List Minuman {data?.name}
                     </p>
-                    <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 w-full">
+                    <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
                         {dataMinuman.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
@@ -123,7 +123,7 @@ const Page = () => {
                     <p className="">
                         List Snack {data?.name}
                     </p>
-                    <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 w-full">
+                    <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
                         {dataSnack.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
@@ -139,7 +139,7 @@ const Page = () => {
                     <p className="">
                         List Item Lainnya {data?.name}
                     </p>
-                    <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 w-full">
+                    <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
                         {dataLainnya.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
@@ -150,7 +150,7 @@ const Page = () => {
                     </div>
                 </section>
             )}
-            <section className="grid grid-cols-2 gap-4 w-dvw">
+            <section className="grid grid-cols-2 gap-4 max-w-dvw -m-4 p-4">
                 {!data && Array.from({ length: 12 }).map((a, index) => {
                     return (
                         <ItemCardSkeleton key={index} />
@@ -159,7 +159,7 @@ const Page = () => {
 
                 {data && data.items?.map((a, index) => {
                     return (
-                        <ItemCard key={index} func={handleShowItem} data={a} className='max-w-[48dvw]'/>
+                        <ItemCard key={index} func={handleShowItem} data={a} className=''/>
                     )
                 })}
             </section>
