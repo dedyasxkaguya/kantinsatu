@@ -2,10 +2,10 @@
 
 import { getVendorDashboardData, searchVendor, VendorDashboardInterfaceData } from '../lib/vendor'
 import React, { use, useEffect, useState } from 'react'
-import { Card } from '@/components/ui/card'
-import { SquarePlusIcon, UserIcon } from 'lucide-react'
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { CookieIcon, EllipsisIcon, GlassWaterIcon, HeartIcon, ReceiptTextIcon, SaladIcon, SquarePlusIcon, UserIcon } from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import { ItemInterface, VendorID } from '../lib/items'
+import { FavoriteItemsInterface, getMostFavoritedItem, ItemInterface, VendorID } from '../lib/items'
 import { Button } from '@/components/ui/button'
 import PriceTraffic from '../components/layout/dashboard/PriceTraffic'
 import ItemsData from '../components/layout/dashboard/itemsData'
@@ -18,6 +18,7 @@ import OrderCatalogSkeleton from '../components/skeleton/OrderCatalogSkeleton'
 import ItemCatalogSkeleton from '../components/skeleton/ItemCatalogSkeleton'
 import PriceTrafficSkeleton from '../components/skeleton/PriceTrafficSkeleton'
 import ItemDataSkeleton from '../components/skeleton/ItemDataSkeleton'
+import { getVendorOrder } from '../lib/order'
 
 export interface ChartBarInterface {
   name: string
@@ -41,6 +42,9 @@ const VendorDashboard = ({ user }: VendorDashboardInterface) => {
   const [drinkArray, setDrinkArray] = useState<ItemInterface[]>([])
   const [snackArray, setSnackArray] = useState<ItemInterface[]>([])
   const [otherArray, setOtherArray] = useState<ItemInterface[]>([])
+
+  const [favoriteArray, setFavoriteArray] = useState<FavoriteItemsInterface[]>()
+  const [orderArray, setOrderArray] = useState<FavoriteItemsInterface[]>()
 
   const [showAddItem, setShowAddItem] = useState<boolean>(false)
 
@@ -93,6 +97,19 @@ const VendorDashboard = ({ user }: VendorDashboardInterface) => {
         const response = await searchVendor(user._id ? user._id : '')
         const data = response
         setVendor(data)
+        if (data) {
+          const res = await getMostFavoritedItem(data._id.toString())
+          const resOrder = await getVendorOrder(data._id.toString())
+          if (res) {
+            const sorted = res.sort((a, b) => b.count - a.count)
+            setFavoriteArray(sorted)
+          }
+          if (resOrder) {
+            const sorted = resOrder.sort((a, b) => b.count - a.count)
+            setOrderArray(sorted)
+          }
+        }
+
       }
     }
 
@@ -137,6 +154,73 @@ const VendorDashboard = ({ user }: VendorDashboardInterface) => {
         )}
         {chartData[0].items > 1 && (
           <ItemsData chartData={chartData} />
+        )}
+        {favoriteArray && (
+          <Card className=' col-span-4'>
+            <CardHeader>
+              <CardTitle className=' flex justify-between items-center gap-2'>
+                <p>
+                  Most Favorite Item
+                </p>
+                <div className=" rounded-full bg-red-100 text-red-600 p-1">
+                  <HeartIcon size={'12px'} />
+                </div>
+              </CardTitle>
+              <CardDescription className=' flex justify-between'>
+                <div className=" flex items-center gap-2">
+                  <p>
+                    {favoriteArray[0].name}
+                  </p>
+                  <div className=" rounded-full bg-green-100 text-green-600 p-1">
+                    {favoriteArray[0].type.toLowerCase() == "makanan"
+                      ? <SaladIcon size={'12px'} />
+                      : favoriteArray[0].type.toLowerCase() == "minuman"
+                        ? <GlassWaterIcon size={'12px'} />
+                        : favoriteArray[0].type.toLowerCase() == "snack"
+                          ? <CookieIcon size={'12px'} />
+                          : <EllipsisIcon size={'12px'} />}
+                  </div>
+                </div>
+                <p>
+                  {favoriteArray[0].count} User
+                </p>
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        )}
+        {orderArray && (
+
+          <Card className=' col-span-4'>
+            <CardHeader>
+              <CardTitle className=' flex justify-between items-center gap-2'>
+                <p>
+                  Most Ordered Item
+                </p>
+                <div className=" rounded-full bg-neutral-100 text-neutral-600 p-1">
+                  <ReceiptTextIcon size={'12px'} />
+                </div>
+              </CardTitle>
+              <CardDescription className=' flex justify-between'>
+                <div className=" flex items-center gap-2">
+                  <p>
+                    {orderArray[0].name}
+                  </p>
+                  <div className=" rounded-full bg-green-100 text-green-600 p-1">
+                    {orderArray[0].type.toLowerCase() == "makanan"
+                      ? <SaladIcon size={'12px'} />
+                      : orderArray[0].type.toLowerCase() == "minuman"
+                        ? <GlassWaterIcon size={'12px'} />
+                        : orderArray[0].type.toLowerCase() == "snack"
+                          ? <CookieIcon size={'12px'} />
+                          : <EllipsisIcon size={'12px'} />}
+                  </div>
+                </div>
+                <p>
+                  {orderArray[0].count} Order
+                </p>
+              </CardDescription>
+            </CardHeader>
+          </Card>
         )}
         {!data && (
           <ItemCatalogSkeleton />

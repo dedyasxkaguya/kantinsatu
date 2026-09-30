@@ -42,8 +42,28 @@ export interface TopLevelUpdate {
   data: ItemInterface;
 }
 
+export interface FavoriteItemsInterface {
+  _id: string;
+  vendorId: string;
+  name: string;
+  photo: string;
+  price: number;
+  description: string;
+  type: string;
+  count: number;
+  updatedAt: Date;
+}
+
 import axios from "axios";
 import mongoose, { Types } from "mongoose";
+import {
+  addFavoriteAPI,
+  getFavoritesData,
+  getUserFavorites,
+  ItemInterfaceFavorite,
+  UserFavoriteInterface,
+} from "./favorite";
+import { checkUser } from "./user";
 
 export const getAllItems = async () => {
   try {
@@ -163,6 +183,18 @@ export const checkFavoriteItem = (a: string) => {
   }
 };
 
+const apiAddFavorite = async (a: string) => {
+  try {
+    const user = await checkUser();
+    if (user) {
+      const res = await addFavoriteAPI(a, user._id);
+      console.log(res);
+    }
+  } catch {
+    return;
+  }
+};
+
 export const addFavorite = (a: string) => {
   const localData = localStorage.getItem("favorites");
   const favoriteList: string[] = localData ? JSON.parse(localData) : [""];
@@ -172,6 +204,7 @@ export const addFavorite = (a: string) => {
     return;
   } else {
     if (favoriteList) {
+      apiAddFavorite(a);
       favoriteList.push(a);
       localStorage.setItem("favorites", JSON.stringify(favoriteList));
       return favoriteList;
@@ -182,20 +215,56 @@ export const addFavorite = (a: string) => {
   }
 };
 
-export const fetchFavoriteItems = async (): Promise<ItemInterface[]> => {
+export const fetchFavoriteItems = async (): Promise<
+  UserFavoriteInterface[]
+> => {
   try {
-    const localData = localStorage.getItem("favorites");
-    if (!localData) return [];
-
-    const favoriteIds: string[] = JSON.parse(localData);
-    if (!Array.isArray(favoriteIds) || favoriteIds.length === 0) return [];
-
-    const favoriteSet = new Set(favoriteIds);
-    
-    const items: ItemInterface[] = await getAllItems();
-
-    return items.filter((item) => favoriteSet.has(item._id));
-  } catch{
+    const data = await getUserFavorites();
+    console.log(data);
+    if (data) {
+      return data.data;
+    } else {
+      return [];
+    }
+  } catch {
     return [];
+  }
+};
+
+export const getMostFavoritedItem = async (vendorId: string) => {
+  try {
+    const res = await getFavoritesData();
+    const dataFavorite: FavoriteItemsInterface[] = [];
+    const dataResult: string[] = [];
+    if (res) {
+      const data = res.data.filter((a) => {
+        return String(a.itemId.vendorId) == String(vendorId);
+      });
+      data.map((a) => {
+        if (dataResult.includes(a.itemId._id)) {
+          const item = dataFavorite.find((item) => item._id == a.itemId._id);
+          if (item) {
+            item.count += 1; 
+          }
+        } else {
+          dataResult.push(a.itemId._id);
+          const dataItem: FavoriteItemsInterface = {
+            _id: a.itemId._id,
+            name: a.itemId.name,
+            description: a.itemId.description,
+            photo: a.itemId.photo,
+            type: a.itemId.type,
+            price: a.itemId.price,
+            updatedAt: a.itemId.updatedAt,
+            vendorId: a.itemId.vendorId,
+            count: 1,
+          };
+          dataFavorite.push(dataItem);
+        }
+      });
+      return dataFavorite;
+    }
+  } catch {
+    return;
   }
 };

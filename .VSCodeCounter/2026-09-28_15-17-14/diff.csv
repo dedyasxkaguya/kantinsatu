@@ -1,0 +1,21 @@
+"filename", "language", "TypeScript JSX", "TypeScript", "comment", "blank", "total"
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/[id]/page.tsx", "TypeScript JSX", 158, 0, 0, 12, 170
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/admin/items/page.tsx", "TypeScript JSX", 6, 0, 0, 0, 6
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/admin/orders/detail/page.tsx", "TypeScript JSX", 6, 0, -25, 0, -19
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/admin/orders/page.tsx", "TypeScript JSX", 5, 0, 0, 0, 5
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/api/vendor/all/[id]/route.ts", "TypeScript", 0, 27, 0, 6, 33
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/api/vendor/lite/route.ts", "TypeScript", 0, 18, 0, 5, 23
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/OrderModal.tsx", "TypeScript JSX", 1, 0, 0, 0, 1
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/components/layout/VendorGroup.tsx", "TypeScript JSX", 6, 0, 0, 2, 8
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/OrderImageTableRowSkeleton.tsx", "TypeScript JSX", 30, 0, 1, 2, 33
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/components/skeleton/OrderTableRowSkeleton.tsx", "TypeScript JSX", 33, 0, 0, 2, 35
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/HomeCarousel.tsx", "TypeScript JSX", -1, 0, 0, 0, -1
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/HomeCatalog.tsx", "TypeScript JSX", 3, 0, -1, 0, 2
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/ItemCard.tsx", "TypeScript JSX", 2, 0, 0, 0, 2
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/components/ui/VendorCarousel.tsx", "TypeScript JSX", 63, 0, 1, 6, 70
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/item/[id]/page.tsx", "TypeScript JSX", 38, 0, 0, 0, 38
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/lib/vendor.ts", "TypeScript", 0, 57, 0, 10, 67
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/models/orders.ts", "TypeScript", 0, 1, 0, 0, 1
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/order/[id]/page.tsx", "TypeScript JSX", 116, 0, 0, 4, 120
+"/media/dedyas/New Volume/PPLG/kantinsatu/next.config.ts", "TypeScript", 0, 12, 0, 0, 12
+"Total", "-", 466, 115, -24, 49, 606

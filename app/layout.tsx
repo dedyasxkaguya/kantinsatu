@@ -13,7 +13,7 @@ const raleway = Raleway({ subsets: ['latin'], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
   title: "Kantin Satu",
-  description: "Dibuat olej kelompok Satu XI-RPL",
+  description: "Dibuat oleh kelompok Satu XI-RPL",
 };
 
 export default function RootLayout({
@@ -24,9 +24,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", plusJakarta.variable, raleway.variable, "font-sans", geist.variable)}
-    >
-      <body className="min-h-full flex flex-col">
+      className={cn("h-full", "antialiased", plusJakarta.variable, raleway.variable, "font-sans", geist.variable)}>
+      <body className="min-h-full flex flex-col"> 
         <TooltipProvider>
           <SidebarProvider defaultOpen={false}>
             <UserSidebar />

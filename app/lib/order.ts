@@ -1,4 +1,5 @@
 import axios from "axios";
+import { FavoriteItemsInterface, ItemInterface } from "./items";
 
 export interface OrderInterfaceTopLevel {
   status: boolean;
@@ -38,7 +39,9 @@ export interface ItemID {
 
 export const findOrder = async (id: string) => {
   try {
-    const response = await axios.get<OrderUpdateTopLevel>(`/api/order/find/${id}`);
+    const response = await axios.get<OrderUpdateTopLevel>(
+      `/api/order/find/${id}`,
+    );
     const data = await response.data;
     return data;
   } catch {
@@ -146,23 +149,64 @@ export const addOrders = (a: string) => {
 export const fetchOrders = async (): Promise<OrderInterface[]> => {
   try {
     const localData = localStorage.getItem("orders");
-    console.log("lolos tahap satu");
     if (!localData) return [];
-    console.log("lolos tahap dua");
     const orderIds: string[] = JSON.parse(localData);
     if (!Array.isArray(orderIds) || orderIds.length === 0) return [];
-    console.log("lolos tahap tiga");
 
     const orderSet = new Set(orderIds);
 
     const orders: OrderInterface[] = await getAllOrders();
-
-    console.log("lolos tahap empat");
-    console.log(orderSet)
-    console.log(orders)
+    console.log(orderSet);
+    console.log(orders);
     return orders.filter((order) => orderSet.has(order._id));
   } catch {
-    console.log("emang error");
+    return [];
+  }
+};
+
+export const getVendorOrder = async (id: string) => {
+  try {
+    const res = await getAllOrders();
+    const data = res.filter((a) => {
+      return a.itemId.vendorId == id;
+    });
+
+    console.log(data);
+
+    const dataOrder: ItemID[] = [];
+    const dataOrderId: string[] = [];
+
+    const resDataArray: FavoriteItemsInterface[] = [];
+
+    data.map((a) => {
+      if (dataOrderId.includes(a.itemId._id)) {
+        console.log("Ada duplikat");
+        const dataItem = resDataArray.find((item) => item._id == a.itemId._id);
+        if(dataItem){
+          dataItem.count += 1
+        }
+      } else {
+        dataOrderId.push(a.itemId._id);
+        dataOrder.push(a.itemId);
+        const dataItem: FavoriteItemsInterface = {
+          _id: a.itemId._id,
+          name: a.itemId.name,
+          description: a.itemId.description,
+          photo: a.itemId.photo,
+          type: a.itemId.type,
+          price: a.itemId.price,
+          updatedAt: a.itemId.updatedAt,
+          vendorId: a.itemId.vendorId,
+          count: 1,
+        };
+        resDataArray.push(dataItem);
+      }
+    });
+    
+
+    return resDataArray
+
+  } catch {
     return [];
   }
 };
