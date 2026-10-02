@@ -25,7 +25,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn("h-full", "antialiased", plusJakarta.variable, raleway.variable, "font-sans", geist.variable)}>
-      <body className="min-h-full flex flex-col"> 
+      <body className="min-h-full flex flex-col --font-geist-sans"> 
         <TooltipProvider>
           <SidebarProvider defaultOpen={false}>
             <UserSidebar />
