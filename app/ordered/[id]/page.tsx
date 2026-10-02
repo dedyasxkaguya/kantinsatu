@@ -44,53 +44,6 @@ const Page = () => {
         getData()
     }, [apiHit])
 
-    const handleApprove = async (id: string) => {
-        setLoad(true)
-        if (id) {
-            const res = await updateOrderApprove(id)
-            if (res && res.status) {
-                setSuccess(true)
-                setTimeout(() => {
-                    setLoad(false)
-                    setHitCount(apiHit => apiHit += 1)
-                    setSuccess(false)
-                }, 500);
-            } else {
-                setTimeout(() => {
-                    setLoad(false)
-                }, 256);
-            }
-        } else {
-            setTimeout(() => {
-                setLoad(false)
-            }, 256);
-        }
-    }
-
-    const handleReject = async (id: string) => {
-        setLoad(true)
-        if (id) {
-            const res = await updateOrderReject(id)
-            if (res && res.status) {
-                setSuccess(true)
-                setTimeout(() => {
-                    setLoad(false)
-                    setHitCount(apiHit => apiHit += 1)
-                    setSuccess(false)
-                }, 500);
-            } else {
-                setTimeout(() => {
-                    setLoad(false)
-                }, 256);
-            }
-        } else {
-            console.error("Something Wrong")
-            setTimeout(() => {
-                setLoad(false)
-            }, 256);
-        }
-    }
-
     const handleShowDelete = async () => {
         setDeletedItem(true)
     }
@@ -131,8 +84,8 @@ const Page = () => {
                     <div className=" flex p-2 rounded-xl bg-neutral-50 border border-neutral-200">
                         <img src={item.itemId.photo} alt="" className=" aspect-square object-cover rounded-lg max-h-20" />
                         <div className=" grid grid-cols-3 px-2 w-full">
-                            <div className=" flex gap-2 col-span-2">
-                                <p className=' p-0 m-0'>{item.itemId.name}</p>
+                            <div className=" flex gap-2 col-span-2 max-w-[48dvw]">
+                                <p className=' p-0 m-0 truncate text-ellipsis'>{item.itemId.name}</p>
                                 <div className=" rounded-full bg-green-100 text-green-600 p-1 h-fit">
                                     {item.itemId.type.toLowerCase() == "makanan"
                                         ? <SaladIcon size={'12px'} />
@@ -210,7 +163,6 @@ const Page = () => {
                         </p>
                         <hr className='my-2 col-span-2' />
                         <Button className={' grow'} variant={'success'} size={'lg'}
-                            onClick={() => handleApprove(item._id)}
                             disabled={load}>
                             {!load && (
                                 <>

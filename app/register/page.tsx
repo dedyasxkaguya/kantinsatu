@@ -78,7 +78,7 @@ const Page = () => {
                 <section>
                     <form action="" className=' p-4 rounded-2xl shadow flex flex-col gap-4'>
                         <div className=''>
-                            <span>Register to Kantinsatu</span>
+                            <span>Register to TemooIn</span>
                         </div>
                         <Field>
                             <FieldContent>

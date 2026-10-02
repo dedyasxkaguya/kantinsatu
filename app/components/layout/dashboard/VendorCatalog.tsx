@@ -12,6 +12,7 @@ import CustomAlert from '../../ui/CustomAlert'
 import { AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { variantEnum } from '../../ui/UserLoginAlert'
 import OrVeNiSkeleton from '../../skeleton/OrVeNiSkeleton'
+import { handleButtonHref } from '@/app/lib/external'
 
 const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
 
@@ -97,10 +98,13 @@ const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
                                         <p className=' text-[8px] text-neutral-400'>{diffForHuman(a.updatedAt)}</p>
                                     </div>
                                 </div>
-                                <div className=" p-1 px-4 bg-green-100 text-green-600 flex rounded-full gap-2 items-center">
+                                <Button 
+                                variant={'success'}
+                                onClick={()=>handleButtonHref(`https://wa.me/${a.contact}`)}
+                                className=" p-1 px-4 bg-green-100 text-green-600 flex rounded-full gap-2 items-center">
                                     <PhoneOutgoingIcon size={'12px'} />
                                     <p className=' text-sm'>{a.contact}</p>
-                                </div>
+                                </Button>
                             </div>
                         )
                     })}

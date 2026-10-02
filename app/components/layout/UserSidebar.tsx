@@ -60,7 +60,7 @@ const UserSidebar = () => {
           <SidebarMenuItem>
             <SidebarMenuButton>
               <Logo size={36} className='w-12 h-12' />
-              <span>KantinSatu</span>
+              <span>TemooIn</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

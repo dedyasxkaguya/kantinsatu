@@ -1,0 +1,50 @@
+Date : 2026-09-30 14:14:44
+Directory : /media/dedyas/New Volume/PPLG/kantinsatu
+Total : 12 files,  379 codes, 41 comments, 44 blanks, all 464 lines
+
+Languages
++----------------+------------+------------+------------+------------+------------+
+| language       | files      | code       | comment    | blank      | total      |
++----------------+------------+------------+------------+------------+------------+
+| TypeScript     |          8 |        317 |          0 |         44 |        361 |
+| TypeScript JSX |          3 |        100 |          0 |          3 |        103 |
+| PostCSS        |          1 |        -38 |         41 |         -3 |          0 |
++----------------+------------+------------+------------+------------+------------+
+
+Directories
++----------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                       | files      | code       | comment    | blank      | total      |
++----------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                          |         12 |        379 |         41 |         44 |        464 |
+| app                                                                        |         12 |        379 |         41 |         44 |        464 |
+| app (Files)                                                                |          2 |        -39 |         41 |         -3 |         -1 |
+| app/api                                                                    |          3 |         65 |          0 |         13 |         78 |
+| app/api/auth                                                               |          1 |          0 |          0 |         -1 |         -1 |
+| app/api/favorites                                                          |          2 |         65 |          0 |         14 |         79 |
+| app/api/favorites (Files)                                                  |          1 |         31 |          0 |          8 |         39 |
+| app/api/favorites/user                                                     |          1 |         34 |          0 |          6 |         40 |
+| app/dashboard                                                              |          1 |         81 |          0 |          3 |         84 |
+| app/favorites                                                              |          1 |         20 |          0 |          0 |         20 |
+| app/lib                                                                    |          3 |        196 |          0 |         18 |        214 |
+| app/models                                                                 |          1 |         15 |          0 |          4 |         19 |
+| app/seed                                                                   |          1 |         41 |          0 |          9 |         50 |
++----------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++----------------------------------------------------------------------------+----------------+------------+------------+------------+------------+
+| filename                                                                   | language       | code       | comment    | blank      | total      |
++----------------------------------------------------------------------------+----------------+------------+------------+------------+------------+
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/auth/route.ts             | TypeScript     |          0 |          0 |         -1 |         -1 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/favorites/route.ts        | TypeScript     |         31 |          0 |          8 |         39 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/api/favorites/user/route.ts   | TypeScript     |         34 |          0 |          6 |         40 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/dashboard/VendorDashboard.tsx | TypeScript JSX |         81 |          0 |          3 |         84 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/favorites/page.tsx            | TypeScript JSX |         20 |          0 |          0 |         20 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/globals.css                   | PostCSS        |        -38 |         41 |         -3 |          0 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/layout.tsx                    | TypeScript JSX |         -1 |          0 |          0 |         -1 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/favorite.ts               | TypeScript     |         89 |          0 |         12 |        101 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/items.ts                  | TypeScript     |         70 |          0 |         -1 |         69 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/lib/order.ts                  | TypeScript     |         37 |          0 |          7 |         44 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/models/favorites.ts           | TypeScript     |         15 |          0 |          4 |         19 |
+| /media/dedyas/New Volume/PPLG/kantinsatu/app/seed/favoriteSeed.ts          | TypeScript     |         41 |          0 |          9 |         50 |
+| Total                                                                      |                |        379 |         41 |         44 |        464 |
++----------------------------------------------------------------------------+----------------+------------+------------+------------+------------+

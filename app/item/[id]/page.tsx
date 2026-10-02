@@ -193,7 +193,7 @@ const Page = () => {
                         <p>{formatCurrency(item.price)}</p>
                         <div className=" mt-4">
                             <p>Deskripsi</p>
-                            <p className=" capitalize text-neutral-200 text-xs">
+                            <p className=" capitalize text-neutral-600 text-xs">
                                 {item.description}
                             </p>
                         </div>

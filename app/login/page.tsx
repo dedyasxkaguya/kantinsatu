@@ -76,7 +76,7 @@ const Page = () => {
                 <section>
                     <form action="" className=' p-4 rounded-2xl shadow flex flex-col gap-4'>
                         <div className=''>
-                            <span>Login to Kantinsatu</span>
+                            <span>Login to TemooIn</span>
                         </div>
                         <Field className={usernameInvalid ? "animate-pulse" : ""}>
                             <FieldContent>

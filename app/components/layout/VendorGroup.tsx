@@ -3,11 +3,16 @@
 import { categorizeCanteens, getVendorsLite, JurusanGroupInterface } from '@/app/lib/vendor'
 import { SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar'
 import { Building2Icon, CodeXmlIcon, SettingsIcon, ZapIcon } from 'lucide-react'
+import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 const VendorGroup = () => {
 
     const [data, setData] = useState<JurusanGroupInterface>()
+
+    const params = useParams()
+
+    const {id} = params
 
     useEffect(() => {
         const getData = async () => {
@@ -38,7 +43,7 @@ const VendorGroup = () => {
                             return (
                                 <SidebarMenuSubItem key={index}>
                                     {a._id && (
-                                        <SidebarMenuSubButton href={`/${a._id}`}>
+                                        <SidebarMenuSubButton href={`/${a._id}`} isActive={id == a._id}>
                                             <span>{a.name}</span>
                                         </SidebarMenuSubButton>
                                     )}
@@ -57,7 +62,7 @@ const VendorGroup = () => {
                             return (
                                 <SidebarMenuSubItem key={index}>
                                     {a._id && (
-                                        <SidebarMenuSubButton href={`/${a._id}`}>
+                                        <SidebarMenuSubButton href={`/${a._id}`} isActive={id == a._id}>
                                             <span>{a.name}</span>
                                         </SidebarMenuSubButton>
                                     )}
@@ -76,7 +81,7 @@ const VendorGroup = () => {
                             return (
                                 <SidebarMenuSubItem key={index}>
                                     {a._id && (
-                                        <SidebarMenuSubButton href={`/${a._id}`}>
+                                        <SidebarMenuSubButton href={`/${a._id}`} isActive={id == a._id}>
                                             <span>{a.name}</span>
                                         </SidebarMenuSubButton>
                                     )}
@@ -95,7 +100,7 @@ const VendorGroup = () => {
                             return (
                                 <SidebarMenuSubItem key={index}>
                                     {a._id && (
-                                        <SidebarMenuSubButton href={`/${a._id}`}>
+                                        <SidebarMenuSubButton href={`/${a._id}`} isActive={id == a._id}>
                                             <span>{a.name}</span>
                                         </SidebarMenuSubButton>
                                     )}

@@ -1,0 +1,14 @@
+"filename", "language", "TypeScript", "TypeScript JSX", "PostCSS", "comment", "blank", "total"
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/api/auth/route.ts", "TypeScript", 0, 0, 0, 0, -1, -1
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/api/favorites/route.ts", "TypeScript", 31, 0, 0, 0, 8, 39
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/api/favorites/user/route.ts", "TypeScript", 34, 0, 0, 0, 6, 40
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/dashboard/VendorDashboard.tsx", "TypeScript JSX", 0, 81, 0, 0, 3, 84
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/favorites/page.tsx", "TypeScript JSX", 0, 20, 0, 0, 0, 20
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/globals.css", "PostCSS", 0, 0, -38, 41, -3, 0
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/layout.tsx", "TypeScript JSX", 0, -1, 0, 0, 0, -1
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/lib/favorite.ts", "TypeScript", 89, 0, 0, 0, 12, 101
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/lib/items.ts", "TypeScript", 70, 0, 0, 0, -1, 69
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/lib/order.ts", "TypeScript", 37, 0, 0, 0, 7, 44
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/models/favorites.ts", "TypeScript", 15, 0, 0, 0, 4, 19
+"/media/dedyas/New Volume/PPLG/kantinsatu/app/seed/favoriteSeed.ts", "TypeScript", 41, 0, 0, 0, 9, 50
+"Total", "-", 317, 100, -38, 41, 44, 464
