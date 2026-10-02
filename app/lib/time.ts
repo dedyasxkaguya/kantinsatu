@@ -25,3 +25,12 @@ export const formatDayAndmonthShort = (date:Date) => {
   
   return formatted
 }
+export const formatDayAndmonthalsoYearShort = (date:Date) => {
+  const formatted = new Date(date).toLocaleDateString('id-ID',{
+    day:'numeric',
+    month:'short',
+    year:'numeric'
+  })
+  
+  return formatted
+}
