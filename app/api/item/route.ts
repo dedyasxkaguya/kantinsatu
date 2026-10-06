@@ -1,15 +1,25 @@
 import connectMongo from "@/app/lib/connectMongo";
 import { NextRequest, NextResponse } from "next/server";
 import Item from "@/app/models/items";
+import '@/app/models/user';
 import "@/app/models/vendors";
 import { ItemInterfacePOST } from "@/app/lib/items";
 import mongoose, { Types } from "mongoose";
+import Comment from "@/app/models/comments";
 
 export const GET = async () => {
   await connectMongo();
 
   try {
-    const data = await Item.find({}).populate("vendorId");
+    const items = await Item.find({}).populate("vendorId");
+    const comments = await Comment.find({}).populate("userId", "_id username name ");
+    const data = items.map((item) => {
+      const itemComments = comments.filter((comment) => comment.itemId.toString() === item._id.toString());
+      return {
+        ...item.toObject(),
+        comments: itemComments,
+      }
+    })
     return NextResponse.json({ status: true, data: data });
   } catch (e) {
     if (e instanceof Error) {

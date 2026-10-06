@@ -10,6 +10,7 @@ export interface ItemInterface {
   photo: string;
   price: number;
   description: string;
+  comments?: CommentInterface[];
   type: string;
   __v: number;
   createdAt: Date;
@@ -48,6 +49,7 @@ export interface FavoriteItemsInterface {
   name: string;
   photo: string;
   price: number;
+  comments?: CommentInterface[];
   description: string;
   type: string;
   count: number;
@@ -64,6 +66,7 @@ import {
   UserFavoriteInterface,
 } from "./favorite";
 import { checkUser } from "./user";
+import { CommentInterface } from "./comment";
 
 export const getAllItems = async () => {
   try {
@@ -173,13 +176,22 @@ export const deleteItem = async (id: string) => {
   }
 };
 
-export const checkFavoriteItem = (a: string) => {
-  const localData = localStorage.getItem("favorites");
-  if (localData == null) return false;
-  if (localData.includes(a)) {
-    return true;
-  } else {
-    return false;
+export const checkFavoriteItem = async (a: string) => {
+  // const localData = localStorage.getItem("favorites");
+  const res = await getUserFavorites();
+  if (res) {
+    const data = res.data;
+    const localData = data.map((item) => item.itemId._id.toString());
+
+    console.log(localData);
+    if (localData == null) return false;
+    if (localData.includes(a)) {
+      return true;
+    } else {
+      return false;
+    }
+  }else{
+    return false
   }
 };
 
@@ -244,7 +256,7 @@ export const getMostFavoritedItem = async (vendorId: string) => {
         if (dataResult.includes(a.itemId._id)) {
           const item = dataFavorite.find((item) => item._id == a.itemId._id);
           if (item) {
-            item.count += 1; 
+            item.count += 1;
           }
         } else {
           dataResult.push(a.itemId._id);

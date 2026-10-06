@@ -1,5 +1,8 @@
 import connectMongo from "@/app/lib/connectMongo";
+import Comment from "@/app/models/comments";
 import Item from "@/app/models/items";
+import "@/app/models/user";
+
 import { NextRequest, NextResponse } from "next/server";
 
 export const GET = async (
@@ -9,9 +12,16 @@ export const GET = async (
   try {
     await connectMongo();
     const { id } = await params;
-    const item = await Item.findById(id).populate('vendorId');
-    
-    return NextResponse.json({ status: true, data: item });
+    const item = await Item.findById(id).populate("vendorId");
+    const comments = await Comment.find({ itemId: id }).populate(
+      "userId",
+      "_id username name ",
+    );
+    const data = {
+      ...item?.toObject(),
+      comments: comments,
+    };
+    return NextResponse.json({ status: true, data: data });
   } catch (e) {
     if (e instanceof Error) {
       return NextResponse.json({ status: false, data: e.message });
@@ -27,7 +37,7 @@ export const DELETE = async (
   try {
     await connectMongo();
     const { id } = await params;
-    const item = await Item.findByIdAndDelete(id)
+    const item = await Item.findByIdAndDelete(id);
     return NextResponse.json({ status: true, data: item });
   } catch (e) {
     if (e instanceof Error) {

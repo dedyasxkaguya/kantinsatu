@@ -23,16 +23,16 @@ const ItemCard = ({ data, func,className }: ItemCardInterface) => {
     }
 
     useEffect(() => {
-        const check = () => {
-            setFavorited(checkFavoriteItem(data._id))
+        const check = async () => {
+            setFavorited(await checkFavoriteItem(data._id))
         }
         check()
-    }, [data])
+    }, [])
 
-    const handleFavorite = () => {
+    const handleFavorite = async () => {
         if (data) {
             addFavorite(data._id)
-            setFavorited(checkFavoriteItem(data._id))
+            setFavorited(await checkFavoriteItem(data._id))
         }
     }
 

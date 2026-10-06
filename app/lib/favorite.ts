@@ -87,9 +87,7 @@ export const getUserFavorites = async () => {
       const res = await axios.post<UserFavoriteInterfaceTopLevel>("/api/favorites/user", {
         userId: userData._id,
       });
-      console.log(userData._id)
       const data = res.data;
-      console.log(data)
       return data;
     } else {
       return

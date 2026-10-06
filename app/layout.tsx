@@ -12,7 +12,7 @@ const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: "--font-ge
 const raleway = Raleway({ subsets: ['latin'], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: "Kantin Satu",
+  title: "Temooin",
   description: "Dibuat oleh kelompok Satu XI-RPL",
 };
 
