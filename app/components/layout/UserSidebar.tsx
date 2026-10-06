@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail } from '@/components/ui/sidebar'
 import Logo from '@/public/Logo'
+import logoTemoo from '@/public/temooin.png'
 import { BookSearchIcon, BoxIcon, HeartIcon, House, KeyRoundIcon, LayoutDashboardIcon, LoaderIcon, LogOutIcon, PlusSquareIcon, ReceiptTextIcon, SettingsIcon } from 'lucide-react'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
@@ -59,7 +60,8 @@ const UserSidebar = () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton>
-              <Logo size={36} className='w-12 h-12' />
+              {/* <Logo size={36} className='w-12 h-12' /> */}
+              <img src={logoTemoo.src} alt="" className=' w-12 h-12 object-contain aspect-square'/>
               <span>TemooIn</span>
             </SidebarMenuButton>
           </SidebarMenuItem>

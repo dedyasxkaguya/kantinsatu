@@ -41,6 +41,7 @@ const HomeCatalog = () => {
         const getData = async () => {
             const data = await getSomeItems(64)
             setData(data)
+            console.log(data)
             setDataFiltered(data)
         }
         getData()
@@ -51,7 +52,7 @@ const HomeCatalog = () => {
     }
 
     const handleFilter = (currentType: string, currentClass: string) => {
-        if(data){
+        if (data) {
             setDataFiltered(
                 itemFilter(
                     data,
@@ -76,7 +77,7 @@ const HomeCatalog = () => {
     }
 
     const handlePrice = (min: number, max: number | boolean) => {
-        if(data){
+        if (data) {
             if (typeof (max) == 'number') {
                 const items = data.filter(a => a.price >= min && a.price <= max)
                 setDataFiltered(items)
@@ -125,17 +126,24 @@ const HomeCatalog = () => {
                         )
                     })}
 
-                    {dataFiltered && dataFiltered.map((a, index) => {
+                    {data && data.length < 1 && Array.from({ length: 12 }).map((a, index) => {
                         return (
-                            <ItemCard key={index} func={handleShowItem} data={a} />
+                            <ItemCardSkeleton key={index} />
                         )
                     })}
+
+                    {dataFiltered && dataFiltered.length > 1 && dataFiltered !== undefined &&
+                        dataFiltered.map((a, index) => {
+                            return (
+                                <ItemCard key={index} func={handleShowItem} data={a} />
+                            )
+                        })}
 
                 </div>
             </main>
             {data && (
                 <HomeFilter func={handleShow} show={show} filterFunc={handleClassFIlter} priceFunc={handlePrice}
-                lowestPriceItem={[...data].sort((a, b) => a.price - b.price)[0]} />
+                    lowestPriceItem={[...data].sort((a, b) => a.price - b.price)[0]} />
             )}
             {/* <UpModal width={96} classAttribute={` fade-up rounded-2xl! 
         ${showItem

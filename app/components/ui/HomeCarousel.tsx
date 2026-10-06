@@ -20,22 +20,14 @@ const HomeCarousel = () => {
                     }),
                 ]}>
                 <CarouselContent className=' '>
-                    <CarouselItem className=' w-fit h-fit'>
-                            <img src="https://images.unsplash.com/photo-1508161773455-3ada8ed2bbec?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cG9zdGVyfGVufDB8MHwwfHx8MA%3D%3D" alt="" 
-                            className='w-full h-full rounded-4xl shadow object-cover aspect-video'/>
-                    </CarouselItem>
-                    <CarouselItem className=' w-fit h-fit'>
-                            <img src="https://images.unsplash.com/photo-1508161773455-3ada8ed2bbec?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cG9zdGVyfGVufDB8MHwwfHx8MA%3D%3D" alt="" 
-                            className='w-full h-full rounded-4xl shadow object-cover aspect-video'/>
-                    </CarouselItem>
-                    <CarouselItem className=' w-fit h-fit'>
-                            <img src="https://images.unsplash.com/photo-1508161773455-3ada8ed2bbec?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cG9zdGVyfGVufDB8MHwwfHx8MA%3D%3D" alt="" 
-                            className='w-full h-full rounded-4xl shadow object-cover aspect-video'/>
-                    </CarouselItem>
-                    <CarouselItem className=' w-fit h-fit'>
-                            <img src="https://images.unsplash.com/photo-1508161773455-3ada8ed2bbec?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cG9zdGVyfGVufDB8MHwwfHx8MA%3D%3D" alt="" 
-                            className='w-full h-full rounded-4xl shadow object-cover aspect-video'/>
-                    </CarouselItem>
+                    {Array.from({ length: 6 }).map((a, index) => {
+                        return (
+                            <CarouselItem className=' w-fit h-fit' key={index}>
+                                <img src={`https://placehold.co/6000?text=iklan_#${index}`} alt=""
+                                    className='w-full h-full rounded-4xl shadow object-cover aspect-video' />
+                            </CarouselItem>
+                        )
+                    })}
                 </CarouselContent>
             </Carousel>
         </main>
