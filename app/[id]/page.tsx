@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import VendorCarousel from '../components/ui/VendorCarousel'
 import ItemCardSkeleton from '../components/skeleton/ItemCardSkeleton'
 import ItemCard from '../components/ui/ItemCard'
+import { getUserFavorites, UserFavoriteInterface } from '../lib/favorite'
 
 const Page = () => {
 
@@ -19,7 +20,7 @@ const Page = () => {
     const [dataMinuman, setDataMinuman] = useState<ItemInterface[]>()
     const [dataSnack, setDataSnack] = useState<ItemInterface[]>()
     const [dataLainnya, setDataLainnya] = useState<ItemInterface[]>()
-
+    const [favData, setFavData] = useState<UserFavoriteInterface[]>()
     const [selectedItem, setSelectedItem] = useState<ItemInterface | null>()
     const [showItem, setShowItem] = useState<boolean>(false)
 
@@ -41,6 +42,10 @@ const Page = () => {
                     setDataMinuman(minumanArray)
                     setDataSnack(snackArray)
                     setDataLainnya(lainnyaArray)
+                    const resFav = await getUserFavorites()
+                    if (resFav) {
+                        setFavData(resFav.data)
+                    }
                 }
             }
 
@@ -92,10 +97,10 @@ const Page = () => {
                         List Makanan {data?.name}
                     </p>
                     <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
-                        {dataMakanan.map((a, index) => {
+                        {favData && dataMakanan.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
-                                    <ItemCard data={a} func={handleShowItem} />
+                                    <ItemCard data={a} func={handleShowItem} favData={favData}/>
                                 </div>
                             )
                         })}
@@ -108,10 +113,10 @@ const Page = () => {
                         List Minuman {data?.name}
                     </p>
                     <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
-                        {dataMinuman.map((a, index) => {
+                        {favData && dataMinuman.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
-                                    <ItemCard data={a} func={handleShowItem} />
+                                    <ItemCard data={a} func={handleShowItem} favData={favData} />
                                 </div>
                             )
                         })}
@@ -124,10 +129,10 @@ const Page = () => {
                         List Snack {data?.name}
                     </p>
                     <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
-                        {dataSnack.map((a, index) => {
+                        {favData && dataSnack.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
-                                    <ItemCard data={a} func={handleShowItem} />
+                                    <ItemCard data={a} func={handleShowItem} favData={favData}/>
                                 </div>
                             )
                         })}
@@ -140,10 +145,10 @@ const Page = () => {
                         List Item Lainnya {data?.name}
                     </p>
                     <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
-                        {dataLainnya.map((a, index) => {
+                        {favData && dataLainnya.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
-                                    <ItemCard data={a} func={handleShowItem} />
+                                    <ItemCard data={a} func={handleShowItem} favData={favData} />
                                 </div>
                             )
                         })}
@@ -157,9 +162,9 @@ const Page = () => {
                     )
                 })}
 
-                {data && data.items?.map((a, index) => {
+                {favData && data && data.items?.map((a, index) => {
                     return (
-                        <ItemCard key={index} func={handleShowItem} data={a} className=''/>
+                        <ItemCard key={index} func={handleShowItem} data={a} className='' favData={favData}/>
                     )
                 })}
             </section>

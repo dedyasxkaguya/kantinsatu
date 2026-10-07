@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { fetchFavoriteItems, ItemInterface } from '../lib/items'
 import ItemCard from '../components/ui/ItemCard'
 import ItemCardSkeleton from '../components/skeleton/ItemCardSkeleton'
-import { UserFavoriteInterface } from '../lib/favorite'
+import { getUserFavorites, UserFavoriteInterface } from '../lib/favorite'
 import Link from 'next/link'
 import { ChevronLeftCircleIcon, HeartIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -12,7 +12,8 @@ import { Button } from '@/components/ui/button'
 const Page = () => {
 
     const [data, setData] = useState<UserFavoriteInterface[]>()
-    const [selectedItem, setSelectedItem] = useState<ItemInterface>()
+        const [favData, setFavData] = useState<UserFavoriteInterface[]>()
+       const [selectedItem, setSelectedItem] = useState<ItemInterface>()
     const [showItem, setShowItem] = useState<boolean>()
 
     useEffect(() => {
@@ -20,6 +21,10 @@ const Page = () => {
             const res = await fetchFavoriteItems()
             setData(await res)
             console.log(res)
+            const resFav = await getUserFavorites()
+            if (resFav) {
+                setFavData(resFav.data)
+            }
         }
         getData()
     }, [])
@@ -48,9 +53,9 @@ const Page = () => {
                         <ItemCardSkeleton key={index} />
                     )
                 })}
-                {data && data.map((a, index) => {
+                {favData && data && data.map((a, index) => {
                     return (
-                        <ItemCard key={index} data={a.itemId} func={handleShowItem} />
+                        <ItemCard key={index} data={a.itemId} func={handleShowItem} favData={favData}/>
                     )
                 })}
                 {data && data.length < 1 && (

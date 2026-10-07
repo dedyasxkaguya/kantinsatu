@@ -176,11 +176,8 @@ export const deleteItem = async (id: string) => {
   }
 };
 
-export const checkFavoriteItem = async (a: string) => {
-  // const localData = localStorage.getItem("favorites");
-  const res = await getUserFavorites();
-  if (res) {
-    const data = res.data;
+export const checkFavoriteItem = async (a:string, data: UserFavoriteInterface[]) => {
+  if (data) {
     const localData = data.map((item) => item.itemId._id.toString());
 
     console.log(localData);
@@ -207,24 +204,26 @@ const apiAddFavorite = async (a: string) => {
   }
 };
 
-export const addFavorite = (a: string) => {
-  const localData = localStorage.getItem("favorites");
-  const favoriteList: string[] = localData ? JSON.parse(localData) : [""];
+export const addFavorite = async (a: string) => {
+  // const localData = localStorage.getItem("favorites");
+  // const favoriteList: string[] = localData ? JSON.parse(localData) : [""];
 
-  if (favoriteList.includes(a)) {
-    console.log("Item Sudah ada");
-    return;
-  } else {
-    if (favoriteList) {
-      apiAddFavorite(a);
-      favoriteList.push(a);
-      localStorage.setItem("favorites", JSON.stringify(favoriteList));
-      return favoriteList;
-    } else {
-      localStorage.setItem("favorites", JSON.stringify([a]));
-      return [a];
-    }
-  }
+  // if (favoriteList.includes(a)) {
+  //   console.log("Item Sudah ada");
+  //   return;
+  // } else {
+  //   if (favoriteList) {
+  const res = await apiAddFavorite(a);
+  console.log(res)
+
+      // favoriteList.push(a);
+  //     localStorage.setItem("favorites", JSON.stringify(favoriteList));
+  //     return favoriteList;
+  //   } else {
+  //     localStorage.setItem("favorites", JSON.stringify([a]));
+  //     return [a];
+  //   }
+  // }
 };
 
 export const fetchFavoriteItems = async (): Promise<

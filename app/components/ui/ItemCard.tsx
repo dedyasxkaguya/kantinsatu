@@ -1,4 +1,5 @@
 import { formatCurrency } from '@/app/lib/currency'
+import { UserFavoriteInterface } from '@/app/lib/favorite'
 import { addFavorite, checkFavoriteItem, ItemInterface } from '@/app/lib/items'
 import { diffForHuman } from '@/app/lib/time'
 import { Button } from '@/components/ui/button'
@@ -10,13 +11,14 @@ import React, { useEffect, useState } from 'react'
 
 interface ItemCardInterface {
     data: ItemInterface
+    favData:UserFavoriteInterface[]
     func: (a: ItemInterface) => void
     className?:string
 }
 
-const ItemCard = ({ data, func,className }: ItemCardInterface) => {
+const ItemCard = ({ data, func, className, favData }: ItemCardInterface) => {
 
-    const [favorited, setFavorited] = useState<boolean>(true)
+    const [favorited, setFavorited] = useState<boolean>(false)
 
     const handleImageClick = (id: string) => {
         window.location.href = `/item/${id}`
@@ -24,7 +26,7 @@ const ItemCard = ({ data, func,className }: ItemCardInterface) => {
 
     useEffect(() => {
         const check = async () => {
-            setFavorited(await checkFavoriteItem(data._id))
+            setFavorited(await checkFavoriteItem(data._id, favData))
         }
         check()
     }, [])
@@ -32,7 +34,8 @@ const ItemCard = ({ data, func,className }: ItemCardInterface) => {
     const handleFavorite = async () => {
         if (data) {
             addFavorite(data._id)
-            setFavorited(await checkFavoriteItem(data._id))
+            setFavorited(true)
+            // setFavorited(await checkFavoriteItem(data._id))
         }
     }
 

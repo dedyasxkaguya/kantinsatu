@@ -1,8 +1,11 @@
 "use client";
 
+import CommentSkeleton from "@/app/components/skeleton/CommentSkeleton";
 import CustomAlert from "@/app/components/ui/CustomAlert";
 import { variantEnum } from "@/app/components/ui/UserLoginAlert";
+import { addComment } from "@/app/lib/comment";
 import { formatCurrency } from "@/app/lib/currency";
+import { getUserFavorites, UserFavoriteInterface } from "@/app/lib/favorite";
 import {
   addFavorite,
   checkFavoriteItem,
@@ -12,50 +15,67 @@ import {
 import { addOrder, addOrders } from "@/app/lib/order";
 import {
   diffForHuman,
-  formatDayAndmonthalsoYearShort,
-  formatDayAndmonthShort,
 } from "@/app/lib/time";
+import { checkUser, UserInterface } from "@/app/lib/user";
 import Orderpage from "@/app/order/Orderpage";
 import OrderSend from "@/app/order/OrderSend";
 import { AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ChevronLeftCircleIcon, HeartIcon, XCircleIcon } from "lucide-react";
+import { ChevronLeftCircleIcon, HeartIcon, PlaneIcon, SendIcon, XCircleIcon } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const Page = () => {
   const params = useParams();
   const { id } = params;
 
+  const [userData, setUser] = useState<UserInterface>()
   const [item, setItem] = useState<ItemInterface>();
+  const [favData, setFavData] = useState<UserFavoriteInterface[]>()
 
   const [load, setLoad] = useState<boolean>(false);
+  const [loadComment, setLoadComment] = useState<boolean>(false);
   const [show, setShow] = useState<boolean>(true);
   const [showField, setShowField] = useState<boolean>(false);
   const [showSend, setShowSend] = useState<boolean>(false);
-  const [favorited, setfavorited] = useState<boolean>(true);
+  const [favorited, setfavorited] = useState<boolean>(false);
   const [qtyValue, setQtyValue] = useState<number>(0);
+  const [apiHit, setAPICount] = useState<number>(0)
+
 
   const [nameValue, setNameValue] = useState<string>();
   const [classNameValue, setClassNameValue] = useState<string>();
   const [contactValue, setContactValue] = useState<string>();
   const [noteValue, setNoteValue] = useState<string>();
-  const [errorText, setErrorText] = useState<string | null>("");
+  const [errorText, setErrorText] = useState<string | null>();
+  const [commentValue, setCommentValue] = useState<string>();
+
+  const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    const getUser = async () => {
+      const data = await checkUser()
+      setUser(data)
+    }
+    getUser()
     const getItemData = async () => {
       if (id) {
         const response = await findItem(id.toString());
         if (response) {
           const data = response.data;
           setItem(data);
-          setfavorited(checkFavoriteItem(data._id));
+          const res = await getUserFavorites()
+          if (res) {
+            setFavData(res.data)
+            setfavorited(await checkFavoriteItem(data._id, res.data));
+          }
         } else {
           return;
         }
@@ -64,7 +84,7 @@ const Page = () => {
       }
     };
     getItemData();
-  }, [id]);
+  }, [id, apiHit]);
 
   const handleAvatar = (a: string) => {
     const splitted = a.split("-");
@@ -105,10 +125,10 @@ const Page = () => {
     setNoteValue(e.target.value);
   };
 
-  const handleFavorite = () => {
-    if (item) {
+  const handleFavorite = async () => {
+    if (item && favData) {
       addFavorite(item._id);
-      setfavorited(checkFavoriteItem(item._id));
+      setfavorited(true);
     }
   };
 
@@ -148,6 +168,34 @@ const Page = () => {
       return;
     }
   };
+
+  const hitApi = () => {
+    setAPICount((apiHit) => apiHit + 1)
+  }
+
+  const handleComment = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setCommentValue(e.target.value)
+  }
+
+  const handlePostComment = async () => {
+    if (commentValue && userData?._id && item) {
+      setCommentValue("")
+      if (inputRef.current) {
+        inputRef.current.value = ""
+        addComment(commentValue, userData._id, item)
+        .then(()=>{
+          hitApi()
+          setLoadComment(true)
+          setTimeout(() => {
+            setLoadComment(false)
+          }, 500);
+        })
+      }
+    } else {
+      return
+    }
+  }
+
   return (
     <main className=" p-4 min-h-full">
       {!item && (
@@ -192,12 +240,10 @@ const Page = () => {
                 similique minima quae.
               </p>
             </div>
-            <Link
-              className={
-                " flex p-2 items-center gap-2 mt-4 text-neutral-200 bg-neutral-200 rounded w-full"
-              }
-              href={"/"}
-            >
+            <Link className={
+              " flex p-2 items-center gap-2 mt-4 text-neutral-200 bg-neutral-200 rounded w-full"
+            }
+              href={"/"}>
               <Avatar className={" text-neutral-200! bg-neutral-200!"}>
                 <AvatarFallback>CF</AvatarFallback>
               </Avatar>
@@ -290,9 +336,16 @@ const Page = () => {
           </div>
           <div className=" flex flex-col p-2 rounded-xl bg-neutral-50 border border-neutral-200">
             <p className=" text-sm font-medium">Komentar</p>
-            <div className=" flex flex-col gap-2 mt-2">
+            <div className=" flex flex-col gap-2 mt-2 max-h-[36dvh] overflow-scroll">
+              {/* {!item.comments && Array.from({ length: 12 }).map((a, index) => {
+                return (
+                  <CommentSkeleton key={index} />
+                )
+              })} */}
               {item.comments && item.comments.length > 0 ? (
-                item.comments.map((comment, index) => (
+                item.comments
+                .sort((a, b) => (new Date(b.updatedAt!).getTime() || 0) - (new Date(a.updatedAt!).getTime() || 0))
+                .map((comment, index) => (
                   <div
                     key={index}
                     className=" flex flex-col gap-1 bg-neutral-100 p-2 rounded-lg shadow-xs"
@@ -329,6 +382,16 @@ const Page = () => {
                 </p>
               )}
             </div>
+            <Field className=" mt-2">
+              <ButtonGroup>
+                <Input disabled={!userData || loadComment} placeholder="Add comment" className=" text-xs"
+                  onChange={(e) => handleComment(e)} ref={inputRef}/>
+                <Button variant={'default'} disabled={!userData || loadComment} className={' shadow'}
+                  onClick={() => handlePostComment()}>
+                  <SendIcon fill="#ffffff" className=" me-1" />
+                </Button>
+              </ButtonGroup>
+            </Field>
           </div>
         </section>
       )}

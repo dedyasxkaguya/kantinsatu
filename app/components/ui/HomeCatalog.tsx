@@ -7,12 +7,15 @@ import { getSomeItems, itemFilter, ItemInterface } from '@/app/lib/items'
 import { itemsSelectInterface } from '@/app/lib/external'
 import ItemCard from './ItemCard'
 import ItemCardSkeleton from '../skeleton/ItemCardSkeleton'
+import { getUserFavorites, UserFavoriteInterface } from '@/app/lib/favorite'
 
 const HomeCatalog = () => {
 
     const [data, setData] = useState<ItemInterface[]>()
     const [dataFiltered, setDataFiltered] = useState<ItemInterface[]>()
     const [selectedItem, setSelectedItem] = useState<ItemInterface | null>()
+    const [favData, setFavData] = useState<UserFavoriteInterface[]>()
+
     const [showItem, setShowItem] = useState<boolean>(false)
     const [show, setShow] = useState<boolean>(false)
     const [type, setType] = useState<string>("")
@@ -43,6 +46,10 @@ const HomeCatalog = () => {
             setData(data)
             console.log(data)
             setDataFiltered(data)
+            const res = await getUserFavorites()
+            if (res) {
+                setFavData(res.data)
+            }
         }
         getData()
     }, [])
@@ -126,16 +133,22 @@ const HomeCatalog = () => {
                         )
                     })}
 
+                    {!favData && Array.from({ length: 12 }).map((a, index) => {
+                        return (
+                            <ItemCardSkeleton key={index} />
+                        )
+                    })}
+
                     {data && data.length < 1 && Array.from({ length: 12 }).map((a, index) => {
                         return (
                             <ItemCardSkeleton key={index} />
                         )
                     })}
 
-                    {dataFiltered && dataFiltered.length > 1 && dataFiltered !== undefined &&
+                    {favData && dataFiltered && dataFiltered.length > 1 && dataFiltered !== undefined &&
                         dataFiltered.map((a, index) => {
                             return (
-                                <ItemCard key={index} func={handleShowItem} data={a} />
+                                <ItemCard key={index} func={handleShowItem} data={a} favData={favData}/>
                             )
                         })}
 

@@ -13,13 +13,15 @@ import HomeFilter from '../components/ui/HomeFilter'
 import ItemCard from '../components/ui/ItemCard'
 import UpModal from '../components/layout/UpModal'
 import ItemCardSkeleton from '../components/skeleton/ItemCardSkeleton'
+import { getUserFavorites, UserFavoriteInterface } from '../lib/favorite'
 
 const Page = () => {
 
   const [data, setdata] = useState<ItemInterface[]>([])
   const [filteredData, setFilteredData] = useState<ItemInterface[]>([])
-  const [open, setopen] = useState<boolean>(false)
+  const [favData, setFavData] = useState<UserFavoriteInterface[]>()
 
+  const [open, setopen] = useState<boolean>(false)
   const [isAlphabetUp, setAlphabetUp] = useState<boolean>(false)
   const [isPriceUp, setPriceUp] = useState<boolean>(false)
   const [isDateUp, setDateUp] = useState<boolean>(false)
@@ -38,6 +40,10 @@ const Page = () => {
       const data = response
       setdata(data)
       setFilteredData(data)
+      const resFav = await getUserFavorites()
+      if (resFav) {
+        setFavData(resFav.data)
+      }
     }
     getData()
   }, [])
@@ -181,9 +187,9 @@ const Page = () => {
               <ItemCardSkeleton key={index} />
             )
           })}
-          {filteredData && filteredData.map((a, index) => {
+          {favData && filteredData && filteredData.map((a, index) => {
             return (
-              <ItemCard key={index} data={a} func={handleShowItem} />
+              <ItemCard key={index} data={a} func={handleShowItem} favData={favData}/>
             )
           })}
         </section>
