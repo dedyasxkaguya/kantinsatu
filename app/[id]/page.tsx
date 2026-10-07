@@ -97,7 +97,7 @@ const Page = () => {
                         List Makanan {data?.name}
                     </p>
                     <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
-                        {favData && dataMakanan.map((a, index) => {
+                        {dataMakanan.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
                                     <ItemCard data={a} func={handleShowItem} favData={favData}/>
@@ -113,7 +113,7 @@ const Page = () => {
                         List Minuman {data?.name}
                     </p>
                     <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
-                        {favData && dataMinuman.map((a, index) => {
+                        {dataMinuman.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
                                     <ItemCard data={a} func={handleShowItem} favData={favData} />
@@ -129,7 +129,7 @@ const Page = () => {
                         List Snack {data?.name}
                     </p>
                     <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
-                        {favData && dataSnack.map((a, index) => {
+                        {dataSnack.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
                                     <ItemCard data={a} func={handleShowItem} favData={favData}/>
@@ -145,7 +145,7 @@ const Page = () => {
                         List Item Lainnya {data?.name}
                     </p>
                     <div className="flex flex-nowrap justify-start items-center gap-2 overflow-x-scroll p-2 max-w-[90dvw]">
-                        {favData && dataLainnya.map((a, index) => {
+                        {dataLainnya.map((a, index) => {
                             return (
                                 <div key={index} className='shrink-0 max-w-[40dvw]'>
                                     <ItemCard data={a} func={handleShowItem} favData={favData} />
@@ -162,7 +162,7 @@ const Page = () => {
                     )
                 })}
 
-                {favData && data && data.items?.map((a, index) => {
+                {data && data.items?.map((a, index) => {
                     return (
                         <ItemCard key={index} func={handleShowItem} data={a} className='' favData={favData}/>
                     )

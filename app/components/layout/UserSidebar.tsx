@@ -116,20 +116,20 @@ const UserSidebar = () => {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
-            </>
-          )}
-          {data?.role?.toLowerCase() !== "user" && (
-            <>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton isActive={path == '/dashboard'}>
-                    <Link href={'/dashboard'} className=' flex gap-4 items-center w-full'>
-                      <LayoutDashboardIcon />
-                      <span>Dashboard</span>
+                  <SidebarMenuButton isActive={path == '/search'}>
+                    <Link href={'/search'} className=' flex gap-4 items-center w-full'>
+                      <BookSearchIcon />
+                      <span>Search</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
+            </>
+          )}
+          {data?.role?.toLowerCase() !== "user" && (
+            <>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton isActive={path == '/search'}>

@@ -1,13 +1,10 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardFooter } from '@/components/ui/card'
 import { Field, FieldContent } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { ArrowDownAZIcon, ArrowDownIcon, ArrowUpAzIcon, ArrowUpIcon, CalendarArrowDownIcon, CheckIcon, DollarSignIcon, SearchIcon, SlidersHorizontalIcon, WifiZeroIcon, XCircleIcon } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
-import { diffForHuman } from '../lib/time'
-import { formatCurrency } from '../lib/currency'
 import { getAllItems, ItemInterface } from '../lib/items'
 import HomeFilter from '../components/ui/HomeFilter'
 import ItemCard from '../components/ui/ItemCard'
@@ -187,7 +184,12 @@ const Page = () => {
               <ItemCardSkeleton key={index} />
             )
           })}
-          {favData && filteredData && filteredData.map((a, index) => {
+          {!favData && filteredData && filteredData.map((a, index) => {
+            return (
+              <ItemCard key={index} data={a} func={handleShowItem}/>
+            )
+          })}
+          {favData &&filteredData && filteredData.map((a, index) => {
             return (
               <ItemCard key={index} data={a} func={handleShowItem} favData={favData}/>
             )

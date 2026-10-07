@@ -2,14 +2,14 @@ yang mau ditambahin :
 
     top priority
 
-        1. fitur chat
-        2. register vendor
+        1. fitur chat 
+        2. register vendor - on progress
 
     less priority
 
-        1. login buat vendor 
+        1. login buat vendor - on progress - terakhir ada add latest uniqueId
         2. tampilan profile vendor kaya tokped (ada banner, gambar profile, dll)
-        3. komentar/ fitur chat
+        3. komentar - clear 80%, tinggal fitur like comment dari si vendornya
         4. tampilan laptop
         5. kimpul
 

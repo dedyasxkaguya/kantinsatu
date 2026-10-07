@@ -18,11 +18,15 @@ export interface FavoritePostInterface {
 export interface FavoriteGetInterface {
   itemId: ItemInterfaceFavorite;
   userId: string;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface FavoriteInterface {
   itemId: mongoose.Types.ObjectId;
   userId: mongoose.Types.ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 export interface ItemInterfaceFavorite {
@@ -48,19 +52,20 @@ export interface UserFavoriteInterface {
   userId: string;
   itemId: ItemInterface;
   __v: number;
+  createdAt: Date;
+  updatedAt: Date;
 }
-
 
 export const getFavoritesData = async () => {
-  try{
-    const res = await axios.get<TopLevelFavoriteGetInterface>("/api/favorites")
-    const data = res.data
+  try {
+    const res = await axios.get<TopLevelFavoriteGetInterface>("/api/favorites");
+    const data = res.data;
 
-    return data
-  }catch{
-    return
+    return data;
+  } catch {
+    return;
   }
-}
+};
 
 export const addFavoriteAPI = async (itemId: string, userId: string) => {
   try {
@@ -84,15 +89,18 @@ export const getUserFavorites = async () => {
     const userData = await userRes;
 
     if (userData) {
-      const res = await axios.post<UserFavoriteInterfaceTopLevel>("/api/favorites/user", {
-        userId: userData._id,
-      });
+      const res = await axios.post<UserFavoriteInterfaceTopLevel>(
+        "/api/favorites/user",
+        {
+          userId: userData._id,
+        },
+      );
       const data = res.data;
       return data;
     } else {
-      return
+      return;
     }
   } catch {
-    return
+    return;
   }
 };
