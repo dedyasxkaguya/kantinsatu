@@ -32,6 +32,8 @@ const seedDatabase = async () => {
       favoriteSeed.push({
         userId: new mongoose.Types.ObjectId(user._id),
         itemId: new mongoose.Types.ObjectId(randomItem),
+        createdAt: new Date(),
+        updatedAt:new Date()
       });
     });
     Favorite.insertMany(favoriteSeed);
