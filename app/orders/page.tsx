@@ -9,11 +9,12 @@ import { SortKey } from '../vendor/orders/page'
 import { fetchOrders, OrderInterface } from '../lib/order'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { handleButtonHref } from '../lib/external'
+import { userOrderInterface } from '../lib/userOrder'
 
 const Page = () => {
 
-    const [data, setData] = useState<OrderInterface[]>()
-    const [sorteddata, setSortedData] = useState<OrderInterface[]>()
+    const [data, setData] = useState<userOrderInterface[]>()
+    const [sorteddata, setSortedData] = useState<userOrderInterface[]>()
     const [activeSort, setActiveSort] = useState<SortKey | null>(null);
 
     const [isAsc, setIsAsc] = useState<boolean>(true);
@@ -41,20 +42,20 @@ const Page = () => {
 
         const sorted = [...data].sort((a, b) => {
             if (key === 'name') {
-                const valA = a.name;
-                const valB = b.name;
+                const valA = a.orderId.name;
+                const valB = b.orderId.name;
                 return nextIsAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
             }
 
             if (key === 'item') {
-                const valA = a.itemId.name;
-                const valB = b.itemId.name;
+                const valA = a.orderId.itemId.name;
+                const valB = b.orderId.itemId.name;
                 return nextIsAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
             }
 
             // Jika key adalah 'date' / updatedAt
-            const timeA = new Date(a.updatedAt).getTime();
-            const timeB = new Date(b.updatedAt).getTime();
+            const timeA = new Date(a.orderId.updatedAt).getTime();
+            const timeB = new Date(b.orderId.updatedAt).getTime();
             return nextIsAsc ? timeA - timeB : timeB - timeA;
         });
 
@@ -136,33 +137,33 @@ const Page = () => {
                                 return (
                                     <TableRow key={index}>
                                         <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs flex justify-start items-center gap-2 h-full'
-                                            onClick={() => handleButtonHref(`/ordered/${a._id}`)}>
+                                            onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`)}>
                                             <div className={`p-1 rounded-xl text-center w-fit
-                                            ${a.status == "pending"
-                                                    ? " text-warning bg-orange-100" : a.status == "approved"
+                                            ${a.orderId.status == "pending"
+                                                    ? " text-warning bg-orange-100" : a.orderId.status == "approved"
                                                         ? " text-success bg-green-100" : " text-destructive bg-red-100"}`}>
-                                                {a.status == "pending"
+                                                {a.orderId.status == "pending"
                                                     ? <InfoIcon className=' text-warning' size={'8px'} />
-                                                    : a.status == "approved"
+                                                    : a.orderId.status == "approved"
                                                         ? <CheckCircleIcon className=' text-success' size={'8px'} />
                                                         : <XCircleIcon className=' text-destructive' size={'8px'} />}
                                             </div>
-                                            <p className=' text-ellipsis truncate'>{a.name}</p>
+                                            <p className=' text-ellipsis truncate'>{a.orderId.name}</p>
                                         </TableCell>
                                         <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'
-                                            onClick={() => handleButtonHref(`/ordered/${a._id}`)}>
-                                            {a.itemId.name}
+                                            onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`)}>
+                                            {a.orderId.itemId.name}
                                         </TableCell>
                                         <TableCell className=' text-ellipsis truncate text-xs text-center w-fit'
-                                            onClick={() => handleButtonHref(`/ordered/${a._id}`)}>
-                                            {formatDayAndmonthShort(a.updatedAt)}
+                                            onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`)}>
+                                            {formatDayAndmonthShort(a.orderId.updatedAt)}
                                         </TableCell>
                                         <TableCell className=' flex justify-center gap-2'>
                                             <Button className={''} variant={'destructive'} size={'xs'}>
                                                 <Trash2Icon />
                                             </Button>
                                             <Button className={''} variant={'success'} size={'xs'} 
-                                            onClick={()=>handleButtonHref(`https://wa.me/+62${a.contact}`)}>
+                                            onClick={()=>handleButtonHref(`https://wa.me/+62${a.orderId.contact}`)}>
                                                 <PhoneIcon />
                                             </Button>
                                         </TableCell>

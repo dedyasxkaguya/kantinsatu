@@ -18,8 +18,10 @@ yang mau ditambahin :
 fitur yang belum selesai
 
     1. Favorite, get user nya aneh, ngehit api berkali-kali 
-    2. Comment belum ada post-nya
+    2. Comment belum ada post-nya - 80% clear
     3. Iklan diisi beberapa poster 16/9 saja
 
 npm run build - 17:08 - failed - favoriteSeed.ts -> fixed
 npm run build - 17:12 - successfull -> closed
+
+08/10/2026 npm run build 13:54 - 

@@ -1,5 +1,7 @@
 import axios from "axios";
 import { FavoriteItemsInterface, ItemInterface } from "./items";
+import { userOrderInterface } from "./userOrder";
+import { checkUser } from "./user";
 
 export interface OrderInterfaceTopLevel {
   status: boolean;
@@ -59,6 +61,7 @@ export const getAllOrders = async () => {
   }
   return [];
 };
+
 export const updateOrderApprove = async (id: string) => {
   try {
     const response = await axios.patch<OrderUpdateTopLevel>(
@@ -146,19 +149,18 @@ export const addOrders = (a: string) => {
   }
 };
 
-export const fetchOrders = async (): Promise<OrderInterface[]> => {
+export const fetchOrders = async (): Promise<userOrderInterface[]> => {
   try {
-    const localData = localStorage.getItem("orders");
-    if (!localData) return [];
-    const orderIds: string[] = JSON.parse(localData);
-    if (!Array.isArray(orderIds) || orderIds.length === 0) return [];
-
-    const orderSet = new Set(orderIds);
-
-    const orders: OrderInterface[] = await getAllOrders();
-    console.log(orderSet);
-    console.log(orders);
-    return orders.filter((order) => orderSet.has(order._id));
+    const user = await checkUser();
+    if(user){
+      const res = await axios.post<{status:boolean, data:userOrderInterface[]}>("/api/order/user/find",{
+        userId: user._id,
+      });
+      console.log(res.data)
+      return res.data.data;
+    }else{
+      return [];
+    }
   } catch {
     return [];
   }

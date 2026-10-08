@@ -9,7 +9,7 @@ export const GET = async () => {
     const data = await Comment.find({}).populate(
       "userId",
       "_id username name ",
-    );
+    ).populate("itemId");
 
     return NextResponse.json({ status: false, data: data });
   } catch (e) {

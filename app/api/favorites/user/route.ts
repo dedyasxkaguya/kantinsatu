@@ -2,6 +2,7 @@ import connectMongo from "@/app/lib/connectMongo";
 import Favorite from "@/app/models/favorites";
 import { NextRequest, NextResponse } from "next/server";
 import "@/app/models/items"
+import "@/app/models/vendors"
 export const GET = async (request: NextRequest) => {
   try {
     await connectMongo();
@@ -27,7 +28,13 @@ export const POST = async (request: NextRequest) => {
     const body = await request.json();
     const { userId } = body;
 
-    const data = await Favorite.find({ userId: userId }).populate("itemId");
+    const data = await Favorite.find({ userId: userId })
+    .populate({
+      path: "itemId",
+      populate: {
+        path: "vendorId",
+      }
+    })
     return NextResponse.json({ status: true, data: data });
   } catch (e) {
     if (e instanceof Error) {

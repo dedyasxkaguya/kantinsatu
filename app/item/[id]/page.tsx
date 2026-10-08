@@ -13,10 +13,9 @@ import {
   ItemInterface,
 } from "@/app/lib/items";
 import { addOrder, addOrders } from "@/app/lib/order";
-import {
-  diffForHuman,
-} from "@/app/lib/time";
+import { diffForHuman } from "@/app/lib/time";
 import { checkUser, UserInterface } from "@/app/lib/user";
+import { addUserOrder } from "@/app/lib/userOrder";
 import Orderpage from "@/app/order/Orderpage";
 import OrderSend from "@/app/order/OrderSend";
 import { AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -26,7 +25,13 @@ import { ButtonGroup } from "@/components/ui/button-group";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ChevronLeftCircleIcon, HeartIcon, PlaneIcon, SendIcon, XCircleIcon } from "lucide-react";
+import {
+  ChevronLeftCircleIcon,
+  HeartIcon,
+  PlaneIcon,
+  SendIcon,
+  XCircleIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
@@ -35,9 +40,9 @@ const Page = () => {
   const params = useParams();
   const { id } = params;
 
-  const [userData, setUser] = useState<UserInterface>()
+  const [userData, setUser] = useState<UserInterface>();
   const [item, setItem] = useState<ItemInterface>();
-  const [favData, setFavData] = useState<UserFavoriteInterface[]>()
+  const [favData, setFavData] = useState<UserFavoriteInterface[]>();
 
   const [load, setLoad] = useState<boolean>(false);
   const [loadComment, setLoadComment] = useState<boolean>(false);
@@ -46,8 +51,7 @@ const Page = () => {
   const [showSend, setShowSend] = useState<boolean>(false);
   const [favorited, setfavorited] = useState<boolean>(false);
   const [qtyValue, setQtyValue] = useState<number>(0);
-  const [apiHit, setAPICount] = useState<number>(0)
-
+  const [apiHit, setAPICount] = useState<number>(0);
 
   const [nameValue, setNameValue] = useState<string>();
   const [classNameValue, setClassNameValue] = useState<string>();
@@ -56,24 +60,24 @@ const Page = () => {
   const [errorText, setErrorText] = useState<string | null>();
   const [commentValue, setCommentValue] = useState<string>();
 
-  const inputRef = useRef<HTMLInputElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     const getUser = async () => {
-      const data = await checkUser()
-      setUser(data)
-    }
-    getUser()
+      const data = await checkUser();
+      setUser(data);
+    };
+    getUser();
     const getItemData = async () => {
       if (id) {
         const response = await findItem(id.toString());
         if (response) {
           const data = response.data;
           setItem(data);
-          const res = await getUserFavorites()
+          const res = await getUserFavorites();
           if (res) {
-            setFavData(res.data)
+            setFavData(res.data);
             setfavorited(await checkFavoriteItem(data._id, res.data));
           }
         } else {
@@ -156,7 +160,12 @@ const Page = () => {
         setShowField(false);
         setShowSend(true);
         addOrders(data._id);
-        setLoad(false);
+        if (userData?._id && data._id) {
+          addUserOrder(userData._id, data._id);
+          setLoad(false);
+        } else {
+          setLoad(false);
+        }
       }
     } else {
       console.log("Something Wrong");
@@ -170,31 +179,30 @@ const Page = () => {
   };
 
   const hitApi = () => {
-    setAPICount((apiHit) => apiHit + 1)
-  }
+    setAPICount((apiHit) => apiHit + 1);
+  };
 
   const handleComment = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCommentValue(e.target.value)
-  }
+    setCommentValue(e.target.value);
+  };
 
   const handlePostComment = async () => {
     if (commentValue && userData?._id && item) {
-      setCommentValue("")
+      setCommentValue("");
       if (inputRef.current) {
-        inputRef.current.value = ""
-        addComment(commentValue, userData._id, item)
-        .then(()=>{
-          hitApi()
-          setLoadComment(true)
+        inputRef.current.value = "";
+        addComment(commentValue, userData._id, item).then(() => {
+          hitApi();
+          setLoadComment(true);
           setTimeout(() => {
-            setLoadComment(false)
+            setLoadComment(false);
           }, 500);
-        })
+        });
       }
     } else {
-      return
+      return;
     }
-  }
+  };
 
   return (
     <main className=" p-4 min-h-full">
@@ -240,10 +248,12 @@ const Page = () => {
                 similique minima quae.
               </p>
             </div>
-            <Link className={
-              " flex p-2 items-center gap-2 mt-4 text-neutral-200 bg-neutral-200 rounded w-full"
-            }
-              href={"/"}>
+            <Link
+              className={
+                " flex p-2 items-center gap-2 mt-4 text-neutral-200 bg-neutral-200 rounded w-full"
+              }
+              href={"/"}
+            >
               <Avatar className={" text-neutral-200! bg-neutral-200!"}>
                 <AvatarFallback>CF</AvatarFallback>
               </Avatar>
@@ -344,38 +354,56 @@ const Page = () => {
               })} */}
               {item.comments && item.comments.length > 0 ? (
                 item.comments
-                .sort((a, b) => (new Date(b.updatedAt!).getTime() || 0) - (new Date(a.updatedAt!).getTime() || 0))
-                .map((comment, index) => (
-                  <div
-                    key={index}
-                    className=" flex flex-col gap-1 bg-neutral-100 p-2 rounded-lg shadow-xs"
-                  >
-                    <div className=" flex gap-2 items-center">
-                      <Avatar>
-                        <AvatarFallback>
-                          {handleAvatarSingle(comment.userId.name).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
-                      <p className=" text-xs font-medium">
-                        <span>{comment.userId.name}</span>
-                        <span className=" text-muted-foreground font-light">
-                          {" "}
-                          @{comment.userId.username}
-                        </span>
+                  .sort(
+                    (a, b) =>
+                      (new Date(b.updatedAt!).getTime() || 0) -
+                      (new Date(a.updatedAt!).getTime() || 0),
+                  )
+                  .map((comment, index) => (
+                    <div
+                      key={index}
+                      className=" flex flex-col gap-1 bg-neutral-100 p-2 rounded-lg shadow-xs"
+                    >
+                      <div className=" flex justify-between items-center w-full">
+                        <div className=" flex gap-2 items-center">
+                          <Avatar>
+                            <AvatarFallback>
+                              {handleAvatarSingle(
+                                comment.userId.name,
+                              ).toUpperCase()}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className=" flex flex-col">
+                            <p className=" text-xs font-medium">
+                              {comment.userId.name}
+                            </p>
+                            <p className=" text-muted-foreground font-light text-[10px]">
+                              @{comment.userId.username}
+                            </p>
+                          </div>
+                        </div>
+                        {userData?._id === item.vendorId._id && (
+                          <Button
+                            variant={"outline"}
+                            size={"xs"}
+                            className=" text-xs"
+                          >
+                            Like As Vendor
+                          </Button>
+                        )}
+                      </div>
+                      <p className=" text-xs text-muted-foreground">
+                        {comment.text}
+                      </p>
+                      <p className=" text-[8px] text-muted-foreground capitalize">
+                        {diffForHuman(
+                          new Date(
+                            comment.createdAt ? comment.createdAt : new Date(),
+                          ),
+                        )}
                       </p>
                     </div>
-                    <p className=" text-xs text-muted-foreground">
-                      {comment.text}
-                    </p>
-                    <p className=" text-xs text-muted-foreground capitalize">
-                      {diffForHuman(
-                        new Date(
-                          comment.createdAt ? comment.createdAt : new Date(),
-                        ),
-                      )}
-                    </p>
-                  </div>
-                ))
+                  ))
               ) : (
                 <p className=" text-sm text-muted-foreground">
                   Belum ada komentar.
@@ -384,10 +412,19 @@ const Page = () => {
             </div>
             <Field className=" mt-2">
               <ButtonGroup>
-                <Input disabled={!userData || loadComment} placeholder="Add comment" className=" text-xs"
-                  onChange={(e) => handleComment(e)} ref={inputRef}/>
-                <Button variant={'default'} disabled={!userData || loadComment} className={' shadow'}
-                  onClick={() => handlePostComment()}>
+                <Input
+                  disabled={!userData || loadComment}
+                  placeholder="Add comment"
+                  className=" text-xs"
+                  onChange={(e) => handleComment(e)}
+                  ref={inputRef}
+                />
+                <Button
+                  variant={"default"}
+                  disabled={!userData || loadComment}
+                  className={" shadow"}
+                  onClick={() => handlePostComment()}
+                >
                   <SendIcon fill="#ffffff" className=" me-1" />
                 </Button>
               </ButtonGroup>
