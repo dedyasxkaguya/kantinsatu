@@ -237,3 +237,23 @@ export const updateVendor = async (
   }
 };
 
+export const getLatestVendor = async () => {
+  try{
+    const res = await axios.get<{status:boolean,data:VendorInterface[]}>("/api/vendor/latest")
+    if(res){
+      const sorted = res.data.data.sort((a,b)=>{
+        return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+      })
+      console.log(sorted)
+      const latest = sorted[sorted.length - 1].uniqueId
+      const newIdNumber = (Number(latest.split("-")[1]) + 1)
+      const newId = newIdNumber.toString().length == 1 
+      ? `vd-000${newIdNumber}`
+      : `vd-00${newIdNumber}`
+      console.log(newId)
+      return newId  
+    }
+  }catch{
+    return "vd-0000"
+  }
+}

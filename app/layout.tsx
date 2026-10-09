@@ -14,6 +14,17 @@ const raleway = Raleway({ subsets: ['latin'], variable: "--font-geist-mono" });
 export const metadata: Metadata = {
   title: "Temooin",
   description: "Dibuat oleh kelompok Satu XI-RPL",
+  openGraph:{
+    url:'temooin.vercel.app',
+    title:'Temoo.in',
+    description:"Hello guys, itse temooIn, your canteen shopping buddy",
+    images:{
+      url:'https://res.cloudinary.com/dqrpbb4vc/image/upload/v1791532266/kantin/ieyfm367ypqrbzd157fv.png',
+      height:800,
+      width:800,
+      alt:"Preview Temooin"
+    }
+  }
 };
 
 export default function RootLayout({

@@ -17,7 +17,7 @@ import {
   RefreshCwIcon,
   User,
 } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { loginUser, UserInterface } from "../../lib/user";
 import UserLoginAlert, {
   variantEnum,
@@ -25,11 +25,13 @@ import UserLoginAlert, {
 import { ButtonGroup } from "@/components/ui/button-group";
 import { handleButtonHref } from "../../lib/external";
 import { Textarea } from "@/components/ui/textarea";
+import { getLatestVendor } from "@/app/lib/vendor";
 
 const Page = () => {
   const [data, setdata] = useState<UserInterface>();
 
   const [username, setUsername] = useState<string>("");
+  const [uniqueId, setUniqueId] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [isSubmit, setSubmit] = useState<boolean>(false);
   const [isInvalid, setInvalid] = useState<boolean>(false);
@@ -37,6 +39,17 @@ const Page = () => {
   const [passwordInvalid, setPasswordInvalid] = useState<boolean>();
   const [passwordShow, setPasswordShow] = useState<boolean>();
 
+  useEffect(()=>{
+    const getLatest = async () => {
+      const res = await getLatestVendor()
+      console.log(res)
+      if(res){
+        setUniqueId(res)
+      }
+    }
+    getLatest()
+  },[])
+  
   const handleUsername = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUsername(e.target.value);
     if (e.target.value) {
@@ -93,7 +106,7 @@ const Page = () => {
             className=" p-4 rounded-2xl shadow flex flex-col gap-4"
           >
             <div className="">
-              <span>Login to TemooIn</span>
+              <span>Register As vendor</span>
             </div>
             <Field className={usernameInvalid ? "animate-pulse" : ""}>
               <FieldContent>
@@ -111,6 +124,8 @@ const Page = () => {
                   className={
                     usernameInvalid ? " text-red-600 border-red-200" : ""
                   }
+                  disabled
+                  value={uniqueId}
                 />
                 {usernameInvalid && (
                   <FieldError>Please insert a unique ID</FieldError>
@@ -198,10 +213,6 @@ const Page = () => {
                   <FieldError>Please Enter an 8 character password</FieldError>
                 )}
               </FieldContent>
-            </Field>
-            <Field className=" mt-4">
-              <FieldLabel>Deskripsi</FieldLabel>
-              <Textarea placeholder="" />
             </Field>
             <div
               className=" flex justify-center gap-4 w-full items-center"

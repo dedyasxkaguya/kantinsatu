@@ -3,7 +3,7 @@ import { NextResponse } from "next/server"
 
 export const GET = async () => {
     try{
-        const vendors = await Vendor.find({}, "_id uniqueId")
+        const vendors = await Vendor.find({}, "_id uniqueId createdAt")
 
         return NextResponse.json({status:true, data:vendors})
     }catch(e){
