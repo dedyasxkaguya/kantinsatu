@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title:'Temoo.in',
     description:"Hello guys, itse temooIn, your canteen shopping buddy",
     images:{
-      url:'https://res.cloudinary.com/dqrpbb4vc/image/upload/v1791532266/kantin/ieyfm367ypqrbzd157fv.png',
+      url:'https://res.cloudinary.com/dqrpbb4vc/image/upload/v1791554839/kantin/lbcmsuhiezzryxhulqkw.webp',
       height:800,
       width:800,
       alt:"Preview Temooin"
