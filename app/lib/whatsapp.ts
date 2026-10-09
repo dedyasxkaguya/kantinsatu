@@ -58,6 +58,9 @@ export async function sendWhatsAppMessage({ phones, message }: { phones: string[
         linkPreview:true
       });
       console.log(`Pesan terkirim ke ${chatId}`);
+      setTimeout(() => {
+        process.exit(1)
+      }, 2000);
     }
     return { success: true };
   } catch (error) {
@@ -75,6 +78,6 @@ sendWhatsAppMessage({
     // "6285880062467",
     // "6285814827063",
   ],
-  message: `https://kantinsatu.vercel.app \n\n\nHalo Temooers!\nIni adalah pesan pertama dari aku, TEMOO, your canteen buddy. Really nice to meet you!\n\nYuk, cek layanan kami di sini:\nhttps://temooin.vercel.app\nhttps://temooin.vercel.app`,
+  message: `https://temooin.vercel.app \n\n\nHalo Temooers!\nIni adalah pesan pertama dari aku, TEMOO, your canteen buddy. Really nice to meet you!\n\nYuk, cek layanan kami di sini:\nhttps://temooin.vercel.app\nhttps://temooin.vercel.app`,
 });
 

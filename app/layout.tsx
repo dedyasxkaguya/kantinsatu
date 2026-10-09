@@ -12,20 +12,23 @@ const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: "--font-ge
 const raleway = Raleway({ subsets: ['latin'], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://temooin.vercel.app'),
   title: "Temooin",
   description: "Dibuat oleh kelompok Satu XI-RPL",
-  openGraph:{
-    url:'temooin.vercel.app',
-    title:'Temoo.in',
-    description:"Hello guys, itse temooIn, your canteen shopping buddy",
-    images:{
-      url:'https://res.cloudinary.com/dqrpbb4vc/image/upload/v1791554839/kantin/lbcmsuhiezzryxhulqkw.webp',
-      height:800,
-      width:800,
-      alt:"Preview Temooin"
-    }
+  openGraph: {
+    url: 'https://temooin.vercel.app',
+    title: 'Temoo.in',
+    description: "Hello guys, itse temooIn, your canteen shopping buddy",
+    images: [
+      {
+        url: 'https://res.cloudinary.com/dqrpbb4vc/image/upload/v1791554839/kantin/lbcmsuhiezzryxhulqkw.png', // Disarankan PNG/JPG
+        width: 800,
+        height: 800,
+        alt: "Preview Temooin"
+      }
+    ]
   }
-};
+}
 
 export default function RootLayout({
   children,
@@ -36,7 +39,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn("h-full", "antialiased", plusJakarta.variable, raleway.variable, "font-sans", geist.variable)}>
-      <body className="min-h-full flex flex-col --font-geist-sans"> 
+      <body className="min-h-full flex flex-col --font-geist-sans">
         <TooltipProvider>
           <SidebarProvider defaultOpen={false}>
             <UserSidebar />
