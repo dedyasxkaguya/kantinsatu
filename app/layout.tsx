@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     description: "Hello guys, itse temooIn, your canteen shopping buddy",
     images: [
       {
-        url: 'https://res.cloudinary.com/dqrpbb4vc/image/upload/v1791554839/kantin/lbcmsuhiezzryxhulqkw.png', // Disarankan PNG/JPG
-        width: 800,
-        height: 800,
+        url: 'https://res.cloudinary.com/dqrpbb4vc/image/upload/v1791554839/kantin/lbcmsuhiezzryxhulqkw.jpg',
+        width: 600,
+        height: 600,
         alt: "Preview Temooin"
       }
     ]

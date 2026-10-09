@@ -10,7 +10,7 @@
 !.yarn/releases
 !.yarn/versions
 .wbm_session
-
+.wwebjs_cache
 # testing
 /coverage
 
