@@ -73,9 +73,9 @@ const Orderpage = ({ item, className, qty, noteValue, funcClose, funcName, funcC
                                 <FieldContent>
                                     <ButtonGroup className=' w-full'>
                                         <Button disabled variant={'outline'}>
-                                            +62
+                                            +
                                         </Button>
-                                        <Input className=' w-full' placeholder='81234567890' onChange={(e) => funcContact(e)} />
+                                        <Input className=' w-full' placeholder='6281234567890' onChange={(e) => funcContact(e)} />
                                     </ButtonGroup>
                                 </FieldContent>
                             </Field>

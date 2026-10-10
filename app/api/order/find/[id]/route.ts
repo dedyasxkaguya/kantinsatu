@@ -10,7 +10,12 @@ export const GET = async (
     await connectMongo();
     const {id} = await params;
 
-    const data = await Order.findById(id).populate('itemId');
+    const data = await Order.findById(id).populate({
+      path:'itemId',
+      populate:{
+        path:'vendorId'
+      }
+    });
 
     return NextResponse.json({ status: true, data: data });
   } catch (e) {

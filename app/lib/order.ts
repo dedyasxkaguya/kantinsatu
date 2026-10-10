@@ -2,6 +2,8 @@ import axios from "axios";
 import { FavoriteItemsInterface, ItemInterface } from "./items";
 import { userOrderInterface } from "./userOrder";
 import { checkUser } from "./user";
+import { sendOrderMessage } from "./whatsapp";
+import { VendorInterface } from "./vendor";
 
 export interface OrderInterfaceTopLevel {
   status: boolean;
@@ -25,10 +27,35 @@ export interface OrderInterface {
   createdAt: Date;
   updatedAt: Date;
 }
+export interface OrderInterfaceFull {
+  _id: string;
+  itemId: ItemIDFull;
+  name: string;
+  contact: string;
+  className: string;
+  note: string;
+  status: string;
+  qty: number;
+  __v: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
 
 export interface ItemID {
   _id: string;
   vendorId: string;
+  name: string;
+  photo: string;
+  price: number;
+  description: string;
+  type: string;
+  __v: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+export interface ItemIDFull {
+  _id: string;
+  vendorId: VendorInterface;
   name: string;
   photo: string;
   price: number;
@@ -114,7 +141,7 @@ export const addOrder = async (
     // const fContact = `0${contact}`
     const response = await axios.post<{
       status: boolean;
-      data: OrderInterface;
+      data: OrderInterfaceFull;
     }>(`/api/order`, {
       itemId,
       name,
@@ -124,6 +151,7 @@ export const addOrder = async (
       qty,
     });
     const data = await response.data;
+    console.log(response)
     return data;
   } catch {
     return;

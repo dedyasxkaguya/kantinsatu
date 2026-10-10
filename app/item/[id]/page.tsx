@@ -147,6 +147,10 @@ const Page = () => {
         setLoad(false);
         return;
       }
+      setTimeout(() => {
+        setShowSend(true);
+        setShowField(false);
+      }, 2000);
       const response = await addOrder(
         item._id,
         nameValue,
@@ -157,8 +161,6 @@ const Page = () => {
       );
       const data = response?.data;
       if (data) {
-        setShowField(false);
-        setShowSend(true);
         addOrders(data._id);
         if (userData?._id && data._id) {
           addUserOrder(userData._id, data._id);
