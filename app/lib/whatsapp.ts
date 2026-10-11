@@ -25,7 +25,23 @@ declare global {
 
 let client: Client;
 
-if (!global.whatsappClient) {
+// 1. Tentukan path executable berdasarkan environment
+const getExecutablePath = () => {
+  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
+    return process.env.PUPPETEER_EXECUTABLE_PATH;
+  }
+  if (process.env.NODE_ENV === "production") {
+    // Path bawaan Chromium dari Nixpacks di Railway
+    return "/usr/bin/chromium-browser";
+  }
+  // Path lokal kamu
+  return "/usr/bin/brave-browser";
+};
+
+// 2. Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
+const isBuilding = process.env.NEXT_PHASE === "phase-production-build";
+
+if (!global.whatsappClient && !isBuilding) {
   global.whatsappClient = new Client({
     authStrategy: new LocalAuth({ dataPath: "./.wbm_session" }),
     webVersionCache: {
@@ -35,10 +51,7 @@ if (!global.whatsappClient) {
     },
     puppeteer: {
       headless: true,
-      // Menggunakan path dari environment variable, atau fallback otomatis berdasarkan environment
-      executablePath: 
-        process.env.PUPPETEER_EXECUTABLE_PATH || 
-        (process.env.NODE_ENV === "production" ? "/usr/bin/chromium" : "/usr/bin/brave-browser"),
+      executablePath: getExecutablePath(),
       args: [
         "--no-sandbox",
         "--disable-setuid-sandbox",
@@ -61,18 +74,6 @@ if (!global.whatsappClient) {
   client.on("ready", async () => {
     global.isWhatsAppReady = true;
     console.log("WhatsApp Web Siap Digunakan!");
-
-    // ==========================================
-    // BLOK TESTING / PENGUJIAN OTOMATIS SAAT READY
-    // ==========================================
-    // try {
-    //   await sendWhatsAppMessage({
-    //     phones: ["6281211005944"],
-    //     message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!`,
-    //   });
-    // } catch (err) {
-    //   console.error("Blok testing gagal mengirim pesan:", err);
-    // }
   });
 
   client.on("auth_failure", (msg) => {
@@ -87,7 +88,7 @@ if (!global.whatsappClient) {
   });
 
   client.initialize();
-} else {
+} else if (global.whatsappClient) {
   client = global.whatsappClient;
 }
 
@@ -124,7 +125,6 @@ export async function sendWhatsAppMessage({
       }
       const chatId = `${cleaned}@c.us`;
 
-      // Jeda sebelum mengirim (14400 ms)
       await delay(14400);
 
       console.log(`Mengirim pesan ke ${chatId}...`);
@@ -157,7 +157,6 @@ export const sendOrderMessage = async (
     }
     const chatId = `${cleaned}@c.us`;
 
-    // Jeda sebelum mengirim pesan order (14400 ms)
     await delay(14400);
 
     const message = `https://temooin.vercel.app \n\nHalo *${data.itemId.vendorId.name}*,
@@ -165,15 +164,22 @@ export const sendOrderMessage = async (
 Ada pesanan baru masuk dari *temoo.in*! 🎉
 
 📋 *DETAIL PEMESANAN*
-- *ID Pemesanan* : *${data._id}*
-- *Nama Pemesan* : ${data.name}
-- *Kelas*        : ${data.className.toUpperCase()}
-- *No. WhatsApp* : ${data.contact}
-- *Waktu Pemesanan* : ${formatDayAndmonthalsoYearShort(data.createdAt)}
+- *ID Pemesanan* : *
+${data._id}*
+- *Nama Pemesan* : 
+${data.name}
+- *Kelas*        : 
+${data.className.toUpperCase()}
+- *No. WhatsApp* : 
+${data.contact}
+- *Waktu Pemesanan* : 
+${formatDayAndmonthalsoYearShort(data.createdAt)}
 
 🛒 *RINCIAN PESANAN*
-- *Item*         : ${data.itemId.name}
-- *Jumlah*       : ${data.qty} ${
+- *Item*         : 
+${data.itemId.name}
+- *Jumlah*       : 
+${data.qty} ${
       data.itemId.type.toLowerCase() == "makanan"
         ? " Porsi"
         : data.itemId.type.toLowerCase() == "minuman"
@@ -182,7 +188,8 @@ Ada pesanan baru masuk dari *temoo.in*! 🎉
             ? " Buah"
             : " Pcs"
     }
-- *Total Harga*  : ${formatRupiah(data.qty * data.itemId.price)}
+- *Total Harga*  : 
+${formatRupiah(data.qty * data.itemId.price)}
 - *Catatan*      : 
 ${data.note ? data.note.trim() : "-"}
 
@@ -204,17 +211,3 @@ Terima kasih atas kerjasamanya! 🙏`;
     throw error;
   }
 };
-
-// sendWhatsAppMessage({
-//         phones: ["6281211005944"],
-//         message: `https://temooin.vercel.app \n\n\n\n\n Halo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!`,
-//       });
-const start = async () => {
-  await sendWhatsAppMessage({
-    phones: ["6281211005944"],
-    message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!\n\nSistem Chat telah berjalan !!!`,
-  });
-  process.exit()
-}
-
-start()
