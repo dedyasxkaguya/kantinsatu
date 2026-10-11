@@ -1,0 +1,26 @@
+[phases.setup]
+nixPkgs = [
+    "nodejs",
+    "chromium",
+    "nss",
+    "freetype",
+    "harfbuzz",
+    "ca-certificates",
+    "ttf-freefont",
+    "libglibutil",
+    "libx11",
+    "libxcomposite",
+    "libxcursor",
+    "libxdamage",
+    "libxext",
+    "libxfixes",
+    "libxi",
+    "libxrandr",
+    "libxrender",
+    "libxtst",
+    "cups",
+    "dbus",
+    "libdrm",
+    "libatspi",
+    "mesa"
+]

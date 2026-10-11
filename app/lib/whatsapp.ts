@@ -35,7 +35,10 @@ if (!global.whatsappClient) {
     },
     puppeteer: {
       headless: true,
-      executablePath: "/usr/bin/brave-browser",
+      // Menggunakan path dari environment variable, atau fallback otomatis berdasarkan environment
+      executablePath: 
+        process.env.PUPPETEER_EXECUTABLE_PATH || 
+        (process.env.NODE_ENV === "production" ? "/usr/bin/chromium" : "/usr/bin/brave-browser"),
       args: [
         "--no-sandbox",
         "--disable-setuid-sandbox",
