@@ -12,11 +12,11 @@ const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: "--font-ge
 const raleway = Raleway({ subsets: ['latin'], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://temooin.up.railway.app'),
+  metadataBase: new URL('https://temooin.vercel.app'),
   title: "Temooin",
   description: "Dibuat oleh kelompok Satu XI-RPL",
   openGraph: {
-    url: 'https://temooin.up.railway.app',
+    url: 'https://temooin.vercel.app',
     title: 'Temoo.in',
     description: "Hello guys, itse temooIn, your canteen shopping buddy",
     images: [
