@@ -66,10 +66,15 @@ if (!global.whatsappClient && !isBuilding) {
 
   client = global.whatsappClient;
 
-  client.on("qr", (qr) => {
-    console.log("Scan QR Code ini:");
-    qrcode.generate(qr, { small: true });
-  });
+  client.on("qr", async (qr) => {
+  try {
+    const phoneNumber = "6285117237915"; 
+    const pairingCode = await client.requestPairingCode(phoneNumber);
+    console.log("KODE PAIRING WHATSAPP KAMU:", pairingCode);
+  } catch (error) {
+    console.error("Gagal mendapatkan pairing code:", error);
+  }
+});
 
   client.on("ready", async () => {
     global.isWhatsAppReady = true;
@@ -87,6 +92,18 @@ if (!global.whatsappClient && !isBuilding) {
     global.whatsappClient = undefined;
   });
 
+  client.on("loading_screen", (percent, message) => {
+    console.log("LOADING SCREEN:", percent, message);
+  });
+
+  client.on("authenticated", () => {
+    console.log("WhatsApp BERHASIL terautentikasi!");
+  });
+
+  client.on("auth_failure", (msg) => {
+    console.error("Autentikasi Gagal:", msg);
+  });
+
   client.initialize();
 } else if (global.whatsappClient) {
   client = global.whatsappClient;
@@ -100,9 +117,18 @@ async function ensureClientReady(): Promise<Client> {
     throw new Error("WhatsApp Client belum diinisialisasi.");
   }
 
+  let attempts = 0;
+  const maxAttempts = 30; // Cek selama maksimal 30 detik
+
   while (!global.isWhatsAppReady) {
+    if (attempts >= maxAttempts) {
+      throw new Error(
+        "Timeout: WhatsApp gagal siap dalam waktu yang ditentukan.",
+      );
+    }
     console.log("Menunggu WhatsApp Web benar-benar siap...");
     await delay(1000);
+    attempts++;
   }
 
   return global.whatsappClient;
