@@ -67,14 +67,19 @@ if (!global.whatsappClient && !isBuilding) {
   client = global.whatsappClient;
 
   client.on("qr", async (qr) => {
-  try {
-    const phoneNumber = "6285117237915"; 
-    const pairingCode = await client.requestPairingCode(phoneNumber);
-    console.log("KODE PAIRING WHATSAPP KAMU:", pairingCode);
-  } catch (error) {
-    console.error("Gagal mendapatkan pairing code:", error);
-  }
-});
+    // Jika kamu ingin menggunakan Pairing Code (Nomor HP):
+    try {
+      const phoneNumber = "6285117237915"; // Ganti dengan nomor WhatsApp bot kamu
+      const pairingCode = await client.requestPairingCode(phoneNumber);
+      console.log("========================================");
+      console.log("KODE PAIRING WHATSAPP KAMU:", pairingCode);
+      console.log("========================================");
+    } catch (error) {
+      console.error("Gagal mendapatkan pairing code, fallback ke QR:", error);
+      console.log("Scan QR Code ini:");
+      qrcode.generate(qr, { small: true });
+    }
+  });
 
   client.on("ready", async () => {
     global.isWhatsAppReady = true;
