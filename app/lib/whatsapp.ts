@@ -26,15 +26,11 @@ declare global {
 let client: Client;
 
 const getExecutablePath = () => {
-  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
-    return process.env.PUPPETEER_EXECUTABLE_PATH;
-  }
-  // Jika di lokal (biasanya tidak ada env production), pakai Brave
   if (process.env.NODE_ENV !== "production") {
-    return "/usr/bin/brave-browser"; // Sesuaikan path lokal kamu jika beda
+    return "/usr/bin/brave-browser"; // Path lokal kamu
   }
-  // Default untuk server cloud/Railway
-  return undefined;
+  // Biarkan undefined di production agar Puppeteer mendeteksi otomatis
+  return undefined; 
 };
 
 // Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
