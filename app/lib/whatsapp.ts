@@ -65,7 +65,7 @@ if (!global.whatsappClient) {
     // try {
     //   await sendWhatsAppMessage({
     //     phones: ["6281211005944"],
-    //     message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!`,
+    //     message: `https://temooin.up.railway.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!`,
     //   });
     // } catch (err) {
     //   console.error("Blok testing gagal mengirim pesan:", err);
@@ -157,7 +157,7 @@ export const sendOrderMessage = async (
     // Jeda sebelum mengirim pesan order (14400 ms)
     await delay(14400);
 
-    const message = `https://temooin.vercel.app \n\nHalo *${data.itemId.vendorId.name}*,
+    const message = `https://temooin.up.railway.app \n\nHalo *${data.itemId.vendorId.name}*,
 
 Ada pesanan baru masuk dari *temoo.in*! 🎉
 
@@ -184,7 +184,7 @@ Ada pesanan baru masuk dari *temoo.in*! 🎉
 ${data.note ? data.note.trim() : "-"}
 
 Silakan hubungi pembeli untuk konfirmasi atau cek detail lengkapnya melalui dashboard vendor di:
-https://temooin.vercel.app
+https://temooin.up.railway.app
 
 Terima kasih atas kerjasamanya! 🙏`;
 
@@ -204,5 +204,14 @@ Terima kasih atas kerjasamanya! 🙏`;
 
 // sendWhatsAppMessage({
 //         phones: ["6281211005944"],
-//         message: `https://temooin.vercel.app \n\n\n\n\n Halo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!`,
+//         message: `https://temooin.up.railway.app \n\n\n\n\n Halo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!`,
 //       });
+const start = async () => {
+  await sendWhatsAppMessage({
+    phones: ["6281211005944"],
+    message: `https://temooin.up.railway.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!\n\nSistem Chat telah berjalan !!!`,
+  });
+  process.exit()
+}
+
+start()

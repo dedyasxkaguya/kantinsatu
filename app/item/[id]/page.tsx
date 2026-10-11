@@ -317,7 +317,7 @@ const Page = () => {
                   {item.vendorId.name}
                 </p>
                 <p className=" text-xs font-light text-secondary-foreground">
-                  {item.vendorId.contact}
+                  +{item.vendorId.contact}
                 </p>
               </div>
             </Link>
