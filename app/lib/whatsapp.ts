@@ -30,8 +30,8 @@ const getExecutablePath = () => {
     return process.env.PUPPETEER_EXECUTABLE_PATH;
   }
   if (process.env.NODE_ENV === "production") {
-    // Path umum Chromium di dalam container Linux Nixpacks
-    return "/usr/bin/chromium";
+    // Cukup panggil "chromium" agar dibaca dari global PATH Nixpacks
+    return "chromium";
   }
   return "/usr/bin/brave-browser"; // Lokal kamu
 };
