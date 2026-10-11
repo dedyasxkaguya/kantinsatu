@@ -34,7 +34,7 @@ const getExecutablePath = () => {
     return "/usr/bin/brave-browser"; // Sesuaikan path lokal kamu jika beda
   }
   // Default untuk server cloud/Railway
-  return "chromium";
+  return undefined;
 };
 
 // Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
