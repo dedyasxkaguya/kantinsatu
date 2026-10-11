@@ -30,12 +30,12 @@ const getExecutablePath = () => {
   if (process.env.PUPPETEER_EXECUTABLE_PATH) {
     return process.env.PUPPETEER_EXECUTABLE_PATH;
   }
-  if (process.env.NODE_ENV === "production") {
-    // Path bawaan Chromium dari Nixpacks di Railway
-    return "/usr/bin/chromium-browser";
+  // Jika di lokal (biasanya tidak ada env production), pakai Brave
+  if (process.env.NODE_ENV !== "production") {
+    return "/usr/bin/brave-browser"; // Sesuaikan path lokal kamu jika beda
   }
-  // Path lokal kamu
-  return "/usr/bin/brave-browser";
+  // Default untuk server cloud/Railway
+  return "chromium";
 };
 
 // Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
