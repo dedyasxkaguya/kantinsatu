@@ -25,7 +25,7 @@ declare global {
 
 let client: Client;
 
-// 1. Tentukan path executable berdasarkan environment
+// Tentukan path executable berdasarkan environment tanpa ada karakter nyasar
 const getExecutablePath = () => {
   if (process.env.PUPPETEER_EXECUTABLE_PATH) {
     return process.env.PUPPETEER_EXECUTABLE_PATH;
@@ -38,7 +38,7 @@ const getExecutablePath = () => {
   return "/usr/bin/brave-browser";
 };
 
-// 2. Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
+// Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
 const isBuilding = process.env.NEXT_PHASE === "phase-production-build";
 
 if (!global.whatsappClient && !isBuilding) {
@@ -67,9 +67,8 @@ if (!global.whatsappClient && !isBuilding) {
   client = global.whatsappClient;
 
   client.on("qr", async (qr) => {
-    // Jika kamu ingin menggunakan Pairing Code (Nomor HP):
     try {
-      const phoneNumber = "6285117237915"; // Ganti dengan nomor WhatsApp bot kamu
+      const phoneNumber = "6285117237915"; // Nomor WhatsApp bot kamu
       const pairingCode = await client.requestPairingCode(phoneNumber);
       console.log("========================================");
       console.log("KODE PAIRING WHATSAPP KAMU:", pairingCode);
@@ -105,10 +104,6 @@ if (!global.whatsappClient && !isBuilding) {
     console.log("WhatsApp BERHASIL terautentikasi!");
   });
 
-  client.on("auth_failure", (msg) => {
-    console.error("Autentikasi Gagal:", msg);
-  });
-
   client.initialize();
 } else if (global.whatsappClient) {
   client = global.whatsappClient;
@@ -116,14 +111,13 @@ if (!global.whatsappClient && !isBuilding) {
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// Fungsi pengaman untuk memastikan client benar-benar siap sebelum mengeksekusi aksi
 async function ensureClientReady(): Promise<Client> {
   if (!global.whatsappClient) {
     throw new Error("WhatsApp Client belum diinisialisasi.");
   }
 
   let attempts = 0;
-  const maxAttempts = 30; // Cek selama maksimal 30 detik
+  const maxAttempts = 30;
 
   while (!global.isWhatsAppReady) {
     if (attempts >= maxAttempts) {
@@ -184,7 +178,7 @@ export const sendOrderMessage = async (
 
     let cleaned = phone.replace(/\D/g, "");
     if (cleaned.startsWith("0")) {
-      cleaned = "62" + cleaned.slice(1);
+      cleaned = "62" + cleaned ? cleaned : "62" + cleaned.slice(1);
     }
     const chatId = `${cleaned}@c.us`;
 
@@ -195,22 +189,15 @@ export const sendOrderMessage = async (
 Ada pesanan baru masuk dari *temoo.in*! 🎉
 
 📋 *DETAIL PEMESANAN*
-- *ID Pemesanan* : *
-${data._id}*
-- *Nama Pemesan* : 
-${data.name}
-- *Kelas*        : 
-${data.className.toUpperCase()}
-- *No. WhatsApp* : 
-${data.contact}
-- *Waktu Pemesanan* : 
-${formatDayAndmonthalsoYearShort(data.createdAt)}
+- *ID Pemesanan* : *${data._id}*
+- *Nama Pemesan* : ${data.name}
+- *Kelas*        : ${data.className.toUpperCase()}
+- *No. WhatsApp* : ${data.contact}
+- *Waktu Pemesanan* : ${formatDayAndmonthalsoYearShort(data.createdAt)}
 
 🛒 *RINCIAN PESANAN*
-- *Item*         : 
-${data.itemId.name}
-- *Jumlah*       : 
-${data.qty} ${
+- *Item*         : ${data.itemId.name}
+- *Jumlah*       : ${data.qty} ${
       data.itemId.type.toLowerCase() == "makanan"
         ? " Porsi"
         : data.itemId.type.toLowerCase() == "minuman"
@@ -219,10 +206,8 @@ ${data.qty} ${
             ? " Buah"
             : " Pcs"
     }
-- *Total Harga*  : 
-${formatRupiah(data.qty * data.itemId.price)}
-- *Catatan*      : 
-${data.note ? data.note.trim() : "-"}
+- *Total Harga*  : ${formatRupiah(data.qty * data.itemId.price)}
+- *Catatan*      : ${data.note ? data.note.trim() : "-"}
 
 Silakan hubungi pembeli untuk konfirmasi atau cek detail lengkapnya melalui dashboard vendor di:
 https://temooin.vercel.app
