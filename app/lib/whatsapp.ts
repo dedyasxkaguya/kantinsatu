@@ -25,7 +25,6 @@ declare global {
 
 let client: Client;
 
-// Tentukan path executable berdasarkan environment tanpa ada karakter nyasar
 const getExecutablePath = () => {
   if (process.env.PUPPETEER_EXECUTABLE_PATH) {
     return process.env.PUPPETEER_EXECUTABLE_PATH;
