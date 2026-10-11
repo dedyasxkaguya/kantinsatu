@@ -2,6 +2,7 @@ import { Client, LocalAuth } from "whatsapp-web.js";
 import qrcode from "qrcode-terminal";
 import { OrderInterfaceFull } from "./order";
 import { formatRupiah } from "./currency";
+import { formatDayAndmonthalsoYearShort } from "./time";
 
 export interface OrderChatInterface {
   namaVendor: string;
@@ -61,14 +62,14 @@ if (!global.whatsappClient) {
     // ==========================================
     // BLOK TESTING / PENGUJIAN OTOMATIS SAAT READY
     // ==========================================
-    try {
-      await sendWhatsAppMessage({
-        phones: ["6281211005944"],
-        message: `https://temooin.vercel.app \n\n\n\n\n Halo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!`,
-      });
-    } catch (err) {
-      console.error("Blok testing gagal mengirim pesan:", err);
-    }
+    // try {
+    //   await sendWhatsAppMessage({
+    //     phones: ["6281211005944"],
+    //     message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!`,
+    //   });
+    // } catch (err) {
+    //   console.error("Blok testing gagal mengirim pesan:", err);
+    // }
   });
 
   client.on("auth_failure", (msg) => {
@@ -156,7 +157,7 @@ export const sendOrderMessage = async (
     // Jeda sebelum mengirim pesan order (14400 ms)
     await delay(14400);
 
-    const message = `Halo *${data.itemId.vendorId.name}*,
+    const message = `https://temooin.vercel.app \n\nHalo *${data.itemId.vendorId.name}*,
 
 Ada pesanan baru masuk dari *temoo.in*! 🎉
 
@@ -165,6 +166,7 @@ Ada pesanan baru masuk dari *temoo.in*! 🎉
 - *Nama Pemesan* : ${data.name}
 - *Kelas*        : ${data.className.toUpperCase()}
 - *No. WhatsApp* : ${data.contact}
+- *Waktu Pemesanan* : ${formatDayAndmonthalsoYearShort(data.createdAt)}
 
 🛒 *RINCIAN PESANAN*
 - *Item*         : ${data.itemId.name}

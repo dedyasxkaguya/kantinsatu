@@ -209,7 +209,7 @@ const Page = () => {
   return (
     <main className=" p-4 min-h-full">
       {!item && (
-        <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">
+        <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16 animate-pulse">
           <div className=" flex justify-between items-center">
             <Link
               className={
