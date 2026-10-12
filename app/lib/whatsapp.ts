@@ -26,14 +26,13 @@ declare global {
 let client: Client;
 
 const getExecutablePath = () => {
-  if (process.env.PUPPETEER_EXECUTABLE_PATH) {
-    return process.env.PUPPETEER_EXECUTABLE_PATH;
-  }
+  // if (process.env.PUPPETEER_EXECUTABLE_PATH) {
+  //   return process.env.PUPPETEER_EXECUTABLE_PATH;
+  // }
   if (process.env.NODE_ENV === "production") {
-    // Cukup panggil "chromium" agar dibaca dari global PATH Nixpacks
-    return "chromium";
+    return undefined;
   }
-  return "/usr/bin/brave-browser"; // Lokal kamu
+  return "/usr/bin/brave-browser";
 };
 
 // Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
@@ -225,3 +224,8 @@ Terima kasih atas kerjasamanya! 🙏`;
     throw error;
   }
 };
+
+sendWhatsAppMessage({
+  phones: ["6281211005944"],
+  message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!\n\nSistem Chat telah berjalan !!!`,
+});
