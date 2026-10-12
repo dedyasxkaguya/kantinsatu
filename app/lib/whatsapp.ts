@@ -30,11 +30,12 @@ const getExecutablePath = (): string | undefined => {
   if (process.env.NODE_ENV !== "production") {
     return "/usr/bin/brave-browser"; // or your local Chrome path
   }
-
-  // In production, return undefined to let Puppeteer
-  // automatically find the correct Chromium binary installed by Nixpacks.
-  return undefined;
+  return (
+    process.env.PUPPETEER_EXECUTABLE_PATH ||
+    "/run/current-system/sw/bin/chromium"
+  );
 };
+
 const isBuilding = process.env.NEXT_PHASE === "phase-production-build";
 
 if (!global.whatsappClient && !isBuilding) {
@@ -48,7 +49,6 @@ if (!global.whatsappClient && !isBuilding) {
     },
     puppeteer: {
       headless: true,
-      // Only add executablePath if it's a valid string
       ...(executablePath ? { executablePath } : {}),
       args: [
         "--no-sandbox",

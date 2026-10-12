@@ -8,7 +8,20 @@ nixPkgs = [
     "harfbuzz",
     "ca-certificates",
     "ttf-freefont",
-    "glib"
+    "glib",
+    "libglibutil",   # Provides libglib-2.0.so.0
+    "dbus",
+    "atk",
+    "at-spi2-atk",
+    "cups",
+    "libdrm",
+    "libxkbcommon",
+    "libxcomposite",
+    "libxdamage",
+    "libxrandr",
+    "libgbm",
+    "pango",
+    "alsa-lib"
 ]
 
 [phases.install]
@@ -17,6 +30,5 @@ cmds = ["npm ci"]
 [phases.build]
 cmds = ["npm run build"]
 
-[variables]
-PUPPETEER_SKIP_CHROMIUM_DOWNLOAD = "true"
-NODE_ENV = "production"
+[start]
+cmd = "next start"
