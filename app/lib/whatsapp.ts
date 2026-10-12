@@ -48,7 +48,7 @@ if (!global.whatsappClient && !isBuilding) {
     },
     puppeteer: {
       headless: true,
-      executablePath: getExecutablePath(),
+      ...(getExecutablePath() ? { executablePath: getExecutablePath() } : {}),
       args: [
         "--no-sandbox",
         "--disable-setuid-sandbox",
