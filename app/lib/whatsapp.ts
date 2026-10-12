@@ -26,13 +26,11 @@ declare global {
 let client: Client;
 
 const getExecutablePath = () => {
-  // if (process.env.PUPPETEER_EXECUTABLE_PATH) {
-  //   return process.env.PUPPETEER_EXECUTABLE_PATH;
-  // }
-  if (process.env.NODE_ENV === "production") {
-    return undefined;
+  if (process.env.NODE_ENV !== "production") {
+    return "/usr/bin/brave-browser"; // Path lokal kamu
   }
-  return "/usr/bin/brave-browser";
+  // Paksa menggunakan Chromium bawaan sistem Nixpacks Railway
+  return "/usr/bin/chromium"; 
 };
 
 // Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
