@@ -25,17 +25,22 @@ declare global {
 
 let client: Client;
 
-const getExecutablePath = () => {
+const getExecutablePath = (): string | undefined => {
+  // For local development, you can specify your custom browser path.
   if (process.env.NODE_ENV !== "production") {
-    return "/usr/bin/brave-browser"; 
+    return "/usr/bin/brave-browser"; // or your local Chrome path
   }
-  return "/usr/bin/chromium"; 
+
+  // In production, return undefined to let Puppeteer
+  // automatically find the correct Chromium binary installed by Nixpacks.
+  return undefined;
 };
 const isBuilding = process.env.NEXT_PHASE === "phase-production-build";
 
 if (!global.whatsappClient && !isBuilding) {
+  const executablePath = getExecutablePath();
   global.whatsappClient = new Client({
-    authStrategy: new LocalAuth({ dataPath: "./.wbm_session" }),
+    authStrategy: new LocalAuth({ dataPath: "/app/.wbm_session" }),
     webVersionCache: {
       type: "remote",
       remotePath:
@@ -43,7 +48,8 @@ if (!global.whatsappClient && !isBuilding) {
     },
     puppeteer: {
       headless: true,
-      ...(getExecutablePath() ? { executablePath: getExecutablePath() } : {}),
+      // Only add executablePath if it's a valid string
+      ...(executablePath ? { executablePath } : {}),
       args: [
         "--no-sandbox",
         "--disable-setuid-sandbox",
@@ -220,7 +226,7 @@ Terima kasih atas kerjasamanya! 🙏`;
   }
 };
 
-sendWhatsAppMessage({
-  phones: ["6281211005944"],
-  message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!\n\nSistem Chat telah berjalan !!!`,
-});
+// sendWhatsAppMessage({
+//   phones: ["6281211005944"],
+//   message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!\n\nSistem Chat telah berjalan !!!`,
+// });
