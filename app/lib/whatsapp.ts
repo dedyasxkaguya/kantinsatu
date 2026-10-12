@@ -2,7 +2,7 @@ import { Client, LocalAuth } from "whatsapp-web.js";
 import qrcode from "qrcode-terminal";
 import { OrderInterfaceFull } from "./order";
 import { formatRupiah } from "./currency";
-import { formatDayAndmonthalsoYearShort } from "./time";
+import { formatDayAndmonthalsoYearShort, formatHour } from "./time";
 
 export interface OrderChatInterface {
   namaVendor: string;
@@ -27,13 +27,10 @@ let client: Client;
 
 const getExecutablePath = () => {
   if (process.env.NODE_ENV !== "production") {
-    return "/usr/bin/brave-browser"; // Path lokal kamu
+    return "/usr/bin/brave-browser"; 
   }
-  // Paksa menggunakan Chromium bawaan sistem Nixpacks Railway
   return "/usr/bin/chromium"; 
 };
-
-// Pastikan TIDAK dijalankan saat Next.js sedang "Build Phase"
 const isBuilding = process.env.NEXT_PHASE === "phase-production-build";
 
 if (!global.whatsappClient && !isBuilding) {
@@ -188,7 +185,7 @@ Ada pesanan baru masuk dari *temoo.in*! 🎉
 - *Nama Pemesan* : ${data.name}
 - *Kelas*        : ${data.className.toUpperCase()}
 - *No. WhatsApp* : ${data.contact}
-- *Waktu Pemesanan* : ${formatDayAndmonthalsoYearShort(data.createdAt)}
+- *Waktu Pemesanan* : ${formatDayAndmonthalsoYearShort(data.createdAt)} ,${formatHour(data.createdAt)}
 
 🛒 *RINCIAN PESANAN*
 - *Item*         : ${data.itemId.name}

@@ -34,3 +34,12 @@ export const formatDayAndmonthalsoYearShort = (date:Date) => {
   
   return formatted
 }
+export const formatHour = (date:Date) => {
+  const formatted = new Date(date).toLocaleDateString('id-ID',{
+    hour:"numeric",
+    minute:"numeric",
+    second:"numeric"
+  })
+  
+  return formatted
+}
