@@ -3,6 +3,7 @@
 import CustomAlert from '@/app/components/ui/CustomAlert'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
 import { formatCurrency } from '@/app/lib/currency'
+import { handleButtonHref } from '@/app/lib/external'
 import { VendorID } from '@/app/lib/items'
 import { deleteOrder, findOrder, OrderInterface, updateOrderApprove, updateOrderReject } from '@/app/lib/order'
 import { formatDayAndmonth } from '@/app/lib/time'
@@ -13,7 +14,7 @@ import { Field, FieldLabel } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
 import { BadgeInfoIcon, BoxesIcon, Calendar1Icon, CheckCircleIcon, ChevronLeftCircleIcon, CookieIcon, EllipsisIcon, GlassWaterIcon, GraduationCapIcon, InfoIcon, LoaderIcon, PhoneIcon, SaladIcon, TrashIcon, UserIcon, XCircleIcon } from 'lucide-react'
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import { useParams, usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 const Page = () => {
@@ -27,17 +28,22 @@ const Page = () => {
     const [deletedItem, setDeletedItem] = useState<boolean>(false)
 
     const params = useParams()
+    const path = usePathname()
     const { id } = params
+
     useEffect(() => {
         const getData = async () => {
             if (id) {
                 const res = await findOrder(id.toString())
-                const data = res?.data
-                console.log(res)
-                if (data) {
-                    setItem(data)
-                    const resVendor = await searchVendor(data.itemId.vendorId)
-                    setVendor(resVendor)
+                if (res) {
+                    const data = res.data
+                    console.log(res)
+                    if (data) {
+                        setItem(data)
+                        const reqVendor:VendorInterface = await data.itemId.vendorId as unknown as VendorInterface
+                        const resVendor = await searchVendor(reqVendor._id) 
+                        setVendor(resVendor)
+                    }
                 }
             }
         }
@@ -75,9 +81,12 @@ const Page = () => {
                     <ChevronLeftCircleIcon className=" m-0" size={'20px'} />
                     <span>Detail Pemesanan</span>
                 </Link>
-                <Button variant={'outline'} size={'lg'}>
-                    Something Ill Add later
-                </Button>
+                {item && (
+                    <Button variant={'outline'} size={'lg'}
+                        onClick={() => handleButtonHref(`/item/${item._id}`, path)}>
+                        Item{"'"}s page
+                    </Button>
+                )}
             </div>
             {item && (
                 <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">

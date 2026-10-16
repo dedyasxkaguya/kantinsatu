@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { TableCell, TableRow } from '@/components/ui/table'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { CalendarClockIcon, CheckCircleIcon, InfoIcon, SquarePenIcon, Trash2Icon, XCircleIcon } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import React from 'react'
 
 interface OrderTableRowInterface {
@@ -13,13 +14,16 @@ interface OrderTableRowInterface {
 }
 
 const OrderTableRow = ({ a, deletedItem, }: OrderTableRowInterface) => {
+
+    const path = usePathname()
+
     if (a.itemId) {
 
         return (
             <TableRow className={`${deletedItem?._id == a._id ? " opacity-50" : ""}`}>
                 <TableCell
                     className=' max-w-[64dvw]'
-                    onClick={()=>handleButtonHref(`/order/${a._id}`)}>
+                    onClick={()=>handleButtonHref(`/order/${a._id}`, path)}>
                     <div className=' max-w-full text-ellipsis truncate text-xs flex justify-start items-center gap-4'>
                         <img src={a.itemId.photo} alt="" className=' h-8 aspect-video object-cover rounded' />
                         <div className=" w-full flex flex-col justify-center items-start">

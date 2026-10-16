@@ -14,6 +14,8 @@ import { deleteOrder, OrderInterface, updateOrderApprove, updateOrderReject } fr
 import OrderModal from '../OrderModal'
 import { getDashboardData } from '@/app/lib/admin'
 import OrVeNiSkeleton from '../../skeleton/OrVeNiSkeleton'
+import { handleButtonHref } from '@/app/lib/external'
+import { usePathname } from 'next/navigation'
 
 interface itemCataloginterface {
   isAdmin?: boolean
@@ -26,6 +28,8 @@ const OrderCatalog = ({ isAdmin }: itemCataloginterface) => {
   const [deletedItem, setDeletedItem] = useState<OrderInterface | null>()
   const [filteredData, setData] = useState<OrderInterface[]>(items || [])
   const [apiHit, setHitCount] = useState<number>(0)
+
+  const path = usePathname()
 
   useEffect(() => {
     const getData = async () => {
@@ -260,11 +264,12 @@ const OrderCatalog = ({ isAdmin }: itemCataloginterface) => {
                   <Button variant={'secondary'} size={'sm'} onClick={() => show(a)}>
                     <SquarePenIcon />
                   </Button>
-                  <div className=" w-[72%]">
+                  <div className=" w-[72%]" onClick={() => handleButtonHref(`/orders/${a._id}`, path)}>
                     <p className=' w-full text-ellipsis text-left truncate'>{a.name}</p>
                     <p className=' text-[8px] text-neutral-400'>{diffForHuman(a.updatedAt)}</p>
                   </div>
-                  <div className=" rounded-full bg-green-100 text-green-600 p-1">
+                  <div className=" rounded-full bg-green-100 text-green-600 p-1"
+                    onClick={() => handleButtonHref(`/orders/${a._id}`, path)}>
                     {a.itemId?.type.toLowerCase() == "makanan"
                       ? <SaladIcon size={'12px'} />
                       : a.itemId?.type.toLowerCase() == "minuman"
@@ -274,7 +279,7 @@ const OrderCatalog = ({ isAdmin }: itemCataloginterface) => {
                           : <EllipsisIcon size={'12px'} />}
                   </div>
                 </div>
-                <p>{formatCurrency(a.itemId?.price)}</p>
+                <p onClick={()=>handleButtonHref(`/orders/${a._id}`, path)}>{formatCurrency(a.itemId?.price)}</p>
               </div>
             )
           })}

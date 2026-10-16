@@ -3,6 +3,7 @@
 import CustomAlert from '@/app/components/ui/CustomAlert'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
 import { formatCurrency } from '@/app/lib/currency'
+import { getLastPage, goToLastPage } from '@/app/lib/external'
 import { deleteOrder, findOrder, OrderInterface, updateOrderApprove, updateOrderReject } from '@/app/lib/order'
 import { formatDayAndmonth } from '@/app/lib/time'
 import { AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -111,7 +112,7 @@ const Page = () => {
     return (
         <main className=" px-4 min-h-full">
             <div className=" flex justify-between items-center p-2">
-                <Link className={' p-0! m-0! w-fit flex gap-2'} href={'/admin/orders/detail'}>
+                <Link className={' p-0! m-0! w-fit flex gap-2'} href={getLastPage()}>
                     <ChevronLeftCircleIcon className=" m-0" size={'20px'} />
                     <span>Detail Pemesanan</span>
                 </Link>

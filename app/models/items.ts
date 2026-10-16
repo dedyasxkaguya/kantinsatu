@@ -1,4 +1,5 @@
-import mongoose, { Model } from "mongoose";
+import mongoose, { Model, Query } from "mongoose";
+import itemsData from "../components/layout/dashboard/itemsData";
 
 export interface IItem extends Document {
   vendorId?: mongoose.Types.ObjectId;
@@ -45,6 +46,18 @@ const itemSchema = new mongoose.Schema<IItem>(
     timestamps: true,
   },
 );
+
+itemSchema.pre('findOneAndDelete', async (next) => {
+  if(this){
+    const query = (this! as Query<unknown, IItem>).getQuery()
+
+    const itemId = query._id
+
+    const Order = mongoose.models.Order || mongoose.model("Order");
+    
+    await Order.deleteMany({itemId:itemId})
+  }
+})
 
 const Item: Model<IItem> =
   (mongoose.models.Item as Model<IItem>) ||

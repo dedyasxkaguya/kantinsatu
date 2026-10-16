@@ -182,8 +182,6 @@ export const checkFavoriteItem = async (
 ) => {
   if (data) {
     const localData = data.map((item) => item.itemId._id.toString());
-
-    console.log(localData);
     if (localData == null) return false;
     if (localData.includes(a)) {
       return true;
@@ -199,8 +197,7 @@ const apiAddFavorite = async (a: string) => {
   try {
     const user = await checkUser();
     if (user) {
-      const res = await addFavoriteAPI(a, user._id);
-      console.log(res);
+      await addFavoriteAPI(a, user._id);
     }
   } catch {
     return;

@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { CheckCircleIcon, CircleArrowDownIcon, CircleArrowUpIcon, InfoIcon, PhoneIcon, TableIcon, Trash2Icon, XCircleIcon } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 export type SortKey = 'name' | 'item' | 'date';
@@ -34,6 +35,8 @@ const Page = () => {
     const [success, setSuccess] = useState<boolean>(false)
     const [isAsc, setIsAsc] = useState<boolean>(true);
     const [selectedType, setSelectedType] = useState<string>("")
+
+    const path = usePathname()
 
     useEffect(() => {
         const getUser = async () => {
@@ -200,7 +203,7 @@ const Page = () => {
             <section className=' flex flex-col justify-center items-center gap-4'>
                 <div className=" flex justify-between items-center w-full px-2">
                     <Button className=" flex gap-2 items-center" variant={'outline'}
-                        onClick={() => handleButtonHref('/admin/orders')}>
+                        onClick={() => handleButtonHref('/admin/orders', path)}>
                         <p>Pesanan Hari Ini</p>
                     </Button>
                     <Button className=" flex gap-2 items-center" variant={'default'} disabled>

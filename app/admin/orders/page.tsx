@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { CheckCircleIcon, CircleArrowDownIcon, CircleArrowUpIcon, InfoIcon, PhoneIcon, Trash2Icon, XCircleIcon } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 export type SortKey = 'name' | 'item' | 'date';
@@ -34,6 +35,8 @@ const Page = () => {
     const [success, setSuccess] = useState<boolean>(false)
     const [isAsc, setIsAsc] = useState<boolean>(true);
 
+    const path = usePathname()
+
     useEffect(() => {
         const getUser = async () => {
             const data = await checkUser()
@@ -45,7 +48,10 @@ const Page = () => {
             if (data) {
                 setPendingCount(0)
                 setdata(data.data)
-                setSortedData(data.data.orders)
+                const sorted = data.data.orders.sort((a,b)=>{
+                    return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+                })
+                setSortedData(sorted)
                 data.data.orders.map((a) => {
                     if (a.status === "pending") {
                         setPendingCount((pendingCount) => pendingCount + 1)
@@ -163,7 +169,6 @@ const Page = () => {
                 return nextIsAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
             }
 
-            // Jika key adalah 'date' / updatedAt
             const timeA = new Date(a.updatedAt).getTime();
             const timeB = new Date(b.updatedAt).getTime();
             return nextIsAsc ? timeA - timeB : timeB - timeA;
@@ -203,7 +208,7 @@ const Page = () => {
                         <p>Pesanan Hari Ini</p>
                     </Button>
                     <Button className=" flex gap-2 items-center" variant={'outline'}
-                        onClick={() => handleButtonHref('/admin/orders/detail')}>
+                        onClick={() => handleButtonHref('/admin/orders/detail', path)}>
                         <p>Semua Pesanan</p>
                     </Button>
                 </div>
@@ -264,7 +269,7 @@ const Page = () => {
                                         <TableRow key={index}
                                             className={` ${a._id === deletedItem?._id ? " opacity-50" : ""}`}>
                                             <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs flex justify-start items-center gap-2 h-full'
-                                                onClick={() => show(a)}>
+                                                onClick={() => handleButtonHref(`/order/${a._id}`, path)}>
                                                 <div className={`p-1 rounded-xl text-center w-fit
                                             ${a.status == "pending"
                                                         ? " text-warning bg-orange-100" : a.status == "approved"
@@ -278,11 +283,11 @@ const Page = () => {
                                                 <p className=' text-ellipsis truncate'>{a.name}</p>
                                             </TableCell>
                                             <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'
-                                                onClick={() => show(a)}>
+                                                onClick={() => handleButtonHref(`/order/${a._id}`, path)}>
                                                 {a.itemId?.name}
                                             </TableCell>
                                             <TableCell className=' text-ellipsis truncate text-xs text-center w-fit'
-                                                onClick={() => show(a)}>
+                                                onClick={() => handleButtonHref(`/order/${a._id}`, path)}>
                                                 {formatDayAndmonthShort(a.updatedAt)}
                                             </TableCell>
                                             {/* <TableCell className=' text-xs'>{a.qty}</TableCell> */}

@@ -4,7 +4,7 @@ import "@/app/models/items";
 import "@/app/models/details";
 import Order from "@/app/models/orders";
 import { NextRequest, NextResponse } from "next/server";
-import { sendOrderMessage } from "@/app/lib/whatsapp";
+import { sendOrderMessage, sendWhatsAppMessage } from "@/app/lib/whatsapp";
 import { OrderInterfaceFull } from "@/app/lib/order";
 
 export const GET = async () => {
@@ -42,23 +42,24 @@ export const POST = async (request: NextRequest) => {
       contact,
       className,
       note,
-      qty
+      qty,
     });
 
-    const data:OrderInterfaceFull = await newData.populate({
-      path:'itemId',
-      populate:{
-        path:'vendorId'
+    const data: OrderInterfaceFull = await newData.populate({
+      path: "itemId",
+      populate: {
+        path: "vendorId",
+      },
+    });
+    if (data) {
+      const res = await sendOrderMessage(data.itemId.vendorId.contact, data);
+      if (!res) {
+        sendWhatsAppMessage({
+          phones: ["6281211005944"],
+          message: `SISTEM WA ERROR`,
+        });
       }
-    })
-    if(data){
-      const res = await sendOrderMessage(data.itemId.vendorId.contact, data)
-      
-      if(res){ 
-        return NextResponse.json({ status: true, data: data });
-      }else{
-        return NextResponse.json({ status: false, data: "Unknown error" })
-      }
+      return NextResponse.json({ status: true, data: data });
     }
   } catch (e) {
     if (e instanceof Error) {

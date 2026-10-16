@@ -16,7 +16,7 @@ interface ItemTableRowInterface {
 
 const ItemTableRow = ({ a, deletedItem, show, handlePage, handleShowDelete }: ItemTableRowInterface) => {
     return (
-        <TableRow className={`${deletedItem?._id == a._id ? " opacity-50" : ""}`}>
+        <TableRow className={`${deletedItem?._id == a._id ? " opacity-50" : ""} hover:opacity-80 duration-500 transition-all`}>
             <TableCell className=''>
                 <Button size={'xs'} variant={'secondary'}
                     onClick={() => show(a)}>
@@ -39,7 +39,7 @@ const ItemTableRow = ({ a, deletedItem, show, handlePage, handleShowDelete }: It
                             </div>
                         </div>
                     </TooltipTrigger>
-                    <TooltipContent side='right' className={'mx-4'}>
+                    <TooltipContent side='right' className={''}>
                         <p>Go to Item{"'"}s page</p>
                     </TooltipContent>
                 </Tooltip>

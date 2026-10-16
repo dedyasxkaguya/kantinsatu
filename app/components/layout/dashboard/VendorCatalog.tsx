@@ -13,6 +13,7 @@ import { AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { variantEnum } from '../../ui/UserLoginAlert'
 import OrVeNiSkeleton from '../../skeleton/OrVeNiSkeleton'
 import { handleButtonHref } from '@/app/lib/external'
+import { usePathname } from 'next/navigation'
 
 const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
 
@@ -25,6 +26,8 @@ const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
     const [isShow, setShow] = useState<boolean>(false)
     const [load, setLoad] = useState<boolean>(false)
     const [success, setSuccess] = useState<boolean>(false)
+
+    const path = usePathname()
 
     const show = (data: VendorInterface) => {
         setShow(true)
@@ -100,7 +103,7 @@ const VendorCatalog = (data: { vendors: VendorInterface[] }) => {
                                 </div>
                                 <Button 
                                 variant={'success'}
-                                onClick={()=>handleButtonHref(`https://wa.me/${a.contact}`)}
+                                onClick={()=>handleButtonHref(`https://wa.me/${a.contact}`, path)}
                                 className=" p-1 px-4 bg-green-100 text-green-600 flex rounded-full gap-2 items-center">
                                     <PhoneOutgoingIcon size={'12px'} />
                                     <p className=' text-sm'>{a.contact}</p>

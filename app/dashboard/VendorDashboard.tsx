@@ -155,7 +155,7 @@ const VendorDashboard = ({ user }: VendorDashboardInterface) => {
         {chartData[0].items > 1 && (
           <ItemsData chartData={chartData} />
         )}
-        {favoriteArray && (
+        {favoriteArray && favoriteArray.length >= 1 && (
           <Card className=' col-span-4'>
             <CardHeader>
               <CardTitle className=' flex justify-between items-center gap-2'>
@@ -200,25 +200,26 @@ const VendorDashboard = ({ user }: VendorDashboardInterface) => {
                   <ReceiptTextIcon size={'12px'} />
                 </div>
               </CardTitle>
-              <CardDescription className=' flex justify-between'>
-                <div className=" flex items-center gap-2">
-                  <p>
-                    {orderArray[0].name}
-                  </p>
-                  <div className=" rounded-full bg-green-100 text-green-600 p-1">
-                    {orderArray[0].type.toLowerCase() == "makanan"
-                      ? <SaladIcon size={'12px'} />
-                      : orderArray[0].type.toLowerCase() == "minuman"
-                        ? <GlassWaterIcon size={'12px'} />
-                        : orderArray[0].type.toLowerCase() == "snack"
-                          ? <CookieIcon size={'12px'} />
-                          : <EllipsisIcon size={'12px'} />}
+              {orderArray && orderArray.length >= 1 && (
+                <CardDescription className=' flex justify-between'>
+                  <div className=" flex items-center gap-2">
+                    <p>
+                      {orderArray[0].name}
+                    </p>
+                    <div className=" rounded-full bg-green-100 text-green-600 p-1">
+                      {orderArray[0].type.toLowerCase() == "makanan"
+                        ? <SaladIcon size={'12px'} />
+                        : orderArray[0].type.toLowerCase() == "minuman"
+                          ? <GlassWaterIcon size={'12px'} />          : orderArray[0].type.toLowerCase() == "snack"
+                            ? <CookieIcon size={'12px'} />
+                            : <EllipsisIcon size={'12px'} />}
+                    </div>
                   </div>
-                </div>
-                <p>
-                  {orderArray[0].count} Order
-                </p>
-              </CardDescription>
+                  <p>
+                    {orderArray[0].count} Order
+                  </p>
+                </CardDescription>
+              )}
             </CardHeader>
           </Card>
         )}

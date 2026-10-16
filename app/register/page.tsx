@@ -9,6 +9,7 @@ import { registerUser, UserInterface } from '../lib/user'
 import UserLoginAlert, { variantEnum } from '../components/ui/UserLoginAlert'
 import { handleButtonHref } from '../lib/external'
 import { ButtonGroup } from '@/components/ui/button-group'
+import { usePathname } from 'next/navigation'
 
 const Page = () => {
 
@@ -22,6 +23,8 @@ const Page = () => {
     const [passwordInvalid, setPasswordInvalid] = useState<boolean>()
     const [nameInvalid, setNameInvalid] = useState<boolean>()
     const [passwordShow, setPasswordShow] = useState<boolean>()
+
+    const path = usePathname()
 
     const handleUsername = (e: React.ChangeEvent<HTMLInputElement>) => {
         setUsername(e.target.value)
@@ -171,7 +174,7 @@ const Page = () => {
                         </div>
                     </form>
                 </section>
-                <Button variant={'link'} className={' text-left'} onClick={() => handleButtonHref('/login')}>
+                <Button variant={'link'} className={' text-left'} onClick={() => handleButtonHref('/login', path)}>
                     Sign In
                 </Button>
             </main>

@@ -1,5 +1,5 @@
 import connectMongo from "@/app/lib/connectMongo";
-import Item from "@/app/models/items";
+import "@/app/models/items";
 import Vendor from "@/app/models/vendors";
 import mongoose from "mongoose";
 import { NextRequest, NextResponse } from "next/server";

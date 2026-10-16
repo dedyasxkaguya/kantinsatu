@@ -3,6 +3,7 @@
 import OrderModal from '@/app/components/layout/OrderModal'
 import CustomAlert from '@/app/components/ui/CustomAlert'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
+import { handleButtonHref } from '@/app/lib/external'
 import { deleteOrder, OrderInterface, updateOrderApprove, updateOrderReject } from '@/app/lib/order'
 import { formatDayAndmonthShort } from '@/app/lib/time'
 import { checkUser, UserInterface } from '@/app/lib/user'
@@ -11,6 +12,7 @@ import { AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { CheckCircleIcon, CircleArrowDownIcon, CircleArrowUpIcon, InfoIcon, PhoneIcon, TableIcon, Trash2Icon, XCircleIcon } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 export type SortKey = 'name' | 'item' | 'date';
@@ -30,6 +32,8 @@ const Page = () => {
     const [activeSort, setActiveSort] = useState<SortKey | null>(null);
     const [isAsc, setIsAsc] = useState<boolean>(true);
 
+    const path = usePathname()
+
     useEffect(() => {
         const getUser = async () => {
             const data = await checkUser()
@@ -40,7 +44,10 @@ const Page = () => {
             const data = await getVendorDashboardData()
             if (data) {
                 setdata(data)
-                setSortedData(data.vendorOrders)
+                const sorted = data.vendorOrders.sort((a,b)=>{
+                    return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+                })
+                setSortedData(sorted)
             }
         }
         getUser()
@@ -230,7 +237,7 @@ const Page = () => {
                                     <TableRow key={index}
                                         className={` ${a._id === deletedItem?._id ? " opacity-50" : ""}`}>
                                         <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs flex justify-start items-center gap-2 h-full'
-                                            onClick={() => show(a)}>
+                                            onClick={() => handleButtonHref(`/order/${a._id}`, path)}>
                                             <div className={`p-1 rounded-xl text-center w-fit
                                             ${a.status == "pending"
                                                     ? " text-warning bg-orange-100" : a.status == "approved"
@@ -244,11 +251,11 @@ const Page = () => {
                                             <p className=' text-ellipsis truncate'>{a.name}</p>
                                         </TableCell>
                                         <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'
-                                            onClick={() => show(a)}>
+                                            onClick={() => handleButtonHref(`/order/${a._id}`, path)}>
                                             {a.itemId.name}
                                         </TableCell>
                                         <TableCell className=' text-ellipsis truncate text-xs text-center w-fit'
-                                            onClick={() => show(a)}>
+                                            onClick={() => handleButtonHref(`/order/${a._id}`, path)}>
                                             {formatDayAndmonthShort(a.updatedAt)}
                                         </TableCell>
                                         {/* <TableCell className=' text-xs'>{a.qty}</TableCell> */}

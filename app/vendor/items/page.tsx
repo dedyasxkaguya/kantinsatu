@@ -5,7 +5,7 @@ import ItemTableRowSkeleton from '@/app/components/skeleton/ItemRowTableSkeleton
 import CustomAlert from '@/app/components/ui/CustomAlert'
 import ItemTableRow from '@/app/components/ui/ItemTableRow'
 import { variantEnum } from '@/app/components/ui/UserLoginAlert'
-import { itemsSelectInterface } from '@/app/lib/external'
+import { handleStorePath, itemsSelectInterface } from '@/app/lib/external'
 import { deleteItem, ItemInterface, updateItem } from '@/app/lib/items'
 import { checkUser, UserInterface } from '@/app/lib/user'
 import { getVendorDashboardData, VendorDashboardInterfaceData } from '@/app/lib/vendor'
@@ -15,6 +15,7 @@ import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableHeader } from '@/components/ui/table'
 import { ArrowDownAZIcon, ArrowDownZAIcon, InfoIcon, TableIcon } from 'lucide-react'
+import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 
 const Page = () => {
@@ -37,6 +38,8 @@ const Page = () => {
     const [descriptionValue, setDescriptionValue] = useState<string>()
     const [searchFocus, setSearchFocus] = useState<boolean>(false)
     const [query, setQuery] = useState<string>("")
+
+    const path = usePathname()
 
     useEffect(() => {
         const getUser = async () => {
@@ -156,6 +159,7 @@ const Page = () => {
         }
     ]
     const handlePage = (a: string) => {
+        handleStorePath(path)
         window.location.href = `/item/${a}`
     }
 

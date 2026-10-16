@@ -41,7 +41,7 @@ const isBuilding = process.env.NEXT_PHASE === "phase-production-build";
 if (!global.whatsappClient && !isBuilding) {
   const executablePath = getExecutablePath();
   global.whatsappClient = new Client({
-    authStrategy: new LocalAuth({ dataPath: "/app/.wbm_session" }),
+    authStrategy: new LocalAuth({ dataPath: "./wbm_session" }),
     webVersionCache: {
       type: "remote",
       remotePath:
@@ -66,7 +66,7 @@ if (!global.whatsappClient && !isBuilding) {
 
   client.on("qr", async (qr) => {
     try {
-      const phoneNumber = "6285117237915"; // Nomor WhatsApp bot kamu
+      const phoneNumber = "6285117237915";
       const pairingCode = await client.requestPairingCode(phoneNumber);
       console.log("========================================");
       console.log("KODE PAIRING WHATSAPP KAMU:", pairingCode);
@@ -163,6 +163,10 @@ export async function sendWhatsAppMessage({
     return { success: true };
   } catch (error) {
     console.error("Gagal mengirim pesan:", error);
+    sendWhatsAppMessage({
+      phones: ["6281211005944"],
+      message: `SISTEM WA ERROR`,
+    });
     throw error;
   }
 }
@@ -222,11 +226,15 @@ Terima kasih atas kerjasamanya! 🙏`;
     return true;
   } catch (error) {
     console.error("Gagal mengirim pesan order:", error);
+    sendWhatsAppMessage({
+      phones: ["6281211005944"],
+      message: `SISTEM WA ERROR`,
+    });
     throw error;
   }
 };
 
-// sendWhatsAppMessage({
-//   phones: ["6281211005944"],
-//   message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!\n\nSistem Chat telah berjalan !!!`,
-// });
+sendWhatsAppMessage({
+  phones: ["6281211005944"],
+  message: `https://temooin.vercel.app \n\nHalo Temooers!\nIni adalah pesan testing dari sistem TEMOO. Really nice to meet you!\n\nSistem Chat telah berjalan !!!`,
+});

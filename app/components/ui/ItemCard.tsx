@@ -1,4 +1,5 @@
 import { formatCurrency } from "@/app/lib/currency";
+import { handleStorePath } from "@/app/lib/external";
 import { UserFavoriteInterface } from "@/app/lib/favorite";
 import { addFavorite, checkFavoriteItem, ItemInterface } from "@/app/lib/items";
 import { diffForHuman } from "@/app/lib/time";
@@ -7,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { HeartIcon } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 interface ItemCardInterface {
@@ -18,8 +20,11 @@ interface ItemCardInterface {
 
 const ItemCard = ({ data, func, className, favData }: ItemCardInterface) => {
   const [favorited, setFavorited] = useState<boolean>(false);
+  const path = usePathname()
 
   const handleImageClick = (id: string) => {
+    handleStorePath(path)
+    console.log(path)
     window.location.href = `/item/${id}`;
   };
 
@@ -65,7 +70,7 @@ const ItemCard = ({ data, func, className, favData }: ItemCardInterface) => {
           />
         </Button>
         <div className=" absolute bg-neutral-800/48 text-neutral-100 p-1 px-3 rounded-full top-2 left-2 z-10 w-fit text-xs backdrop-blur-sm shadow backdrop-brightness-105">
-          {data.vendorId.name}
+          {data.vendorId.name.slice(0,8)}{data.vendorId.name.length >= 9 ? "..." : ""}
         </div>
         <Button
           className=" absolute bg-neutral-800/48 text-neutral-100 p-1 px-3 rounded-full top-2 right-2 z-10 w-fit text-xs backdrop-blur-sm shadow backdrop-brightness-105 border-0! hover:opacity-80! disabled:bg-neutral-100/80 disabled:backdrop-blur-lg! disabled:opacity-100!"

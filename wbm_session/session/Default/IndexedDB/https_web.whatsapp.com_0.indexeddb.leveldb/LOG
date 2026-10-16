@@ -1,0 +1,14 @@
+2026/10/16-13:07:07.223 28f6e Reusing MANIFEST /media/dedyas/New Volume/PPLG/kantinsatu/wbm_session/session/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/10/16-13:07:07.226 28f6e Recovering log #39
+2026/10/16-13:07:07.317 28f6e Reusing old log /media/dedyas/New Volume/PPLG/kantinsatu/wbm_session/session/Default/IndexedDB/https_web.whatsapp.com_0.indexeddb.leveldb/000039.log 
+2026/10/16-13:07:10.441 28f6e Level-0 table #45: started
+2026/10/16-13:07:10.548 28f6e Level-0 table #45: 1314592 bytes OK
+2026/10/16-13:07:10.557 28f6e Delete type=0 #39
+2026/10/16-13:07:10.683 28f70 Compacting 1@1 + 2@2 files
+2026/10/16-13:07:10.984 28f70 Generated table #46@1: 44698 keys, 2219031 bytes
+2026/10/16-13:07:11.054 28f70 Generated table #47@1: 26247 keys, 624793 bytes
+2026/10/16-13:07:11.054 28f70 Compacted 1@1 + 2@2 files => 2843824 bytes
+2026/10/16-13:07:11.055 28f70 compacted to: files[ 0 0 2 0 0 0 0 ]
+2026/10/16-13:07:11.059 28f70 Delete type=2 #41
+2026/10/16-13:07:11.059 28f70 Delete type=2 #42
+2026/10/16-13:07:11.059 28f70 Delete type=2 #45

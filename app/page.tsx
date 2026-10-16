@@ -18,7 +18,7 @@ const Page = () => {
       }, 512);
       setTimeout(() => {
         setLoad(false)
-      }, 4096);
+      }, 2048);
     }
     check()
   }, [])

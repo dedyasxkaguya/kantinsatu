@@ -1,10 +1,12 @@
 "use client";
 
 import CommentSkeleton from "@/app/components/skeleton/CommentSkeleton";
+import CommentItem from "@/app/components/ui/CommentItem";
 import CustomAlert from "@/app/components/ui/CustomAlert";
 import { variantEnum } from "@/app/components/ui/UserLoginAlert";
-import { addComment } from "@/app/lib/comment";
-import { formatCurrency } from "@/app/lib/currency";
+import { addComment, likeComment, unlikeComment } from "@/app/lib/comment";
+import { formatCurrency, formatRupiah } from "@/app/lib/currency";
+import { getLastPage } from "@/app/lib/external";
 import { getUserFavorites, UserFavoriteInterface } from "@/app/lib/favorite";
 import {
   addFavorite,
@@ -22,14 +24,18 @@ import { AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
   ChevronLeftCircleIcon,
   HeartIcon,
+  MinusIcon,
   PlaneIcon,
+  PlusIcon,
   SendIcon,
+  StarIcon,
+  ThumbsUpIcon,
   XCircleIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -61,6 +67,7 @@ const Page = () => {
   const [commentValue, setCommentValue] = useState<string>();
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const totalRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -125,7 +132,7 @@ const Page = () => {
   const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
     setContactValue(e.target.value);
   };
-  const handleNote = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+  const handleNote = (e: React.ChangeEvent<HTMLInputElement>) => {
     setNoteValue(e.target.value);
   };
 
@@ -170,7 +177,6 @@ const Page = () => {
         }
       }
     } else {
-      console.log("Something Wrong");
       setErrorText("Please fill all fields");
       setTimeout(() => {
         setErrorText(null);
@@ -206,6 +212,58 @@ const Page = () => {
     }
   };
 
+  const handleButtonDisabled = async (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
+    if (e) {
+      const btn = e.currentTarget
+      btn.disabled = true
+      await likeComment(id)
+      hitApi()
+      setTimeout(() => {
+        btn.disabled = false
+      }, 1000);
+    }
+  }
+
+  const handleButtonDisabled1 = async (e: React.MouseEvent<HTMLButtonElement>, id: string) => {
+    if (e) {
+      const btn = e.currentTarget
+      btn.disabled = true
+      console.log("unlike comment")
+      await unlikeComment(id)
+      hitApi()
+      setTimeout(() => {
+        btn.disabled = false
+      }, 1000);
+    }
+  }
+
+  const addTotal = () => {
+    if (totalRef.current) {
+      const totalinput = totalRef.current
+      if (Number(totalinput.value) == 16) {
+        return
+      } else {
+        const total = (Number(totalinput.value) + 1)
+        totalinput.value = total.toString()
+        setQtyValue(total)
+        return
+      }
+    }
+  }
+  const minusTotal = () => {
+    if (totalRef.current) {
+      const totalinput = totalRef.current
+      if (Number(totalinput.value) == 0) {
+        return
+      } else {
+        const total = (Number(totalinput.value) - 1)
+        totalinput.value = total.toString()
+        setQtyValue(total)
+        return
+      }
+    }
+  }
+
   return (
     <main className=" p-4 min-h-full">
       {!item && (
@@ -215,7 +273,7 @@ const Page = () => {
               className={
                 " p-0! m-0! w-fit flex gap-2 text-neutral-200 bg-neutral-200 rounded"
               }
-              href={"/"}
+              href={getLastPage()}
             >
               <ChevronLeftCircleIcon className=" m-0" size={"20px"} />
               <span>Pre Order Item</span>
@@ -267,10 +325,10 @@ const Page = () => {
           </div>
         </section>
       )}
-      {item && show && (
+      {item && show && item.name && (
         <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">
           <div className=" flex justify-between items-center">
-            <Link className={" p-0! m-0! w-fit flex gap-2"} href={"/"}>
+            <Link className={" p-0! m-0! w-fit flex gap-2"} href={getLastPage()}>
               <ChevronLeftCircleIcon className=" m-0" size={"20px"} />
               <span>Pre Order Item</span>
             </Link>
@@ -287,11 +345,72 @@ const Page = () => {
               />
             </Button>
           </div>
-          <img
-            src={item.photo}
-            alt=""
-            className=" aspect-video object-cover rounded-2xl col-span-2 mt-4"
-          />
+          <div className=" relative">
+            <img
+              src={item.photo}
+              alt=""
+              className=" aspect-video object-cover rounded-2xl col-span-2 mt-4"
+            />
+            <div className=" p-2 px-6 bg-neutral-100/64 text-neutral-800 backdrop-blur-xl rounded-2xl shadow absolute bottom-2 left-2 capitalize font-medium w-fit">
+              {item.name}
+            </div>
+          </div>
+          <div className=" flex flex-col p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+            <div className=" flex flex-col">
+              <p className=" text-sm font-light text-muted-foreground">Harga Satuan</p>
+              <p className=" text-xl font-semibold">{formatRupiah(item.price)}</p>
+            </div>
+            <Field className=" flex flex-row justify-between w-full">
+              <div className=" flex gap-2 ">
+                <Button variant={'outline'} className={''} size={'icon-lg'}
+                  onClick={() => minusTotal()}
+                  disabled={qtyValue == 0}>
+                  <MinusIcon />
+                </Button>
+                <Input
+                  type="number"
+                  min={1}
+                  max={16}
+                  placeholder="0"
+                  className=" h-full"
+                  onChange={(e) => handleItemQty(e)}
+                  ref={totalRef}
+                  disabled
+                />
+                <Button variant={'outline'} className={''} size={'icon-lg'}
+                  onClick={() => addTotal()}>
+                  <PlusIcon />
+                </Button>
+              </div>
+            </Field>
+            <span className=" font-light text-muted-foreground">
+              Maksimal 16 Pesanan
+            </span>
+            {/* <Field className=" flex flex-row justify-between w-full">
+              <FieldLabel>Jumlah</FieldLabel>
+              <Input
+                type="number"
+                min={1}
+                max={16}
+                placeholder="0"
+                onChange={(e) => handleItemQty(e)}
+              />
+            </Field> */}
+            <Field className=" mt-4">
+              <FieldLabel>Catatan (opsional)</FieldLabel>
+              <Input placeholder="" onChange={(e) => handleNote(e)} />
+            </Field>
+            <Button
+              className={" mt-4"}
+              variant={"default"}
+              size={"xl"}
+              onClick={() => handleNextButton()}
+              disabled={load || qtyValue == 0}
+            >
+              {!load && <p>Pre Order</p>}
+              {load && <p>Loading ...</p>}
+            </Button>
+          </div>
           <div className=" flex flex-col p-2 rounded-xl bg-neutral-50 border border-neutral-200">
             <p className=" text-xl font-medium">{item.name}</p>
             <p>{formatCurrency(item.price)}</p>
@@ -309,7 +428,7 @@ const Page = () => {
             >
               <Avatar>
                 <AvatarFallback>
-                  {handleAvatar(item.vendorId.name)}
+                  {handleAvatar(item?.vendorId?.name)}
                 </AvatarFallback>
               </Avatar>
               <div className=" flex flex-col justify-start">
@@ -321,31 +440,8 @@ const Page = () => {
                 </p>
               </div>
             </Link>
-            <Field className=" flex flex-row justify-between w-full mt-4">
-              <FieldLabel>Jumlah</FieldLabel>
-              <Input
-                type="number"
-                min={1}
-                max={16}
-                placeholder="0"
-                onChange={(e) => handleItemQty(e)}
-              />
-            </Field>
-            <Field className=" mt-4">
-              <FieldLabel>Catatan (opsional)</FieldLabel>
-              <Textarea placeholder="" onChange={(e) => handleNote(e)} />
-            </Field>
-            <Button
-              className={" mt-4"}
-              variant={"default"}
-              size={"xl"}
-              onClick={() => handleNextButton()}
-              disabled={load}
-            >
-              {!load && <p>Pre Order</p>}
-              {load && <p>Loading ...</p>}
-            </Button>
           </div>
+
           <div className=" flex flex-col p-2 rounded-xl bg-neutral-50 border border-neutral-200">
             <p className=" text-sm font-medium">Komentar</p>
             <div className=" flex flex-col gap-2 mt-2 max-h-[36dvh] overflow-scroll">
@@ -362,49 +458,7 @@ const Page = () => {
                       (new Date(a.updatedAt!).getTime() || 0),
                   )
                   .map((comment, index) => (
-                    <div
-                      key={index}
-                      className=" flex flex-col gap-1 bg-neutral-100 p-2 rounded-lg shadow-xs"
-                    >
-                      <div className=" flex justify-between items-center w-full">
-                        <div className=" flex gap-2 items-center">
-                          <Avatar>
-                            <AvatarFallback>
-                              {handleAvatarSingle(
-                                comment.userId.name,
-                              ).toUpperCase()}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div className=" flex flex-col">
-                            <p className=" text-xs font-medium">
-                              {comment.userId.name}
-                            </p>
-                            <p className=" text-muted-foreground font-light text-[10px]">
-                              @{comment.userId.username}
-                            </p>
-                          </div>
-                        </div>
-                        {userData?._id === item.vendorId._id && (
-                          <Button
-                            variant={"outline"}
-                            size={"xs"}
-                            className=" text-xs"
-                          >
-                            Like As Vendor
-                          </Button>
-                        )}
-                      </div>
-                      <p className=" text-xs text-muted-foreground">
-                        {comment.text}
-                      </p>
-                      <p className=" text-[8px] text-muted-foreground capitalize">
-                        {diffForHuman(
-                          new Date(
-                            comment.createdAt ? comment.createdAt : new Date(),
-                          ),
-                        )}
-                      </p>
-                    </div>
+                    <CommentItem key={index} comment={comment} item={item} userData={userData} funcAvatar={handleAvatarSingle} funcButton={handleButtonDisabled} funcButton1={handleButtonDisabled1} />
                   ))
               ) : (
                 <p className=" text-sm text-muted-foreground">

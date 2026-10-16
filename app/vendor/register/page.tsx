@@ -14,46 +14,52 @@ import {
   KeyRound,
   LogInIcon,
   Phone,
+  PhoneIcon,
   RefreshCwIcon,
   User,
+  UserKeyIcon,
 } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import { loginUser, UserInterface } from "../../lib/user";
+import { loginUser, registerVendor, UserInterface, VendorRegisterInterface } from "../../lib/user";
 import UserLoginAlert, {
   variantEnum,
 } from "../../components/ui/UserLoginAlert";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { handleButtonHref } from "../../lib/external";
 import { Textarea } from "@/components/ui/textarea";
-import { getLatestVendor } from "@/app/lib/vendor";
+import { getLatestVendor, VendorInterface } from "@/app/lib/vendor";
+import { usePathname } from "next/navigation";
 
 const Page = () => {
-  const [data, setdata] = useState<UserInterface>();
+  const [data, setdata] = useState<VendorRegisterInterface>();
 
   const [username, setUsername] = useState<string>("");
   const [uniqueId, setUniqueId] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [contact, setContact] = useState<string>("");
   const [isSubmit, setSubmit] = useState<boolean>(false);
   const [isInvalid, setInvalid] = useState<boolean>(false);
-  const [usernameInvalid, setUsernameInvalid] = useState<boolean>();
+  const [nameInvalid, setNameInvalid] = useState<boolean>();
   const [passwordInvalid, setPasswordInvalid] = useState<boolean>();
+  const [ContactInvalid, setContactInvalid] = useState<boolean>();
   const [passwordShow, setPasswordShow] = useState<boolean>();
 
-  useEffect(()=>{
+  const path = usePathname()
+
+  useEffect(() => {
     const getLatest = async () => {
       const res = await getLatestVendor()
-      console.log(res)
-      if(res){
+      if (res) {
         setUniqueId(res)
       }
     }
     getLatest()
-  },[])
-  
+  }, [])
+
   const handleUsername = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUsername(e.target.value);
     if (e.target.value) {
-      setUsernameInvalid(false);
+      setNameInvalid(false);
     }
   };
   const handlePassword = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -63,10 +69,17 @@ const Page = () => {
     }
   };
 
+  const handleContact = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setContact(e.target.value);
+    if (e.target.value) {
+      setContactInvalid(false);
+    }
+  };
+
   const handleLogin = async () => {
     setSubmit(true);
-    if (username && password) {
-      const data = await loginUser(username, password);
+    if (username && password.length >= 8 && contact.length >= 10 && uniqueId) {
+      const data = await registerVendor(uniqueId, password, username, Number(contact));
       if (data) {
         if (data.status) {
           setdata(data.data);
@@ -80,14 +93,13 @@ const Page = () => {
         }
       }
     } else {
-      if (!username && password.length < 8) {
-        setUsernameInvalid(true);
-        setPasswordInvalid(true);
-      } else if (!username) {
-        setUsernameInvalid(true);
-      } else if (password.length < 8) {
-        setPasswordInvalid(true);
-      }
+      const isNameInvalid = !username;
+      const isPasswordInvalid = password.length < 8;
+      const isContactInvalid = password.length < 10;
+
+      setNameInvalid(isNameInvalid);
+      setPasswordInvalid(isPasswordInvalid);
+      setContactInvalid(isContactInvalid)
       setSubmit(false);
       return;
     }
@@ -108,35 +120,25 @@ const Page = () => {
             <div className="">
               <span>Register As vendor</span>
             </div>
-            <Field className={usernameInvalid ? "animate-pulse" : ""}>
+            <Field>
               <FieldContent>
-                <FieldLabel
-                  className={
-                    usernameInvalid ? " text-red-600 border-red-200" : ""
-                  }
-                >
-                  <User size={"16px"} />
+                <FieldLabel>
+                  <UserKeyIcon size={"16px"} />
                   <span>Unique Id</span>
                 </FieldLabel>
                 <Input
                   type="text"
                   placeholder="vd-xxxx"
-                  className={
-                    usernameInvalid ? " text-red-600 border-red-200" : ""
-                  }
                   disabled
                   value={uniqueId}
                 />
-                {usernameInvalid && (
-                  <FieldError>Please insert a unique ID</FieldError>
-                )}
               </FieldContent>
             </Field>
-            <Field className={usernameInvalid ? "animate-pulse" : ""}>
+            <Field className={nameInvalid ? "animate-pulse" : ""}>
               <FieldContent>
                 <FieldLabel
                   className={
-                    usernameInvalid ? " text-red-600 border-red-200" : ""
+                    nameInvalid ? " text-red-600 border-red-200" : ""
                   }
                 >
                   <User size={"16px"} />
@@ -144,37 +146,35 @@ const Page = () => {
                 </FieldLabel>
                 <Input
                   type="text"
-                  placeholder="vd-xxxx"
                   onChange={(e) => handleUsername(e)}
                   required
+                  placeholder="Kantin ****"
                   className={
-                    usernameInvalid ? " text-red-600 border-red-200" : ""
+                    nameInvalid ? " text-red-600 border-red-200" : ""
                   }
                 />
-                {usernameInvalid && (
+                {nameInvalid && (
                   <FieldError>Please insert a Name</FieldError>
                 )}
               </FieldContent>
             </Field>
-            <Field className={passwordInvalid ? "animate-pulse" : ""}>
+            <Field className={ContactInvalid ? "animate-pulse" : ""}>
               <FieldContent>
                 <FieldLabel
                   className={
-                    passwordInvalid ? " text-red-600 border-red-200" : ""
+                    ContactInvalid ? " text-red-600 border-red-200" : ""
                   }
                 >
-                  <KeyRound size={"16px"} />
+                  <PhoneIcon size={"16px"} />
                   <span>Contact</span>
                 </FieldLabel>
-                <Input
-                  type={"number"}
-                  placeholder="081234567890"
-                  onChange={(e) => handlePassword(e)}
-                  className={
-                    passwordInvalid ? " text-red-600 border-red-200" : ""
-                  }
-                />
-                {passwordInvalid && (
+                <ButtonGroup className=' w-full'>
+                  <Button disabled variant={'outline'}>
+                    +
+                  </Button>
+                  <Input type="number" className=' w-full' placeholder='62***********' onChange={(e) => handleContact(e)} />
+                </ButtonGroup>
+                {ContactInvalid && (
                   <FieldError>Please Enter a valid contact number</FieldError>
                 )}
               </FieldContent>
@@ -255,18 +255,18 @@ const Page = () => {
         <Button
           variant={"link"}
           className={" text-left"}
-          onClick={() => handleButtonHref("/register")}
+          onClick={() => handleButtonHref("/register", path)}
         >
           Login Now
         </Button>
       </main>
-      {!isInvalid && data && (
+      {/* {!isInvalid && data && (
         <UserLoginAlert
           className={`fixed bottom-4 transition-all duration-500 ${data ? " right-4" : " -right-96"}`}
           variant={variantEnum.success}
           data={data}
         />
-      )}
+      )} */}
       <UserLoginAlert
         className={`fixed bottom-4 transition-all duration-500 ${isInvalid ? " right-4" : " -right-96"}`}
         variant={variantEnum.invalid}

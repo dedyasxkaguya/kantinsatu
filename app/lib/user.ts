@@ -25,6 +25,17 @@ export interface UserInterface {
   password: string;
   detailId?: string;
 }
+export interface TopLevelVendorInterface {
+  status: boolean;
+  data:   VendorRegisterInterface;
+}
+
+export interface VendorRegisterInterface {
+  uniqueId: string;
+  name:     string;
+  contact:  number;
+  password: string;
+}
 
 export const loginUser = async (username: string, password: string) => {
   try {
@@ -58,6 +69,30 @@ export const registerUser = async (
       },
     );
     return response.data as TopLevelUserInterface;
+  } catch (e) {
+    if (e instanceof Error) console.log(e.message);
+  }
+};
+export const registerVendor = async (
+  uniqueId: string,
+  password: string,
+  name: string,
+  contact: number,
+) => {
+  try {
+    if (!uniqueId || !password || !name || !contact) {
+      return;
+    }
+    const response = await axios.post<TopLevelVendorInterface>(
+      "/api/auth/register/vendor",
+      {
+        uniqueId: uniqueId,
+        password: password,
+        name: name,
+        contact:contact
+      },
+    );
+    return response.data as TopLevelVendorInterface;
   } catch (e) {
     if (e instanceof Error) console.log(e.message);
   }

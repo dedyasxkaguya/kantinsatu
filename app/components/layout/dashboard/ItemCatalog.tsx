@@ -9,12 +9,13 @@ import { ArrowDownAZIcon, ArrowDownIcon, ArrowUpAzIcon, ArrowUpIcon, CalendarArr
 import React, { useEffect, useState } from 'react'
 import CustomAlert, { variantEnum } from '../../ui/CustomAlert'
 import { AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { itemsSelectInterface } from '@/app/lib/external'
+import { handleButtonHref, itemsSelectInterface } from '@/app/lib/external'
 import ItemModal from '../ItemModal'
 import { getVendorDashboardData } from '@/app/lib/vendor'
 import { getDashboardData } from '@/app/lib/admin'
 import ItemCardSkeleton from '../../skeleton/ItemCardSkeleton'
 import OrVeNiSkeleton from '../../skeleton/OrVeNiSkeleton'
+import { usePathname } from 'next/navigation'
 
 interface itemCataloginterface {
   isAdmin?: boolean
@@ -25,6 +26,8 @@ const ItemCatalog = ({ isAdmin }: itemCataloginterface) => {
   const [items, setItems] = useState<ItemInterface[]>()
   const [hitAPIcount, setAPIcount] = useState<number>(0)
   const [filteredData, setData] = useState<ItemInterface[]>(items || [])
+
+  const path = usePathname()
 
   useEffect(() => {
     const getData = async () => {
@@ -269,7 +272,7 @@ const ItemCatalog = ({ isAdmin }: itemCataloginterface) => {
         <section className=' flex flex-col gap-4'>
           {filteredData.length < 1 && Array.from({ length: 6 }).map((a, index) => {
             return (
-              <OrVeNiSkeleton key={index}/>
+              <OrVeNiSkeleton key={index} />
             )
           })}
           {filteredData && filteredData.map((a, index) => {
@@ -279,11 +282,12 @@ const ItemCatalog = ({ isAdmin }: itemCataloginterface) => {
                   <Button variant={'secondary'} size={'sm'} onClick={() => show(a)}>
                     <SquarePenIcon />
                   </Button>
-                  <div className=" w-[72%]">
+                  <div className=" w-[72%]" onClick={() => handleButtonHref(`/item/${a._id}`, path)}>
                     <p className=' w-full text-ellipsis text-left truncate'>{a.name}</p>
                     <p className=' text-[8px] text-neutral-400'>{diffForHuman(a.updatedAt)}</p>
                   </div>
-                  <div className=" rounded-full bg-green-100 text-green-600 p-1">
+                  <div className=" rounded-full bg-green-100 text-green-600 p-1"
+                    onClick={() => handleButtonHref(`/item/${a._id}`, path)}>
                     {a.type.toLowerCase() == "makanan"
                       ? <SaladIcon size={'12px'} />
                       : a.type.toLowerCase() == "minuman"
@@ -293,7 +297,7 @@ const ItemCatalog = ({ isAdmin }: itemCataloginterface) => {
                           : <EllipsisIcon size={'12px'} />}
                   </div>
                 </div>
-                <p>{formatCurrency(a.price)}</p>
+                <p onClick={()=>handleButtonHref(`/item/${a._id}`, path)}>{formatCurrency(a.price)}</p>
               </div>
             )
           })}
