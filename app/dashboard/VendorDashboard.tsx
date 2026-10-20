@@ -19,6 +19,7 @@ import ItemCatalogSkeleton from '../components/skeleton/ItemCatalogSkeleton'
 import PriceTrafficSkeleton from '../components/skeleton/PriceTrafficSkeleton'
 import ItemDataSkeleton from '../components/skeleton/ItemDataSkeleton'
 import { getVendorOrder } from '../lib/order'
+import { testChat } from '../controller/server/chat'
 
 export interface ChartBarInterface {
   name: string
@@ -238,6 +239,10 @@ const VendorDashboard = ({ user }: VendorDashboardInterface) => {
         <Button className={'col-span-4 p-6 '} onClick={() => handleShowAddItem()}>
           <SquarePlusIcon />
           <p>Add Item</p>
+        </Button>
+        <Button className={'col-span-4 p-6 '} onClick={() => testChat()}>
+          <SquarePlusIcon />
+          <p>Test Server Api</p>
         </Button>
         {vendor && (
           <Modal className={`${showAddItem ? " opacity-100 translate-y-0 z-10" : " opacity-0 translate-y-12 -z-50"}`}>

@@ -1,5 +1,7 @@
 import connectMongo from "@/app/lib/connectMongo";
-import { checkUser } from "@/app/lib/user";
+import "@/app/lib/user";
+import "@/app/models/orders";
+import "@/app/models/items";
 import UserOrder from "@/app/models/userOrder";
 import { NextRequest, NextResponse } from "next/server";
 

@@ -40,8 +40,8 @@ const Page = () => {
                     console.log(res)
                     if (data) {
                         setItem(data)
-                        const reqVendor:VendorInterface = await data.itemId.vendorId as unknown as VendorInterface
-                        const resVendor = await searchVendor(reqVendor._id) 
+                        const reqVendor: VendorInterface = await data.itemId.vendorId as unknown as VendorInterface
+                        const resVendor = await searchVendor(reqVendor._id)
                         setVendor(resVendor)
                     }
                 }
@@ -83,11 +83,96 @@ const Page = () => {
                 </Link>
                 {item && (
                     <Button variant={'outline'} size={'lg'}
-                        onClick={() => handleButtonHref(`/item/${item._id}`, path)}>
+                        onClick={() => handleButtonHref(`/item/${item.itemId._id}`, path)}>
                         Item{"'"}s page
                     </Button>
                 )}
             </div>
+            {!item && (
+                <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16 animate-pulse">
+                    <div className=" flex p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+                        <img src="https://placehold.co/600?text=..." alt="" className=" aspect-square object-cover rounded-lg max-h-20" />
+                        <div className=" grid px-2 w-full">
+                            <div className=" flex gap-2 col-span-2 max-w-[48dvw] text-neutral-200 bg-neutral-200 rounded h-fit">
+                                <p className=' p-0 m-0 truncate text-ellipsis'>kimpul</p>
+                            </div>
+                            <p className=' p-0 m-0 col-span-2 text-neutral-200 bg-neutral-200 rounded h-fit'>Total</p>
+                            <p className=' p-0 m-0 text-neutral-200 bg-neutral-200 rounded h-fit'>Dari</p>
+                        </div>
+                    </div>
+                    <section className=" grid grid-cols-2 gap-2 p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+                        <div className=" col-span-2 text-neutral-200 bg-neutral-200 rounded h-fit">
+                            <p>Info Pemesan</p>
+                        </div>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded h-fit'>
+                            <p>Nama</p>
+                        </div>
+                        <p></p>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded h-fit'>
+                            <p>No Telepon</p>
+                        </div>
+                        <p className=' text-neutral-200 bg-neutral-200 rounded h-fit'>6281211005944</p>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded h-fit'>
+                            <p>Kelas</p>
+                        </div>
+                        <p className=' uppercase text-neutral-200 bg-neutral-200 rounded h-fit'>XI-RPL-2</p>
+                        <hr className='col-span-2 my-2' />
+                        <Field className="col-span-2 text-neutral-200 bg-neutral-200 rounded h-fit">
+                            <FieldLabel>
+                                Catatan
+                            </FieldLabel>
+                            <Textarea placeholder="" value={"Kimpul"} disabled className='disabled:opacity-100' />
+                        </Field>
+                        <hr className='col-span-2 my-2' />
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded h-fit'>
+                            <p>Tanggal</p>
+                        </div>
+                        <p className=' text-neutral-200 bg-neutral-200 rounded h-fit'>{formatDayAndmonth(new Date())}</p>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded h-fit'>
+                            <p>Status</p>
+                        </div>
+                        <p className=' capitalize text-neutral-200 bg-neutral-200 rounded h-fit'>pending</p>
+                        <div className=' flex items-center gap-2 text-neutral-200 bg-neutral-200 rounded h-fit'>
+                            <p>Jumlah</p>
+                        </div>
+                        <p className=' text-neutral-200 bg-neutral-200 rounded h-fit'>5 Pcs</p>
+                        <hr className='my-2 col-span-2' />
+                        <Button className={' grow text-neutral-200 bg-neutral-200 rounded h-fit'} variant={'success'} size={'lg'}
+                            disabled={load}>
+                            {!load && (
+                                <>
+                                    <PhoneIcon />
+                                    <p>Chat Seller</p>
+                                </>
+                            )}
+                            {load && (
+                                <>
+                                    <LoaderIcon />
+                                    <p>Loading</p>
+                                </>
+                            )}
+                        </Button>
+                        <Button className={' grow text-neutral-200 bg-neutral-200 rounded h-fit'}
+                            variant={'destructive'} size={'lg'}
+                            onClick={() => handleShowDelete()}
+                            disabled={load}>
+                            {!load && (
+                                <>
+                                    <TrashIcon />
+                                    <p>Delete Order</p>
+                                </>
+                            )}
+                            {load && (
+                                <>
+                                    <LoaderIcon />
+                                    <p>Loading</p>
+                                </>
+                            )}
+                        </Button>
+                    </section>
+                </section>
+
+            )}
             {item && (
                 <section className="p-2 flex flex-col gap-2 bg-transparent shadow-none! border-0! mb-16">
                     <div className=" flex p-2 rounded-xl bg-neutral-50 border border-neutral-200">

@@ -25,10 +25,10 @@ const Page = () => {
         const getData = async () => {
             const res = await fetchOrders()
             setData(await res)
-            const sorted = res.sort((a,b)=>{
-                return new Date(b.orderId.createdAt).getTime() - new Date(a.orderId.createdAt).getTime()
-            })
-            setSortedData(sorted)
+            // const sorted = res.sort((a,b)=>{
+            //     return new Date(b.orderId.createdAt).getTime() - new Date(a.orderId.createdAt).getTime()
+            // })
+            setSortedData(res)
         }
         getData()
     }, [])
@@ -139,41 +139,43 @@ const Page = () => {
                                 </TableRow>
                             )}
                             {sorteddata && sorteddata.map((a, index) => {
-                                return (
-                                    <TableRow key={index}>
-                                        <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs flex justify-start items-center gap-2 h-full'
-                                            onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`, path)}>
-                                            <div className={`p-1 rounded-xl text-center w-fit
+                                if (a.orderId.itemId) {
+                                    return (
+                                        <TableRow key={index}>
+                                            <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs flex justify-start items-center gap-2 h-full'
+                                                onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`, path)}>
+                                                <div className={`p-1 rounded-xl text-center w-fit
                                             ${a.orderId.status == "pending"
-                                                    ? " text-warning bg-orange-100" : a.orderId.status == "approved"
-                                                        ? " text-success bg-green-100" : " text-destructive bg-red-100"}`}>
-                                                {a.orderId.status == "pending"
-                                                    ? <InfoIcon className=' text-warning' size={'8px'} />
-                                                    : a.orderId.status == "approved"
-                                                        ? <CheckCircleIcon className=' text-success' size={'8px'} />
-                                                        : <XCircleIcon className=' text-destructive' size={'8px'} />}
-                                            </div>
-                                            <p className=' text-ellipsis truncate'>{a.orderId.name}</p>
-                                        </TableCell>
-                                        <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'
-                                            onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`, path)}>
-                                            {a.orderId.itemId.name}
-                                        </TableCell>
-                                        <TableCell className=' text-ellipsis truncate text-xs text-center w-fit'
-                                            onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`, path)}>
-                                            {formatDayAndmonthShort(a.orderId.updatedAt)}
-                                        </TableCell>
-                                        <TableCell className=' flex justify-center gap-2'>
-                                            <Button className={''} variant={'destructive'} size={'xs'}>
-                                                <Trash2Icon />
-                                            </Button>
-                                            <Button className={''} variant={'success'} size={'xs'} 
-                                            onClick={()=>handleButtonHref(`https://wa.me/+62${a.orderId.contact}`, path)}>
-                                                <PhoneIcon />
-                                            </Button>
-                                        </TableCell>
-                                    </TableRow>
-                                )
+                                                        ? " text-warning bg-orange-100" : a.orderId.status == "approved"
+                                                            ? " text-success bg-green-100" : " text-destructive bg-red-100"}`}>
+                                                    {a.orderId.status == "pending"
+                                                        ? <InfoIcon className=' text-warning' size={'8px'} />
+                                                        : a.orderId.status == "approved"
+                                                            ? <CheckCircleIcon className=' text-success' size={'8px'} />
+                                                            : <XCircleIcon className=' text-destructive' size={'8px'} />}
+                                                </div>
+                                                <p className=' text-ellipsis truncate'>{a.orderId.name}</p>
+                                            </TableCell>
+                                            <TableCell className=' max-w-[24dvw] text-ellipsis truncate text-xs'
+                                                onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`, path)}>
+                                                {a.orderId.itemId.name}
+                                            </TableCell>
+                                            <TableCell className=' text-ellipsis truncate text-xs text-center w-fit'
+                                                onClick={() => handleButtonHref(`/ordered/${a.orderId._id}`, path)}>
+                                                {formatDayAndmonthShort(a.orderId.updatedAt)}
+                                            </TableCell>
+                                            <TableCell className=' flex justify-center gap-2'>
+                                                <Button className={''} variant={'destructive'} size={'xs'}>
+                                                    <Trash2Icon />
+                                                </Button>
+                                                <Button className={''} variant={'success'} size={'xs'}
+                                                    onClick={() => handleButtonHref(`https://wa.me/+62${a.orderId.contact}`, path)}>
+                                                    <PhoneIcon />
+                                                </Button>
+                                            </TableCell>
+                                        </TableRow>
+                                    )
+                                }
                             })}
                         </TableBody>
                     </Table>
