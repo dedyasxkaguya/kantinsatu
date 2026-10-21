@@ -6,11 +6,11 @@ import axios from "axios";
 export const testChat = async () => {
   try {
     await axios.get<{ status: boolean; data: string }>(
-      "http://localhost:8080/chat",
+      "https://singular-spray-aspect.ngrok-free.dev/chat",
       { withCredentials: true },
     );
     const res = await axios.get<{ status: boolean; data: string }>(
-      "http://localhost:8080/",
+      "https://singular-spray-aspect.ngrok-free.dev/",
       { withCredentials: true },
     );
     console.log(res.data.data);
@@ -28,7 +28,7 @@ export const testChat = async () => {
 export const orderChat = async (order: OrderInterfaceFull) => {
   try {
     const res = await axios.post<{ status: boolean; data: OrderInterfaceFull }>(
-      "http://localhost:8080/chat/order",
+      "https://singular-spray-aspect.ngrok-free.dev/chat/order",
       {
         order:order
       },
@@ -38,7 +38,7 @@ export const orderChat = async (order: OrderInterfaceFull) => {
       return res.data;
     } else {
       await axios.get<{ status: boolean; data: string }>(
-        "http://localhost:8080/chat/error",
+        "https://singular-spray-aspect.ngrok-free.dev/chat/error",
         { withCredentials: true },
       );
       return {status:false, data:{}}; 
@@ -56,7 +56,7 @@ export const orderChat = async (order: OrderInterfaceFull) => {
 export const errorChat = async () => {
   try {
     await axios.get<{ status: boolean; data: string }>(
-      "http://localhost:8080/chat/error",
+      "https://singular-spray-aspect.ngrok-free.dev/chat/error",
       { withCredentials: true },
     );
   } catch (e) {
