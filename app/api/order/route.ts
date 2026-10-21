@@ -4,8 +4,9 @@ import "@/app/models/items";
 import "@/app/models/details";
 import Order from "@/app/models/orders";
 import { NextRequest, NextResponse } from "next/server";
-import { sendOrderMessage, sendWhatsAppMessage } from "@/app/lib/whatsapp";
-import { OrderInterfaceFull } from "@/app/lib/order";
+import { OrderInterface, OrderInterfaceFull } from "@/app/lib/order";
+import { errorChat, orderChat } from "@/app/controller/server/chat";
+import { searchVendor } from "@/app/lib/vendor";
 
 export const GET = async () => {
   try {
@@ -47,19 +48,17 @@ export const POST = async (request: NextRequest) => {
 
     const data: OrderInterfaceFull = await newData.populate({
       path: "itemId",
-      populate: {
-        path: "vendorId",
-      },
+      populate:{
+        path:"vendorId"
+      }
     });
     if (data) {
-      const res = await sendOrderMessage(data.itemId.vendorId.contact, data);
-      if (!res) {
-        sendWhatsAppMessage({
-          phones: ["6281211005944"],
-          message: `SISTEM WA ERROR`,
-        });
-      }
-      return NextResponse.json({ status: true, data: data });
+        const res = await orderChat(data)
+        if (!res) {
+          await errorChat()
+        }
+        console.log(res)
+      return NextResponse.json({ status: res.status, data: res.data  });
     }
   } catch (e) {
     if (e instanceof Error) {

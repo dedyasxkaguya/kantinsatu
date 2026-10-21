@@ -151,7 +151,7 @@ export const addOrder = async (
       qty,
     });
     const data = await response.data;
-    console.log(response)
+    console.log(response.data)
     return data;
   } catch {
     return;
