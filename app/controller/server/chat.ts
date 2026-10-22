@@ -46,7 +46,7 @@ export const orderChat = async (order: OrderInterfaceFull) => {
   } catch (e) {
     if (e instanceof Error) {
       console.log(e.message);
-      return {status:false, data:{}}; 
+      return {status:false, data:e.message}; 
     } else {
       console.log("Unknown Error");
       return {status:false, data:{}}; 
